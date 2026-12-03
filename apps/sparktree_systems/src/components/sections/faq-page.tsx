@@ -140,8 +140,9 @@ export function FaqPage() {
           eyebrow="Soporte y continuidad"
           title="Detrás de cada respuesta hay un proceso técnico y un responsable identificado."
           media={{
-            src: '/images/secciones/soporte-remoto.webp',
-            alt: 'Ilustración de un especialista de soporte con audífonos frente a monitores con panel de tickets y disponibilidad.',
+            type: 'gif',
+            src: '/soporte-ti.gif',
+            alt: 'Animación de un equipo de soporte técnico brindando atención continua a empresas.',
           }}
           chips={['SLA definidos', 'Atención remota', 'Visitas en sitio']}
           action={{ label: 'Hablar con soporte', href: '/contacto' }}

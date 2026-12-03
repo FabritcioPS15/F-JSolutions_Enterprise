@@ -5,7 +5,7 @@ import { ArrowRight, ImageIcon, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export type MediaBandMedia = {
-  type?: 'image' | 'video'
+  type?: 'image' | 'video' | 'gif'
   src: string
   poster?: string
   alt: string
@@ -33,6 +33,7 @@ export function MediaBand({
   className,
 }: MediaBandProps) {
   const isVideo = media.type === 'video'
+  const isGif = media.type === 'gif'
   const titleId = id ? `${id}-title` : undefined
 
   return (
@@ -53,6 +54,13 @@ export function MediaBand({
                 poster={media.poster}
                 aria-label={media.alt}
               />
+            ) : isGif ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={media.src}
+                alt={media.alt}
+                className="absolute inset-0 size-full object-cover object-[70%_50%] transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:object-center"
+              />
             ) : (
               <Image
                 src={media.src}
@@ -71,7 +79,7 @@ export function MediaBand({
 
           <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#08192A]/70 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white/85 backdrop-blur sm:right-6 sm:top-6">
             {isVideo ? <Play className="size-2.5" /> : <ImageIcon className="size-2.5" />}
-            {isVideo ? 'Video' : note}
+            {isVideo ? 'Video' : isGif ? 'Animación' : note}
           </span>
 
           <figcaption className="bg-[#08192A] p-5 sm:p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:p-10">

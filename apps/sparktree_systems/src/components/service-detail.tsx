@@ -86,6 +86,61 @@ const categoryMedia: Record<
   },
 }
 
+const serviceGifMedia: Record<string, { src: string; alt: string }> = {
+  'soporte-tecnico': {
+    src: '/soporte-ti.gif',
+    alt: 'Animación de un equipo de soporte técnico resolviendo incidencias de forma remota y en sitio.',
+  },
+  'soporte-empresarial': {
+    src: '/soporte-ti.gif',
+    alt: 'Animación de soporte TI empresarial con mesa de ayuda, visitas en sitio y seguimiento.',
+  },
+  'mantenimiento-de-equipos': {
+    src: '/mantenimiento.gif',
+    alt: 'Animación de mantenimiento preventivo y correctivo de equipos de cómputo.',
+  },
+  'instalacion-de-software': {
+    src: '/instalacion-software.gif',
+    alt: 'Animación de instalación y configuración de software en equipos de trabajo.',
+  },
+  'configuracion-de-impresoras': {
+    src: '/configuracion-impresoras.gif',
+    alt: 'Animación de configuración e instalación de impresoras y periféricos de oficina.',
+  },
+  'redes-y-conectividad': {
+    src: '/redes.gif',
+    alt: 'Animación de una red corporativa con Wi-Fi, switches y equipos conectados.',
+  },
+  'cableado-estructurado': {
+    src: '/redes.gif',
+    alt: 'Animación de cableado estructurado y conectividad de red en una oficina.',
+  },
+  'implementacion-de-infraestructura': {
+    src: '/redes.gif',
+    alt: 'Animación de implementación de infraestructura de red y servidores.',
+  },
+  'equipamiento-tecnologico-empresarial': {
+    src: '/soluciones-empresas.gif',
+    alt: 'Animación de equipamiento tecnológico empresarial: laptops, PCs y periféricos listos para trabajar.',
+  },
+  'automatizacion-de-procesos': {
+    src: '/automatizacion.gif',
+    alt: 'Animación de automatización de procesos conectando aplicaciones y datos.',
+  },
+  'integraciones-y-api': {
+    src: '/apis.gif',
+    alt: 'Animación de integraciones y APIs conectando sistemas y servicios.',
+  },
+  'sistemas-de-gestion-empresarial': {
+    src: '/automatizacion.gif',
+    alt: 'Animación de un sistema de gestión empresarial ordenando operaciones y datos.',
+  },
+  'consultoria-y-proyectos-personalizados': {
+    src: '/consultoria-proyectos.gif',
+    alt: 'Animación de consultoría y gestión de proyectos tecnológicos a medida.',
+  },
+}
+
 
 type ServiceDetailProps = {
   service: ServiceDefinition
@@ -296,8 +351,12 @@ export function ServiceDetail({
           eyebrow={categoryMedia[service.category].eyebrow}
           title={categoryMedia[service.category].title}
           media={{
-            src: categoryMedia[service.category].src,
-            alt: categoryMedia[service.category].alt,
+            ...(serviceGifMedia[service.slug]
+              ? { type: 'gif' as const, src: serviceGifMedia[service.slug].src, alt: serviceGifMedia[service.slug].alt }
+              : {
+                  src: categoryMedia[service.category].src,
+                  alt: categoryMedia[service.category].alt,
+                }),
           }}
           chips={service.includes.slice(0, 3).map((item) => item.title)}
           action={{ label: 'Solicitar diagnóstico', href: '/contacto' }}

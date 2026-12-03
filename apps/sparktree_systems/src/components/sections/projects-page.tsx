@@ -152,8 +152,9 @@ export function ProjectsPage() {
           eyebrow="Documentación de proyecto"
           title="Cada caso se sustenta con alcance, entregables y resultados verificables."
           media={{
-            src: '/images/secciones/proyectos-documentacion.webp',
-            alt: 'Ilustración de un equipo revisando documentación técnica, un cronograma y un panel de indicadores sobre una mesa de reuniones.',
+            type: 'gif',
+            src: '/consultoria-proyectos.gif',
+            alt: 'Animación de consultoría y gestión de proyectos tecnológicos con tableros y cronogramas.',
           }}
           chips={['Contexto', 'Reto', 'Solución', 'Resultados']}
           action={{ label: 'Cuéntanos tu proyecto', href: '/contacto' }}

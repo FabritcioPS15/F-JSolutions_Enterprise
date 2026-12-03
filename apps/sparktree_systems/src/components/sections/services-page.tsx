@@ -385,8 +385,9 @@ export function ServicesPage() {
         eyebrow="Soporte en campo"
         title="Remoto cuando alcanza, en sitio cuando la operación lo exige."
         media={{
-          src: '/images/secciones/servicios-soporte.webp',
-          alt: 'Ilustración de un técnico configurando un switch y un access point junto a una agente de mesa de ayuda.',
+          type: 'gif',
+          src: '/soporte-ti.gif',
+          alt: 'Animación de un equipo de soporte técnico atendiendo empresas de forma remota y en sitio.',
         }}
         chips={['Mesa de ayuda', 'Visitas programadas', 'Mantenimiento']}
         action={{ label: 'Ver soporte TI', href: '/soporte-ti' }}

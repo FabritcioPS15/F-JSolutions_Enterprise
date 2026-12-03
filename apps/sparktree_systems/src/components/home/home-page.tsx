@@ -498,6 +498,17 @@ export function HomePage() {
               </p>
             </Reveal>
 
+            <Reveal delay={60} className="mt-8">
+              <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-border">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/soluciones-empresas.gif"
+                  alt="Animación de soluciones tecnológicas para empresas: infraestructura, soporte, seguridad y software trabajando en conjunto."
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
+            </Reveal>
+
             <div className="mt-10 grid gap-5 lg:grid-cols-3">
               {companyProfiles.map((profile, index) => {
                 const Icon = profile.icon

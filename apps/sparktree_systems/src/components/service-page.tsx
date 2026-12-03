@@ -182,8 +182,9 @@ export function ServicePage({
           eyebrow="Desarrollo por etapas"
           title="Sistemas que ordenan la operación, no que la complican."
           media={{
-            src: '/images/secciones/sistemas-software.webp',
-            alt: 'Ilustración isométrica de un desarrollador frente a paneles de software, un editor de código, una base de datos y una nube conectados.',
+            type: 'gif',
+            src: '/automatizacion.gif',
+            alt: 'Animación de flujos de trabajo y automatización de procesos conectando aplicaciones y datos.',
           }}
           chips={['Diseño funcional', 'Desarrollo', 'Soporte evolutivo']}
           action={{ label: 'Cuéntanos tu proyecto', href: '#solicitud' }}
@@ -278,8 +279,9 @@ export function ServicePage({
           eyebrow="Soporte remoto y en sitio"
           title="Resolvemos la incidencia hoy y dejamos registro para que no vuelva a repetirse."
           media={{
-            src: '/images/secciones/soporte-remoto.webp',
-            alt: 'Ilustración de un especialista de soporte con audífonos frente a dos monitores con panel de tickets y disponibilidad.',
+            type: 'gif',
+            src: '/soporte-ti.gif',
+            alt: 'Animación de un equipo de soporte técnico atendiendo incidencias de forma remota y en sitio.',
           }}
           chips={['Mesa de ayuda', 'Visitas programadas', 'SLA por escrito']}
           action={{ label: 'Armar mi cotización', href: '#cotizacion' }}
@@ -341,8 +343,9 @@ export function ServicePage({
             eyebrow="Implementación"
             title="Redes y servidores instalados, probados y documentados."
             media={{
-              src: '/images/secciones/infraestructura-red.webp',
-              alt: 'Ilustración de un rack abierto con switches, patch panels y cableado estructurado, con un técnico verificando desde una laptop.',
+              type: 'gif',
+              src: '/redes.gif',
+              alt: 'Animación de una red corporativa con servidores, switches y cableado estructurado en operación.',
             }}
             chips={['Cableado estructurado', 'Racks y switches', 'Pruebas de estabilidad']}
             action={{ label: 'Solicitar diagnóstico', href: '#solicitud' }}

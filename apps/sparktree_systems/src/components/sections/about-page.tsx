@@ -402,8 +402,9 @@ export function AboutPage() {
         eyebrow="Nuestro equipo"
         title="Tecnología con trabajo en sitio y entregables documentados."
         media={{
-          src: '/images/secciones/nosotros-equipo.webp',
-          alt: 'Ilustración de un equipo técnico revisando una topología de red frente a un rack de servidores.',
+          type: 'gif',
+          src: '/nosotros.gif',
+          alt: 'Animación del equipo técnico de SparkTree Systems trabajando en infraestructura y soporte.',
         }}
         chips={['Diagnóstico', 'Implementación', 'Acta de entrega']}
         action={{ label: 'Conocer cómo trabajamos', href: '/como-trabajamos' }}
