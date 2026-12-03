@@ -18,6 +18,7 @@ import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EditorialHero } from '@/components/heroes'
 import { HeroAction } from '@/components/heroes/hero-primitives'
 import { ContactForm } from '@/components/forms/contact-form'
+import { MediaBand } from '@/components/sections/media-band'
 import { EMPRESA } from '@/lib/constants'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
@@ -230,6 +231,17 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <MediaBand
+        eyebrow="Visítanos o escríbenos"
+        title="Un equipo técnico real, con nombre, tiempo de respuesta y una recomendación concreta."
+        media={{
+          src: '/images/secciones/contacto-oficina.webp',
+          alt: 'Ilustración de una recepción de oficina moderna donde una ejecutiva atiende a dos visitantes con equipaje de trabajo.',
+        }}
+        chips={['Oficina en Lima', 'Reuniones virtuales', 'Cobertura nacional']}
+        action={{ label: 'Escribir un mensaje', href: '#formulario' }}
+      />
 
       {/* Cierre */}
       <section className="bg-card">

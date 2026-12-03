@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -33,6 +34,7 @@ import { MediaBand } from '@/components/sections/media-band'
 import { ServiceQuoteForm } from '@/components/sections/service-quote-form'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { ProcessSequence } from '@/components/ui/process-sequence'
+import { servicesFaqs } from '@/lib/faqs'
 import { getServicesByCategory } from '@/lib/services'
 import { storeUrl } from '@/lib/store-url'
 
@@ -135,32 +137,7 @@ const stats = [
   { value: 'Por escrito', label: 'Compromisos y SLA' },
 ]
 
-const faqs = [
-  {
-    q: '¿Cómo empieza un proyecto con SparkTree?',
-    a: 'Agendamos una conversación de diagnóstico sin costo. Revisamos tu necesidad, alcance y presupuesto, y en pocos días recibes una propuesta con etapas, entregables y costos.',
-  },
-  {
-    q: '¿Puedo contratar soporte sin comprar equipos?',
-    a: 'Sí. Los planes de soporte son independientes de la compra de hardware. Podemos gestionar los equipos que ya tienes, incluso si fueron adquiridos en otro proveedor.',
-  },
-  {
-    q: '¿Trabajan con empresas fuera de Lima?',
-    a: 'Sí. El soporte remoto cubre todo el Perú y coordinamos visitas en sitio para proyectos de implementación, redes y mantenimiento según el alcance acordado.',
-  },
-  {
-    q: '¿Qué incluye el mantenimiento preventivo?',
-    a: 'Incluye revisión de hardware, limpieza, actualizaciones, verificación de respaldos y un reporte del estado de cada equipo, con recomendaciones de mejora.',
-  },
-  {
-    q: '¿En cuánto tiempo implementan una red o un servidor?',
-    a: 'Depende del tamaño y la complejidad. Una red de oficina pequeña puede tomar entre 2 y 5 días; servidores o proyectos multisitio se planifican por etapas con fechas claras.',
-  },
-  {
-    q: '¿Ofrecen facturación electrónica y crédito corporativo?',
-    a: 'Sí. Emitimos facturas electrónicas y evaluamos condiciones de pago para empresas con historial comercial. Las condiciones se detallan en la propuesta.',
-  },
-]
+const faqs = servicesFaqs
 
 export function ServicesPage() {
   return (
@@ -306,6 +283,15 @@ export function ServicesPage() {
             </div>
 
             <div className="rounded-2xl border border-border bg-card/80 p-5 shadow-sm backdrop-blur">
+              <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted">
+                <Image
+                  src="/images/secciones/alquiler-equipos.webp"
+                  alt="Ilustración de laptops, computadoras de escritorio y cajas de equipos listos para entregar en alquiler."
+                  fill
+                  sizes="(min-width: 1024px) 420px, calc(100vw - 48px)"
+                  className="object-cover"
+                />
+              </div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
                 Lo que estamos evaluando
               </p>

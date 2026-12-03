@@ -981,18 +981,33 @@ function SearchAutocomplete({
 
 function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
   const storeHref = storeUrl('/productos')
-  const storeHost = useMemo(() => {
+  const [leaving, setLeaving] = useState(false)
+  const ctaRef = useRef<HTMLAnchorElement>(null)
+  const storeLabel = useMemo(() => {
     try {
-      return new URL(storeHref).host
+      const host = new URL(storeHref).host
+      return /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host)
+        ? 'Tienda oficial del ecosistema'
+        : host
     } catch {
       return 'SparkTree Store'
     }
   }, [storeHref])
 
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimer = window.setTimeout(() => ctaRef.current?.focus(), 80)
+    return () => {
+      window.clearTimeout(focusTimer)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
+
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[200] flex items-end justify-center p-3 sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-[220ms] ease-out motion-reduce:animate-none"
+        className="absolute inset-0 bg-[#020A14]/75 backdrop-blur-md animate-in fade-in duration-200 ease-out motion-reduce:animate-none"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -1001,51 +1016,127 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="store-redirect-title"
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in fade-in zoom-in-[97%] slide-in-from-bottom-1 duration-[240ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none"
+        aria-describedby="store-redirect-description"
+        className="relative w-full max-w-[520px] overflow-hidden rounded-[28px] bg-white text-slate-900 shadow-[0_40px_120px_-40px_rgba(2,12,27,0.75)] animate-in fade-in zoom-in-[98%] slide-in-from-bottom-2 duration-[260ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none"
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Cerrar aviso"
-          className="absolute right-3 top-3 grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        >
-          <X className="size-4" />
-        </button>
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#0F86B8] via-[#1769AA] to-[#12568C] px-6 pb-6 pt-5 text-white sm:px-8 sm:pt-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-white/15 blur-[70px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-20 bottom-0 size-48 rounded-full bg-[#5EEAD4]/25 blur-[80px]"
+          />
 
-        <div className="px-6 pb-5 pt-6">
-          <span className="mb-4 grid size-12 place-items-center rounded-xl border border-[#1769AA]/25 bg-tint-blue text-blue-ink">
-            <Store className="size-6" />
-          </span>
-          <h2 id="store-redirect-title" className="text-lg font-bold text-foreground">
-            Te llevamos a SparkTree Store
+          <div className="relative flex items-center justify-between gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/sparktree-horizontal.png"
+              alt="SparkTree Store"
+              className="h-8 w-auto object-contain sm:h-9"
+            />
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm">
+                <span className="relative flex size-1.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#5EEAD4] opacity-75 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-[#5EEAD4]" />
+                </span>
+                Tienda oficial
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Cerrar aviso"
+                className="grid size-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white/80 transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+          </div>
+
+          <h2
+            id="store-redirect-title"
+            className="relative mt-5 font-heading text-[1.45rem] font-bold leading-snug tracking-[-0.02em] sm:text-2xl"
+          >
+            Tu próximo equipo está en SparkTree Store
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            Vas a salir de SparkTree Systems para entrar a nuestra tienda oficial de hardware y
-            equipamiento TI, donde podrás comparar precios, stock y cotizar productos.
+          <p
+            id="store-redirect-description"
+            className="relative mt-2 max-w-[42ch] text-[13px] leading-relaxed text-white/80"
+          >
+            Hardware, redes y periféricos con stock y precios actualizados. Vas a salir de
+            SparkTree Systems para completar tu compra en la tienda.
           </p>
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
-            <Store className="size-3.5 shrink-0 text-blue-ink" />
-            <span className="truncate font-medium text-foreground">{storeHost}</span>
-            <span>· tienda oficial</span>
+        </div>
+
+        <div className="px-6 pb-5 pt-5 sm:px-8">
+          <ul className="grid grid-cols-3 gap-2">
+            {[
+              { icon: Package, label: 'Stock real' },
+              { icon: Tag, label: 'Precios en línea' },
+              { icon: ShieldCheck, label: 'Garantía de marca' },
+            ].map((item) => (
+              <li
+                key={item.label}
+                className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 py-3 text-center"
+              >
+                <item.icon className="size-4 text-[#1769AA]" aria-hidden="true" />
+                <span className="text-[10.5px] font-semibold leading-tight text-slate-600">
+                  {item.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
+            <Globe className="size-4 shrink-0 text-[#1769AA]" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                Destino
+              </span>
+              <span className="block truncate text-xs font-semibold text-slate-800">
+                {storeLabel}
+              </span>
+            </span>
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-inset ring-emerald-600/15">
+              Seguro
+            </span>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-border bg-muted/40 px-6 py-4 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            className="order-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted sm:order-1"
-          >
-            Seguir aquí
-          </button>
-          <a
-            href={storeHref}
-            autoFocus
-            className="order-1 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#1769AA] to-[#12568C] px-4 py-2.5 text-sm font-semibold text-white transition hover:from-[#12568C] hover:to-[#1769AA] sm:order-2"
-          >
-            Ir a la tienda
-            <ArrowUpRight className="size-4" />
-          </a>
+        <div className="flex flex-col gap-2 border-t border-slate-200 bg-slate-50/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="order-2 text-[11px] leading-4 text-slate-400 sm:order-1">
+            Se abrirá en esta pestaña.
+          </p>
+          <div className="order-1 flex flex-col gap-2 sm:order-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={onClose}
+              className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/30"
+            >
+              Seguir aquí
+            </button>
+            <a
+              ref={ctaRef}
+              id="store-redirect-cta"
+              href={storeHref}
+              onClick={() => setLeaving(true)}
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2A82C4] to-[#1769AA] px-5 text-sm font-bold text-white shadow-[0_16px_32px_-16px_rgba(23,105,170,0.85)] transition hover:from-[#1769AA] hover:to-[#2A82C4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/45"
+            >
+              {leaving ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  Abriendo tienda…
+                </>
+              ) : (
+                <>
+                  Entrar a la tienda
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </>
+              )}
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1202,7 +1293,9 @@ export function EnhancedHeader() {
     const term = query.trim()
     if (menuOpen) markMobileNavigation()
     if (!term) {
-      window.location.href = storeUrl('/productos')
+      setMenuOpen(false)
+      setOpenMobileSection(null)
+      setRedirectOpen(true)
       return
     }
     router.push(`/buscar?q=${encodeURIComponent(term)}`)

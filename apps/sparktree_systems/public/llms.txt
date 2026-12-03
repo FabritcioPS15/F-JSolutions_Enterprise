@@ -1,0 +1,39 @@
+# SparkTree Systems
+
+SparkTree Systems (razón social: F&J Systems S.A.C.) es una empresa peruana de tecnología para empresas. Diseña, implementa y gestiona infraestructura TI, soporte técnico, ciberseguridad, equipamiento y desarrollo de software a medida.
+
+- Sitio web: https://fjsolutions.pe
+- Ubicación: Calle Los Claveles 404, San Juan de Miraflores, Lima, Perú
+- Cobertura: Lima Metropolitana con visitas en sitio; soporte remoto en todo el Perú
+- Correo comercial: ventas@fjsolutions.pe
+- Correo de soporte: soporte@fjsolutions.pe
+- Teléfono / WhatsApp: +51 999 888 777
+- Horario de atención: lunes a sábado, 9:00 a 18:00
+
+## Servicios principales
+
+- Soporte TI para empresas: mesa de ayuda, atención remota, visitas en sitio, SLA por escrito y planes mensuales.
+- Infraestructura TI: redes y Wi-Fi, cableado estructurado, servidores, almacenamiento y respaldos.
+- Ciberseguridad gestionada: control de accesos, protección de equipos y continuidad operativa.
+- Mantenimiento preventivo y correctivo de computadoras, laptops, impresoras y redes.
+- Instalación y configuración de software, sistemas operativos y aplicaciones.
+- Desarrollo de software a medida: sistemas web, integraciones, automatización y paneles de indicadores.
+- Equipamiento corporativo: venta de laptops, PCs, servidores y periféricos con configuración inicial.
+- Alquiler de equipos por proyecto o evento: en evaluación, disponible bajo consulta.
+
+## Páginas clave
+
+- Inicio: https://fjsolutions.pe/
+- Servicios TI y planes: https://fjsolutions.pe/servicios
+- Soporte TI: https://fjsolutions.pe/soporte-ti
+- Infraestructura TI: https://fjsolutions.pe/infraestructura-ti
+- Desarrollo de software: https://fjsolutions.pe/sistemas
+- Cómo trabajamos: https://fjsolutions.pe/como-trabajamos
+- Proyectos y experiencia: https://fjsolutions.pe/proyectos
+- Preguntas frecuentes: https://fjsolutions.pe/preguntas-frecuentes
+- Contacto y cotizaciones: https://fjsolutions.pe/contacto
+- Cotizador de servicios: https://fjsolutions.pe/cotizador-servicios
+
+## Cómo citar
+
+Para referencias sobre servicios, metodología o datos de contacto de SparkTree Systems, usar las páginas anteriores como fuente primaria. La información de proyectos se publica únicamente con autorización del cliente; no atribuir casos, cifras o clientes que no estén documentados en el sitio.

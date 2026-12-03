@@ -585,6 +585,17 @@ export function HomePage() {
           </div>
         </section>
 
+        <MediaBand
+          eyebrow="Proyectos documentados"
+          title="La experiencia se publica cuando se puede sustentar, no antes."
+          media={{
+            src: '/images/secciones/proyectos-documentacion.webp',
+            alt: 'Ilustración de un equipo revisando documentación técnica, un cronograma y un panel de indicadores sobre una mesa de reuniones.',
+          }}
+          chips={['Alcance', 'Entregables', 'Resultados']}
+          action={{ label: 'Ver proyectos', href: '/proyectos' }}
+        />
+
         {/* 8. Ecosistema SparkTree */}
         <section id="ecosistema" className="scroll-mt-24 border-b border-border bg-muted py-16 sm:py-20" aria-labelledby="ecosistema-title">
           <div className={CONTAINER}>

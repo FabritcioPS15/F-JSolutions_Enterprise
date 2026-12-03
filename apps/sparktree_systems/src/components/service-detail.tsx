@@ -20,6 +20,7 @@ import { AddToQuoteButton } from '@/components/quote/add-to-quote-button'
 import { HERO_BODY, HERO_TITLE_SIZE } from '@/components/heroes/hero-primitives'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { ProcessSequence } from '@/components/ui/process-sequence'
+import { MediaBand } from '@/components/sections/media-band'
 import { EMPRESA } from '@/lib/constants'
 import {
   getServicePathFor,
@@ -59,6 +60,30 @@ const categoryIcons: Record<ServiceCategory, typeof Headset> = {
   'Soporte TI': Headset,
   'Infraestructura TI': Network,
   'Desarrollo de software': Code2,
+}
+
+const categoryMedia: Record<
+  ServiceCategory,
+  { src: string; alt: string; eyebrow: string; title: string }
+> = {
+  'Soporte TI': {
+    src: '/images/secciones/mantenimiento-equipos.webp',
+    alt: 'Ilustración de un técnico dando mantenimiento a una laptop en un banco de trabajo, con herramientas y diagnóstico en pantalla.',
+    eyebrow: 'Soporte en operación',
+    title: 'Equipos revisados, incidencias resueltas y cada intervención documentada.',
+  },
+  'Infraestructura TI': {
+    src: '/images/secciones/infraestructura-red.webp',
+    alt: 'Ilustración de un rack con switches, cableado estructurado y un técnico verificando la red desde una laptop.',
+    eyebrow: 'Implementación',
+    title: 'Redes, servidores y cableado instalados, probados y documentados.',
+  },
+  'Desarrollo de software': {
+    src: '/images/secciones/sistemas-software.webp',
+    alt: 'Ilustración de un desarrollador frente a paneles de software, una base de datos y servicios en la nube.',
+    eyebrow: 'Desarrollo por etapas',
+    title: 'Sistemas que ordenan la operación y crecen con tu empresa.',
+  },
 }
 
 
@@ -265,6 +290,19 @@ export function ServiceDetail({
           </div>
         </div>
       </section>
+
+      {!service.heroImage && (
+        <MediaBand
+          eyebrow={categoryMedia[service.category].eyebrow}
+          title={categoryMedia[service.category].title}
+          media={{
+            src: categoryMedia[service.category].src,
+            alt: categoryMedia[service.category].alt,
+          }}
+          chips={service.includes.slice(0, 3).map((item) => item.title)}
+          action={{ label: 'Solicitar diagnóstico', href: '/contacto' }}
+        />
+      )}
 
       {/* ─── Cómo trabajamos ─── */}
       <section className="border-b border-border bg-muted">

@@ -12,6 +12,7 @@ import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EditorialHero } from '@/components/heroes'
 import { HeroAction } from '@/components/heroes/hero-primitives'
 import { Reveal } from '@/components/home/reveal'
+import { MediaBand } from '@/components/sections/media-band'
 import { ProcessSequence } from '@/components/ui/process-sequence'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
@@ -146,6 +147,17 @@ export function ProjectsPage() {
             </Reveal>
           </div>
         </section>
+
+        <MediaBand
+          eyebrow="Documentación de proyecto"
+          title="Cada caso se sustenta con alcance, entregables y resultados verificables."
+          media={{
+            src: '/images/secciones/proyectos-documentacion.webp',
+            alt: 'Ilustración de un equipo revisando documentación técnica, un cronograma y un panel de indicadores sobre una mesa de reuniones.',
+          }}
+          chips={['Contexto', 'Reto', 'Solución', 'Resultados']}
+          action={{ label: 'Cuéntanos tu proyecto', href: '/contacto' }}
+        />
 
         {/* Casos en preparación */}
         <section className="bg-card py-16 sm:py-20" aria-labelledby="casos-title">

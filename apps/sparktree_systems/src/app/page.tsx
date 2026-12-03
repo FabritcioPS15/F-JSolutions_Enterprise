@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { HomePage } from '@/components/home/home-page'
-import { SITE_URL } from '@/lib/site'
+import { organizationSchema, websiteSchema } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
   title: 'SparkTree Systems | Tecnología para empresas: infraestructura, soporte y seguridad',
@@ -18,25 +18,9 @@ export const metadata: Metadata = {
   },
 }
 
-const organizationJsonLd = {
+const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'SparkTree Systems',
-  url: SITE_URL,
-  description:
-    'Infraestructura TI, soporte gestionado, seguridad tecnológica y equipamiento para empresas.',
-  areaServed: {
-    '@type': 'Country',
-    name: 'Perú',
-  },
-  knowsAbout: [
-    'Infraestructura TI',
-    'Soporte técnico empresarial',
-    'Redes y conectividad',
-    'Cableado estructurado',
-    'Seguridad tecnológica',
-    'Equipamiento empresarial',
-  ],
+  '@graph': [organizationSchema(), websiteSchema()],
 }
 
 export default function Page() {
@@ -44,7 +28,7 @@ export default function Page() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c') }}
       />
       <HomePage />
     </>

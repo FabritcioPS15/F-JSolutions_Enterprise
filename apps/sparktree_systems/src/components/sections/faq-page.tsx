@@ -15,137 +15,13 @@ import {
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EditorialHero } from '@/components/heroes'
 import { HeroAction } from '@/components/heroes/hero-primitives'
+import { MediaBand } from '@/components/sections/media-band'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { EMPRESA } from '@/lib/constants'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
 
-type FAQCategory = 'todas' | 'general' | 'soporte' | 'software' | 'hardware' | 'facturacion'
-
-interface FAQItem {
-  id: string
-  category: FAQCategory
-  categoryLabel: string
-  q: string
-  a: string
-}
-
-const faqsData: FAQItem[] = [
-  // General & Empresa
-  {
-    id: 'gen-1',
-    category: 'general',
-    categoryLabel: 'General y Empresa',
-    q: '¿Cómo empieza un proyecto con SparkTree Systems?',
-    a: 'Iniciamos con una conversación de diagnóstico sin costo. Escuchamos tus necesidades operativas, evaluamos tu infraestructura actual y preparamos una propuesta técnica y comercial con alcance, cronograma y presupuesto cerrado.',
-  },
-  {
-    id: 'gen-2',
-    category: 'general',
-    categoryLabel: 'General y Empresa',
-    q: '¿Atienden a empresas fuera de Lima o en provincias?',
-    a: 'Sí. Brindamos soporte remoto a nivel nacional en todo el Perú. Para proyectos de cableado, servidores, redes y despliegues masivos de hardware coordinamos visitas técnicas presenciales en provincias según el cronograma acordado.',
-  },
-  {
-    id: 'gen-3',
-    category: 'general',
-    categoryLabel: 'General y Empresa',
-    q: '¿Tienen oficina o local de atención comercial?',
-    a: 'Sí, nuestras oficinas centrales están ubicadas en Calle Los Claveles 404, San Juan de Miraflores, Lima. Coordinamos reuniones presenciales o virtuales previas para revisar proyectos corporativos.',
-  },
-
-  // Soporte TI & Redes
-  {
-    id: 'sop-1',
-    category: 'soporte',
-    categoryLabel: 'Soporte TI y Redes',
-    q: '¿Pueden dar soporte a computadoras que no fueron compradas con ustedes?',
-    a: 'Por supuesto. Nuestro servicio de mesa de ayuda y soporte técnico es totalmente independiente del proveedor donde compraste tus equipos. Inventariamos tu parque tecnológico actual y le damos mantenimiento preventivo y correctivo.',
-  },
-  {
-    id: 'sop-2',
-    category: 'soporte',
-    categoryLabel: 'Soporte TI y Redes',
-    q: '¿Cuáles son los tiempos de respuesta (SLA) para incidencias urgentes?',
-    a: 'Para incidencias críticas que paralizan la operación (por ejemplo: caída del servidor central, fallo en router o cajas de cobro), nuestro SLA de atención remota es inferior a 35 minutos y coordinamos visita de emergencia en menos de 2 a 4 horas en Lima Metropolitana.',
-  },
-  {
-    id: 'sop-3',
-    category: 'soporte',
-    categoryLabel: 'Soporte TI y Redes',
-    q: '¿Qué incluye el mantenimiento preventivo de equipos y redes?',
-    a: 'Incluye limpieza física interna (eliminación de polvo, cambio de pasta térmica), diagnóstico de salud de discos y memorias, depuración de software malicioso, actualización de parches de seguridad, verificación de respaldos y reporte técnico de vida útil.',
-  },
-
-  // Desarrollo de Software
-  {
-    id: 'soft-1',
-    category: 'software',
-    categoryLabel: 'Desarrollo de Software',
-    q: '¿Desarrollan sistemas a medida o adaptan plataformas existentes?',
-    a: 'Ambas opciones según tu necesidad y presupuesto. Desarrollamos aplicaciones web a medida desde cero para flujos específicos, o integramos herramientas open-source y APIs corporativas para acelerar tiempos de salida.',
-  },
-  {
-    id: 'soft-2',
-    category: 'software',
-    categoryLabel: 'Desarrollo de Software',
-    q: '¿Quién es dueño del código fuente y de la base de datos al terminar?',
-    a: 'Tu empresa es 100% propietaria del código fuente, arquitectura y bases de datos una vez culminado el proyecto y liquidado el pago. No generamos dependencias cautivas ni penalidades de salida.',
-  },
-  {
-    id: 'soft-3',
-    category: 'software',
-    categoryLabel: 'Desarrollo de Software',
-    q: '¿Pueden integrar nuestro sistema con la facturación electrónica de SUNAT?',
-    a: 'Sí. Contamos con amplia experiencia conectando sistemas de ventas, ERPs y plataformas de pedidos directamente con proveedores autorizados (PSE/OSE) o los web services oficiales de SUNAT para emisión automática de boletas, facturas y guías.',
-  },
-
-  // Suministro & Hardware
-  {
-    id: 'hard-1',
-    category: 'hardware',
-    categoryLabel: 'Suministro y Hardware',
-    q: '¿Los equipos y componentes cuentan con garantía oficial?',
-    a: 'Todos nuestros productos nuevos cuentan con garantía oficial de marca (HP, Lenovo, Dell, ASUS, Kingston, Epson, etc.) que va desde 12 hasta 36 meses. Nosotros canalizamos directamente la garantía para que no pierdas tiempo en trámites complejos.',
-  },
-  {
-    id: 'hard-2',
-    category: 'hardware',
-    categoryLabel: 'Suministro y Hardware',
-    q: '¿Los computadores se entregan configurados y listos para trabajar?',
-    a: 'Sí. Nuestro servicio corporativo incluye preconfiguración básica: sistema operativo activado, paquetería de oficina, antivirus, configuración de usuario y conexión al dominio si tu empresa lo requiere.',
-  },
-  {
-    id: 'hard-3',
-    category: 'hardware',
-    categoryLabel: 'Suministro y Hardware',
-    q: '¿Realizan cotizaciones por volumen para equipar oficinas completas?',
-    a: 'Sí. Preparamos cotizaciones corporativas con precios diferenciados por volumen para licitaciones, aperturas de sede o renovación total de parque informático.',
-  },
-
-  // Cotizaciones, Facturación & Pagos
-  {
-    id: 'fact-1',
-    category: 'facturacion',
-    categoryLabel: 'Facturación y Pagos',
-    q: '¿Emiten factura comercial con RUC y crédito corporativo?',
-    a: 'Emitimos Factura o Boleta Electrónica formal con RUC (incluye IGV detallado). Para clientes corporativos recurrentes evaluamos líneas de crédito a 15, 30 o 45 días previa aprobación de nuestro departamento financiero.',
-  },
-  {
-    id: 'fact-2',
-    category: 'facturacion',
-    categoryLabel: 'Facturación y Pagos',
-    q: '¿Cuánto tiempo de vigencia tiene una cotización recibida?',
-    a: 'Las cotizaciones de servicios y proyectos tienen una vigencia estándar de 15 días calendario. Para componentes de hardware con precios en dólares o stock limitado, la vigencia puede ser de 3 a 7 días.',
-  },
-  {
-    id: 'fact-3',
-    category: 'facturacion',
-    categoryLabel: 'Facturación y Pagos',
-    q: '¿Cuáles son las formas de pago aceptadas?',
-    a: 'Aceptamos transferencias bancarias directas (BCP, BBVA, Interbank en soles y dólares), cheques corporativos, tarjetas de crédito/débito y transferencias interbancarias (CCI).',
-  },
-]
+import { faqPageItems, type FaqCategory } from '@/lib/faqs'
 
 const categories = [
   { id: 'todas', label: 'Todas las preguntas' },
@@ -157,11 +33,11 @@ const categories = [
 ]
 
 export function FaqPage() {
-  const [selectedCategory, setSelectedCategory] = useState<FAQCategory>('todas')
+  const [selectedCategory, setSelectedCategory] = useState<FaqCategory>('todas')
   const [searchQuery, setSearchQuery] = useState('')
 
   const filteredFaqs = useMemo(() => {
-    return faqsData.filter((item) => {
+    return faqPageItems.filter((item) => {
       const matchesCategory = selectedCategory === 'todas' || item.category === selectedCategory
       const query = searchQuery.trim().toLowerCase()
       const matchesQuery =
@@ -245,7 +121,7 @@ export function FaqPage() {
                   <button
                     key={cat.id}
                     type="button"
-                    onClick={() => setSelectedCategory(cat.id as FAQCategory)}
+                    onClick={() => setSelectedCategory(cat.id as FaqCategory)}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
                       active
                         ? 'bg-[#1769AA] text-white shadow-sm'
@@ -259,6 +135,17 @@ export function FaqPage() {
             </div>
           </div>
         </section>
+
+        <MediaBand
+          eyebrow="Soporte y continuidad"
+          title="Detrás de cada respuesta hay un proceso técnico y un responsable identificado."
+          media={{
+            src: '/images/secciones/soporte-remoto.webp',
+            alt: 'Ilustración de un especialista de soporte con audífonos frente a monitores con panel de tickets y disponibilidad.',
+          }}
+          chips={['SLA definidos', 'Atención remota', 'Visitas en sitio']}
+          action={{ label: 'Hablar con soporte', href: '/contacto' }}
+        />
 
         {/* Listado de Acordeones */}
         <section className="py-12 sm:py-18" aria-label="Listado de preguntas frecuentes">

@@ -273,6 +273,19 @@ export function ServicePage({
         </section>
       )}
 
+      {kind === 'soporte' && (
+        <MediaBand
+          eyebrow="Soporte remoto y en sitio"
+          title="Resolvemos la incidencia hoy y dejamos registro para que no vuelva a repetirse."
+          media={{
+            src: '/images/secciones/soporte-remoto.webp',
+            alt: 'Ilustración de un especialista de soporte con audífonos frente a dos monitores con panel de tickets y disponibilidad.',
+          }}
+          chips={['Mesa de ayuda', 'Visitas programadas', 'SLA por escrito']}
+          action={{ label: 'Armar mi cotización', href: '#cotizacion' }}
+        />
+      )}
+
       {kind === 'infraestructura' && (
         <>
           <ServiceHero

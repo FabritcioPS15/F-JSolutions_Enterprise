@@ -8,6 +8,15 @@ import { HERO_CONTAINER } from '@/components/heroes/hero-primitives'
 export const metadata: Metadata = {
   title: 'Blog | SparkTree Systems',
   description: 'Artículos y noticias sobre tecnología, soporte TI, ciberseguridad y más.',
+  alternates: { canonical: '/blog' },
+  openGraph: {
+    title: 'Blog | SparkTree Systems',
+    description: 'Artículos y noticias sobre tecnología, soporte TI, ciberseguridad y más.',
+    url: '/blog',
+    siteName: 'SparkTree Systems',
+    locale: 'es_PE',
+    type: 'website',
+  },
 }
 
 export default function BlogPage() {

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -71,6 +72,8 @@ type Project = {
   context: string
   actions: string[]
   tags: string[]
+  image: string
+  imageAlt: string
 }
 
 const projects: Project[] = [
@@ -86,6 +89,9 @@ const projects: Project[] = [
       'Documentación de la red y pruebas de estabilidad',
     ],
     tags: ['Redes', 'Wi-Fi', 'Cableado'],
+    image: '/images/secciones/infraestructura-red.webp',
+    imageAlt:
+      'Ilustración de un rack de red con switches, cableado estructurado y un técnico verificando la conectividad.',
   },
   {
     sector: 'Comercio y retail',
@@ -99,6 +105,9 @@ const projects: Project[] = [
       'Inventario e historial por equipo',
     ],
     tags: ['Soporte TI', 'SLA', 'Inventario'],
+    image: '/images/secciones/soporte-remoto.webp',
+    imageAlt:
+      'Ilustración de un especialista de mesa de ayuda con audífonos frente a monitores con tickets y disponibilidad.',
   },
   {
     sector: 'Distribución',
@@ -112,6 +121,9 @@ const projects: Project[] = [
       'Reportes operativos para gerencia',
     ],
     tags: ['Software', 'Integración', 'Reportes'],
+    image: '/images/secciones/sistemas-software.webp',
+    imageAlt:
+      'Ilustración de una interfaz de software a medida con módulos de inventario, ventas y reportes.',
   },
   {
     sector: 'Salud',
@@ -125,6 +137,9 @@ const projects: Project[] = [
       'Monitoreo de fallas y alertas tempranas',
     ],
     tags: ['Respaldos', 'Seguridad', 'Continuidad'],
+    image: '/images/secciones/home-operacion.webp',
+    imageAlt:
+      'Ilustración de una oficina conectada con servidores, respaldos en la nube y monitoreo de continuidad.',
   },
   {
     sector: 'Educación',
@@ -138,6 +153,9 @@ const projects: Project[] = [
       'Despliegue por aula y acta de entrega',
     ],
     tags: ['Hardware', 'Despliegue', 'Configuración'],
+    image: '/images/secciones/alquiler-equipos.webp',
+    imageAlt:
+      'Ilustración de laptops y equipos de escritorio preparados para el despliegue en una nueva sede.',
   },
   {
     sector: 'Logística',
@@ -151,6 +169,9 @@ const projects: Project[] = [
       'Alertas y reportes programados',
     ],
     tags: ['Automatización', 'Datos', 'Panel'],
+    image: '/images/secciones/proyectos-documentacion.webp',
+    imageAlt:
+      'Ilustración de un equipo revisando reportes operativos y un panel de indicadores sobre una mesa de trabajo.',
   },
 ]
 
@@ -430,6 +451,16 @@ export function AboutPage() {
                   <span className="font-mono text-[10px] text-muted-foreground">
                     {String(index + 1).padStart(2, '0')}
                   </span>
+                </div>
+
+                <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
 
                 <h3 className="mt-3 font-heading text-[15px] font-bold leading-5 tracking-[-0.02em] text-foreground">
