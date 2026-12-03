@@ -23,6 +23,7 @@ type SoftwareHeroProps = {
   primary?: { label: string; href: string }
   secondary?: { label: string; href: string }
   proof?: string[]
+  visual?: ReactNode
 }
 
 /**
@@ -41,6 +42,7 @@ export function SoftwareHero({
     'Automatización e integraciones',
     'Acompañamiento posterior',
   ],
+  visual,
 }: SoftwareHeroProps) {
   return (
     <HeroSection id={id} viewport>
@@ -67,9 +69,7 @@ export function SoftwareHero({
             {proof.length > 0 && <HeroProof items={proof} />}
           </div>
 
-          <div className="hidden min-w-0 sm:block">
-            <SoftwareVisual />
-          </div>
+          <div className="hidden min-w-0 sm:block">{visual ?? <SoftwareVisual />}</div>
         </div>
       </div>
     </HeroSection>

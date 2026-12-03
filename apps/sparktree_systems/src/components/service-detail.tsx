@@ -20,6 +20,7 @@ import { AddToQuoteButton } from '@/components/quote/add-to-quote-button'
 import { HERO_BODY, HERO_TITLE_SIZE } from '@/components/heroes/hero-primitives'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { ProcessSequence } from '@/components/ui/process-sequence'
+import { HeroGifVisual } from '@/components/heroes/hero-gif'
 import { MediaBand } from '@/components/sections/media-band'
 import { EMPRESA } from '@/lib/constants'
 import {
@@ -155,6 +156,7 @@ export function ServiceDetail({
 }: ServiceDetailProps) {
   const related = relatedServices ?? []
   const path = getServicePathFor(service)
+  const heroGif = serviceGifMedia[service.slug]
   const phoneHref = `tel:${EMPRESA.telefono.replace(/\s/g, '')}`
 
   const serviceJsonLd = {
@@ -283,8 +285,14 @@ export function ServiceDetail({
       ) : (
         <section className="hero-viewport-detail relative flex items-center overflow-hidden border-b border-border bg-gradient-to-br from-muted via-white to-brand-soft">
           <div className="pointer-events-none absolute -right-32 -top-24 size-96 rounded-full bg-[#1769AA]/10 blur-3xl" />
-          <div className={`relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8 ${HERO_BODY}`}>
-            <div className="min-w-0">
+          <div
+            className={
+              heroGif
+                ? `relative mx-auto grid w-full max-w-[1280px] flex-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12 lg:px-8 ${HERO_BODY}`
+                : `relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8 ${HERO_BODY}`
+            }
+          >
+            <div className={heroGif ? 'min-w-0 max-w-[620px]' : 'min-w-0'}>
               <h1
                 className={`max-w-2xl font-heading font-bold tracking-[-0.04em] text-foreground ${HERO_TITLE_SIZE.lg} leading-[1.08] sm:leading-[1.04]`}
               >
@@ -309,6 +317,11 @@ export function ServiceDetail({
                 Respuesta a solicitudes en menos de 24 horas hábiles.
               </p>
             </div>
+            {heroGif && (
+              <div className="hidden min-w-0 sm:block">
+                <HeroGifVisual src={heroGif.src} alt={heroGif.alt} />
+              </div>
+            )}
           </div>
         </section>
       )}

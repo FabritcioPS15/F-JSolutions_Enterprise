@@ -21,13 +21,8 @@ import {
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { MediaBand } from '@/components/sections/media-band'
 import { ServiceQuoteForm } from '@/components/sections/service-quote-form'
-import {
-  InfrastructureVisual,
-  QuoteHero,
-  ServiceHero,
-  SoftwareHero,
-  SupportVisual,
-} from '@/components/heroes'
+import { QuoteHero, ServiceHero, SoftwareHero } from '@/components/heroes'
+import { HeroGifVisual } from '@/components/heroes/hero-gif'
 import { getServicesByCategory, type ServiceDefinition } from '@/lib/services'
 import { storeUrl } from '@/lib/store-url'
 
@@ -137,6 +132,12 @@ export function ServicePage({
           description={item.description}
           primary={{ label: 'Cuéntanos tu proyecto', href: '#solicitud' }}
           secondary={{ label: 'Ver servicios TI', href: '/servicios' }}
+          visual={
+            <HeroGifVisual
+              src="/automatizacion.gif"
+              alt="Animación de flujos de trabajo y automatización de procesos."
+            />
+          }
         />
       )}
 
@@ -209,7 +210,12 @@ export function ServicePage({
             { label: 'Redes y Wi-Fi', hint: 'Conectividad estable', href: '/servicios/redes-y-conectividad', icon: <Network className="size-3.5" /> },
             { label: 'Respaldos', hint: 'Continuidad operativa', href: '/servicios/implementacion-de-infraestructura', icon: <ShieldCheck className="size-3.5" /> },
           ]}
-          visual={<SupportVisual />}
+          visual={
+            <HeroGifVisual
+              src="/soporte-ti.gif"
+              alt="Animación de un equipo de soporte técnico atendiendo incidencias."
+            />
+          }
         />
       )}
 
@@ -301,7 +307,12 @@ export function ServicePage({
             primary={{ label: 'Diseñar mi infraestructura', href: '#solicitud' }}
             secondary={{ label: 'Ver soporte TI', href: '/soporte-ti' }}
             proof={['Redes y cableado estructurado', 'Servidores y almacenamiento', 'Instalación en sitio']}
-            visual={<InfrastructureVisual />}
+            visual={
+              <HeroGifVisual
+                src="/redes.gif"
+                alt="Animación de una red corporativa con servidores y equipos conectados."
+              />
+            }
           />
 
           <section className="border-b border-border bg-card">
