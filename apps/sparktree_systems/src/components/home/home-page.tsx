@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -75,6 +76,8 @@ const solutionCategories = [
     href: '/infraestructura-ti',
     cta: 'Explorar infraestructura',
     accent: 'from-[#1769AA] to-[#00B8D9]',
+    image: '/images/secciones/infraestructura-red.webp',
+    imageAlt: 'Rack de servidores con switches, patch panels y cableado estructurado.',
   },
   {
     number: '02',
@@ -86,6 +89,8 @@ const solutionCategories = [
     href: '/servicios',
     cta: 'Ver servicios',
     accent: 'from-[#0F86B8] to-[#75D7E8]',
+    image: '/images/secciones/servicios-soporte.webp',
+    imageAlt: 'Técnico configurando un switch y un access point junto a una agente de mesa de ayuda.',
   },
   {
     number: '03',
@@ -97,6 +102,8 @@ const solutionCategories = [
     href: '/servicios/soporte-empresarial',
     cta: 'Conocer seguridad',
     accent: 'from-[#102A43] to-[#1769AA]',
+    image: '/images/secciones/home-operacion.webp',
+    imageAlt: 'Oficina conectada con estaciones de trabajo, servidores, red, respaldo en la nube y personal técnico.',
   },
   {
     number: '04',
@@ -108,6 +115,8 @@ const solutionCategories = [
     href: '/servicios/equipamiento-tecnologico-empresarial',
     cta: 'Ver equipamiento',
     accent: 'from-[#0E7490] to-[#00B8D9]',
+    image: '/images/secciones/nosotros-equipo.webp',
+    imageAlt: 'Equipo técnico revisando una topología de red frente a un rack de servidores.',
   },
 ]
 
@@ -256,8 +265,17 @@ export function HomePage() {
                     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#1769AA]/40 hover:shadow-[0_28px_60px_-38px_rgba(23,105,170,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${category.accent}`}
+                        className={`absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r ${category.accent}`}
                       />
+                      <div className="relative -mx-6 -mt-6 mb-5 h-36 overflow-hidden sm:-mx-7 sm:-mt-7 sm:h-40">
+                        <Image
+                          src={category.image}
+                          alt={category.imageAlt}
+                          fill
+                          sizes="(min-width: 768px) 45vw, calc(100vw - 48px)"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        />
+                      </div>
                       <div className="flex items-start justify-between gap-4">
                         <span className="grid size-11 place-items-center rounded-xl bg-tint-blue text-blue-ink">
                           <Icon className="size-5" />

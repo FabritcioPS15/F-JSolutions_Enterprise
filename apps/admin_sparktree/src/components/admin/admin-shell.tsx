@@ -951,7 +951,7 @@ export function AdminShell({
             aria-haspopup="menu"
             aria-expanded={unitMenuOpen}
             className={cn(
-              'group flex w-full items-center gap-2 rounded-xl border p-2 text-left transition duration-200',
+              'group flex w-full items-center gap-2 rounded-xl border p-2 text-left transition-all duration-200 ease-out',
               unitMenuOpen
                 ? 'border-[#7A67C9]/40 bg-white/[0.045]'
                 : 'border-slate-800/60 bg-white/[0.025] hover:border-slate-700 hover:bg-white/[0.04]'
@@ -984,7 +984,7 @@ export function AdminShell({
             </span>
             <ChevronDown
               className={cn(
-                'size-4 shrink-0 text-slate-500 transition-transform duration-200',
+                'size-4 shrink-0 text-slate-500 transition-transform duration-200 ease-out',
                 unitMenuOpen && 'rotate-180 text-[#C5BDF2]'
               )}
               aria-hidden="true"
@@ -1010,7 +1010,7 @@ export function AdminShell({
                     aria-checked={active}
                     onClick={() => selectUnit(unit.id)}
                     className={cn(
-                      'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors duration-150',
+                      'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-all duration-200 ease-out',
                       active
                         ? 'bg-[#7A67C9]/15 text-white'
                         : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
@@ -1028,7 +1028,7 @@ export function AdminShell({
                         src={unit.symbol}
                         alt=""
                         className={cn(
-                          'w-auto object-contain',
+                          'w-auto object-contain transition-all duration-200 ease-out',
                           unit.id === 'general' ? 'h-4.5' : 'h-6 max-w-[29px]'
                         )}
                       />
@@ -1098,23 +1098,23 @@ export function AdminShell({
                     aria-expanded={isOpen}
                     aria-controls={`nav-group-${section.area}`}
                     className={cn(
-                      'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-semibold transition-colors',
+                      'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-semibold transition-all duration-200 ease-out',
                       isOpen
                         ? 'text-white'
-                        : 'text-slate-400 hover:bg-white/[0.035] hover:text-white'
+                        : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
                     )}
                   >
                     <SectionIcon
                       className={cn(
-                        'size-[17px] shrink-0 transition-colors',
-                        isOpen ? 'text-[#C5BDF2]' : 'text-slate-500'
+                        'size-[17px] shrink-0 transition-all duration-200 ease-out',
+                        isOpen ? 'text-[#C5BDF2] scale-110' : 'text-slate-500 group-hover:scale-110'
                       )}
                       aria-hidden="true"
                     />
                     <span className="min-w-0 flex-1 truncate">{section.label}</span>
                     {sectionPending > 0 && (
                       <span
-                        className="grid size-[18px] shrink-0 place-items-center rounded-full bg-rose-500 text-[9.5px] font-bold leading-none text-white aspect-square"
+                        className="grid size-[18px] shrink-0 place-items-center rounded-full bg-rose-500 text-[9.5px] font-bold leading-none text-white aspect-square transition-all duration-200 ease-out shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
                         title={
                           sectionPending === 1
                             ? '1 aviso pendiente en esta categoría'
@@ -1131,8 +1131,8 @@ export function AdminShell({
                     )}
                     <ChevronRight
                       className={cn(
-                        'size-3.5 shrink-0 transition-transform duration-200',
-                        isOpen ? 'rotate-90 text-[#C5BDF2]' : 'text-slate-600'
+                        'size-3.5 shrink-0 transition-transform duration-200 ease-out',
+                        isOpen ? 'rotate-90 text-[#C5BDF2] scale-110' : 'text-slate-600'
                       )}
                       aria-hidden="true"
                     />
@@ -1159,25 +1159,25 @@ export function AdminShell({
                                 onNavigate={startAdminNavigation}
                                 aria-current={active ? 'page' : undefined}
                                 className={cn(
-                                  'group relative flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1.5 text-[12.5px] font-medium leading-tight transition-colors duration-150',
+                                  'group relative flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1.5 text-[12.5px] font-medium leading-tight transition-all duration-200 ease-out',
                                   active
-                                    ? 'bg-[#7A67C9]/15 font-semibold text-white'
-                                    : 'text-slate-400 hover:bg-white/[0.035] hover:text-white'
+                                    ? 'bg-[#7A67C9]/15 font-semibold text-white shadow-[inset_0_0_0_1px_rgba(136,118,217,0.3)]'
+                                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-white hover:shadow-[0_0_0_1px_rgba(255,255,255,0.05)]'
                                 )}
                               >
                                 <Icon
                                   className={cn(
-                                    'size-4 shrink-0 transition-colors',
+                                    'size-4 shrink-0 transition-all duration-200 ease-out',
                                     active
-                                      ? 'text-[#C5BDF2]'
-                                      : 'text-slate-500 group-hover:text-slate-300'
+                                      ? 'text-[#C5BDF2] scale-110'
+                                      : 'text-slate-500 group-hover:text-slate-300 group-hover:scale-110'
                                   )}
                                   aria-hidden="true"
                                 />
-                                <span className="truncate">{item.label}</span>
+                                <span className="truncate transition-all duration-200 ease-out">{item.label}</span>
                                 {hasBadge && (
                                   <span
-                                    className="ml-auto grid size-[18px] shrink-0 place-items-center rounded-full bg-rose-500 text-[9.5px] font-bold leading-none text-white aspect-square"
+                                    className="ml-auto grid size-[18px] shrink-0 place-items-center rounded-full bg-rose-500 text-[9.5px] font-bold leading-none text-white aspect-square transition-all duration-200 ease-out shadow-[0_0_0_1px_rgba(255,255,255,0.1)]"
                                     title={item.badgeHint ?? `${item.badge} pendientes`}
                                     aria-label={item.badgeHint ?? `${item.badge} pendientes`}
                                   >
@@ -1186,7 +1186,7 @@ export function AdminShell({
                                 )}
                                 {active && !hasBadge && (
                                   <span
-                                    className="ml-auto size-1 shrink-0 rounded-full bg-[#7A67C9]"
+                                    className="ml-auto size-1 shrink-0 rounded-full bg-[#7A67C9] transition-all duration-200 ease-out"
                                     aria-hidden="true"
                                   />
                                 )}
@@ -1271,23 +1271,23 @@ export function AdminShell({
                       aria-label={`Ver opciones de ${section.label}`}
                       aria-expanded={isFlyoutOpen}
                       className={cn(
-                        'group relative flex w-full max-w-[64px] flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 transition-colors duration-200',
+                        'group relative flex w-full max-w-[64px] flex-col items-center justify-center gap-1 rounded-xl py-2 px-1 transition-all duration-200 ease-out',
                         isActive || isFlyoutOpen
                           ? 'bg-[#7A67C9]/15 text-white'
                           : 'text-slate-400 hover:bg-white/[0.045] hover:text-white'
                       )}
                     >
-                      <span className="relative grid size-8 place-items-center transition duration-200 group-hover:scale-105">
+                      <span className="relative grid size-8 place-items-center transition-all duration-200 ease-out group-hover:scale-110">
                         <SectionIcon
                           className={cn(
-                            'size-5 shrink-0 transition-colors',
+                            'size-5 shrink-0 transition-all duration-200 ease-out',
                             isActive || isFlyoutOpen ? 'text-[#C5BDF2]' : 'text-slate-400 group-hover:text-white'
                           )}
                           aria-hidden="true"
                         />
                         {sectionPending > 0 && (
                           <span
-                            className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-rose-500 text-[8px] font-extrabold leading-none text-white aspect-square ring-2 ring-[#0E0A1C]"
+                            className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-rose-500 text-[8px] font-extrabold leading-none text-white aspect-square ring-2 ring-[#0E0A1C] transition-all duration-200 ease-out"
                             aria-hidden="true"
                           >
                             {sectionPending > 99 ? '99+' : sectionPending}
@@ -1330,7 +1330,7 @@ export function AdminShell({
                 <div
                   ref={flyoutRef}
                   style={{ position: 'fixed', top: flyoutPos.top, left: flyoutPos.left, zIndex: 9999 }}
-                  className="w-56 rounded-xl border border-slate-700/60 bg-[#171128] p-1.5 shadow-xl shadow-black/30 animate-in fade-in slide-in-from-left-2 duration-150"
+                  className="w-56 rounded-xl border border-slate-700/60 bg-[#171128] p-1.5 shadow-xl shadow-black/30 animate-in fade-in slide-in-from-left-2 duration-200 ease-out"
                 >
                   <div className="flex items-center gap-2 px-2.5 pb-2 pt-1.5">
                     <SectionIcon className="size-4 shrink-0 text-[#C5BDF2]" aria-hidden="true" />
@@ -1351,7 +1351,7 @@ export function AdminShell({
                             onNavigate={startAdminNavigation}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                              'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors duration-150',
+                              'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-all duration-200 ease-out',
                               active
                                 ? 'bg-[#7A67C9]/15 font-semibold text-white'
                                 : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
@@ -1405,7 +1405,7 @@ export function AdminShell({
             role="menu"
             aria-label="Unidades de negocio"
             style={{ position: 'fixed', top: collapsedUnitMenuPos.top, left: collapsedUnitMenuPos.left, zIndex: 9999 }}
-            className="hidden max-h-[calc(100vh-1rem)] w-60 overflow-y-auto rounded-xl border border-slate-700/70 bg-[#171128] p-1 shadow-2xl shadow-black/40 ring-1 ring-white/[0.04] animate-in fade-in slide-in-from-left-2 duration-150 lg:block"
+            className="hidden max-h-[calc(100vh-1rem)] w-60 overflow-y-auto rounded-xl border border-slate-700/70 bg-[#171128] p-1 shadow-2xl shadow-black/40 ring-1 ring-white/[0.04] animate-in fade-in slide-in-from-left-2 duration-200 ease-out lg:block"
           >
             <p className="px-2.5 pb-1.5 pt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500">
               Cambiar de unidad
@@ -1420,7 +1420,7 @@ export function AdminShell({
                   aria-checked={active}
                   onClick={() => selectUnit(unit.id)}
                   className={cn(
-                    'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors duration-150',
+                    'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-all duration-200 ease-out',
                     active
                       ? 'bg-[#7A67C9]/15 text-white'
                       : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'

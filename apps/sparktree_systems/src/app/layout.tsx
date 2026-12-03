@@ -26,8 +26,6 @@ const quoteCartServices = serviceDefinitions.map(({ slug, title, category }) => 
   category,
 }))
 
-
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'SparkTree Systems | Tecnología para empresas: infraestructura, soporte y seguridad',

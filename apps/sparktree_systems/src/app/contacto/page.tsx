@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ContactPage } from '@/components/sections/contact-page'
 import { breadcrumbSchema, organizationSchema } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL, SOCIAL_IMAGE } from '@/lib/site'
+import { SITE_NAME, SITE_URL } from '@/lib/site'
 
 const title = 'Contacto y ventas | SparkTree Systems'
 const description =
@@ -18,13 +18,11 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: 'es_PE',
     type: 'website',
-    images: [{ ...SOCIAL_IMAGE, alt: title }],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [SOCIAL_IMAGE.url],
   },
 }
 

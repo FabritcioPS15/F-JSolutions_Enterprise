@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -170,6 +171,16 @@ export function ContactPage() {
                     />
                   </a>
                 </div>
+              </div>
+
+              <div className="relative mt-5 h-44 overflow-hidden rounded-2xl border border-border">
+                <Image
+                  src="/images/secciones/home-operacion.webp"
+                  alt="Oficina conectada con estaciones de trabajo, servidores, red y respaldo en la nube."
+                  fill
+                  sizes="(min-width: 1024px) 40vw, calc(100vw - 48px)"
+                  className="object-cover"
+                />
               </div>
 
               <p className="mt-4 flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
