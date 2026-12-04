@@ -127,11 +127,10 @@ export function OpsConsoleVisual() {
                   <span className="block truncate text-[8.5px] leading-3 text-muted-foreground">{row.detail}</span>
                 </span>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-[8px] font-bold ${
-                    row.tone === 'green'
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[8px] font-bold ${row.tone === 'green'
                       ? 'bg-tint-green text-success'
                       : 'bg-tint-blue text-blue-ink'
-                  }`}
+                    }`}
                 >
                   {row.status}
                 </span>
@@ -241,16 +240,14 @@ export function QuoteSummaryVisual() {
             {['Productos', 'Tus datos', 'Propuesta'].map((step, index) => (
               <div key={step} className="flex min-w-0 flex-1 items-center gap-1.5">
                 <span
-                  className={`grid size-4 shrink-0 place-items-center rounded-full text-[7px] font-bold ${
-                    index < 2 ? 'bg-[#1769AA] text-white' : 'bg-border text-muted-foreground'
-                  }`}
+                  className={`grid size-4 shrink-0 place-items-center rounded-full text-[7px] font-bold ${index < 2 ? 'bg-[#1769AA] text-white' : 'bg-border text-muted-foreground'
+                    }`}
                 >
                   {index < 2 ? <Check aria-hidden="true" className="size-2.5" strokeWidth={3} /> : index + 1}
                 </span>
                 <span
-                  className={`truncate text-[8px] font-semibold ${
-                    index < 2 ? 'text-foreground' : 'text-muted-foreground'
-                  }`}
+                  className={`truncate text-[8px] font-semibold ${index < 2 ? 'text-foreground' : 'text-muted-foreground'
+                    }`}
                 >
                   {step}
                 </span>
@@ -308,89 +305,6 @@ const infrastructureNodes = [
 export function InfrastructureVisual() {
   return (
     <div className="relative pt-4">
-      <HeroPanel className="hero-float-soft">
-        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#0B2236] text-white">
-              <Network aria-hidden="true" className="size-4" />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-bold text-foreground">Mapa de infraestructura</p>
-              <p className="truncate text-[9.5px] text-muted-foreground">Servicios conectados y monitoreados</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-3.5 sm:p-4">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-[radial-gradient(circle_at_50%_45%,#F1F6FA_0%,#FFFFFF_58%,#F1F6FA_100%)] dark:bg-[radial-gradient(circle_at_50%_45%,#14243D_0%,#0E1626_58%,#102A43_100%)]">
-            <div aria-hidden="true" className="hero-grid absolute inset-0 opacity-50" />
-            <svg
-              viewBox="0 0 400 300"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 size-full"
-              aria-hidden="true"
-            >
-              <path d="M200 150 L80 58" stroke="#9FE2EF" strokeWidth="1.4" className="hero-dash" />
-              <path d="M200 150 L320 58" stroke="#9FE2EF" strokeWidth="1.4" className="hero-dash" />
-              <path d="M200 150 L80 242" stroke="#9FE2EF" strokeWidth="1.4" className="hero-dash" />
-              <path d="M200 150 L320 242" stroke="#9FE2EF" strokeWidth="1.4" className="hero-dash" />
-              <circle cx="200" cy="150" r="52" fill="#1769AA" fillOpacity="0.06" />
-              <circle cx="200" cy="150" r="70" fill="#1769AA" fillOpacity="0.035" />
-            </svg>
-
-            <div className="absolute left-1/2 top-1/2 w-[46%] max-w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-[#1769AA]/25 bg-card px-3 py-2.5 text-center shadow-[0_16px_40px_-20px_rgba(23,105,170,0.55)] sm:px-4 sm:py-3">
-              <span className="mx-auto grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#2A82C4] to-[#1769AA] text-white shadow-sm sm:size-9">
-                <Server aria-hidden="true" className="size-4" />
-              </span>
-              <p className="mt-1.5 text-[10px] font-bold leading-3 text-foreground sm:text-[11px]">Núcleo TI</p>
-              <p className="mt-0.5 hidden text-[8px] leading-3 text-muted-foreground sm:block">
-                Servidores · Redes · Respaldos
-              </p>
-            </div>
-
-            {infrastructureNodes.map((node) => (
-              <div
-                key={node.title}
-                className={`absolute ${node.className} w-[31%] max-w-[125px] rounded-lg border border-border bg-card/95 px-2 py-1.5 shadow-[0_8px_20px_-16px_rgba(15,23,42,0.4)] backdrop-blur sm:px-2.5 sm:py-2`}
-              >
-                <div className="flex items-center gap-1.5">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-md bg-tint-blue text-blue-ink sm:size-6">
-                    <node.icon aria-hidden="true" className="size-3" />
-                  </span>
-                  <p className="truncate text-[8.5px] font-bold text-foreground sm:text-[9.5px]">
-                    {node.title}
-                  </p>
-                </div>
-                <p className="mt-1 hidden truncate text-[7.5px] text-muted-foreground sm:block">{node.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-3 grid grid-cols-3 gap-1.5">
-            {[
-              { icon: Activity, label: 'Monitoreo' },
-              { icon: Headset, label: 'Soporte remoto' },
-              { icon: BadgeCheck, label: 'En sitio' },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-muted px-1.5 py-1.5 text-[8px] font-semibold text-muted-foreground"
-              >
-                <item.icon aria-hidden="true" className="size-3 text-blue-ink" />
-                <span className="truncate">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </HeroPanel>
-
-      <HeroFloatingNote
-        icon={<ShieldCheck aria-hidden="true" className="size-3.5" />}
-        title="Continuidad"
-        subtitle="Respaldos programados"
-        className="-top-3 right-0 hidden sm:flex"
-        delay={500}
-      />
     </div>
   )
 }
@@ -437,13 +351,12 @@ export function SupportVisual() {
                   <p className="truncate text-[8.5px] text-muted-foreground">{ticket.detail}</p>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-[7.5px] font-bold ${
-                    ticket.state === 'Resuelto'
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[7.5px] font-bold ${ticket.state === 'Resuelto'
                       ? 'bg-tint-green text-success'
                       : ticket.state === 'En curso'
                         ? 'bg-tint-blue text-blue-ink'
                         : 'bg-tint-amber text-warning-ink'
-                  }`}
+                    }`}
                 >
                   {ticket.state}
                 </span>
@@ -576,16 +489,14 @@ export function SoftwareVisual() {
                 ].map((step, index) => (
                   <div key={step.label} className="flex min-w-0 flex-1 items-center gap-1">
                     <div
-                      className={`flex min-w-0 flex-1 items-center gap-1 rounded-md border px-1.5 py-1 ${
-                        step.done
+                      className={`flex min-w-0 flex-1 items-center gap-1 rounded-md border px-1.5 py-1 ${step.done
                           ? 'border-blue-ink/25 bg-muted text-blue-ink'
                           : 'border-border bg-muted text-muted-foreground'
-                      }`}
+                        }`}
                     >
                       <span
-                        className={`grid size-3 shrink-0 place-items-center rounded-full ${
-                          step.done ? 'bg-[#1769AA] text-white' : 'bg-border text-muted-foreground'
-                        }`}
+                        className={`grid size-3 shrink-0 place-items-center rounded-full ${step.done ? 'bg-[#1769AA] text-white' : 'bg-border text-muted-foreground'
+                          }`}
                       >
                         {step.done ? (
                           <Check aria-hidden="true" className="size-2" strokeWidth={3} />

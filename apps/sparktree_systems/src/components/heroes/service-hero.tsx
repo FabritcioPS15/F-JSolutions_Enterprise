@@ -32,6 +32,7 @@ type ServiceHeroProps = {
   proof?: string[]
   related?: ServiceHeroLink[]
   visual?: ReactNode
+  backgroundImage?: string
 }
 
 /**
@@ -48,9 +49,10 @@ export function ServiceHero({
   secondary,
   proof,
   visual,
+  backgroundImage,
 }: ServiceHeroProps) {
   return (
-    <HeroSection id={id} viewport>
+    <HeroSection id={id} viewport backgroundImage={backgroundImage}>
       <div className={`${HERO_CONTAINER} ${HERO_BODY} ${HERO_VIEWPORT_BODY}`}>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12 xl:gap-16">
           <div className="min-w-0 max-w-[620px]">

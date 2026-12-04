@@ -36,9 +36,10 @@ type HeroSectionProps = {
   fill?: boolean
   /** Ocupa al menos el primer viewport debajo del header sticky. */
   viewport?: boolean
+  backgroundImage?: string
 }
 
-export function HeroSection({ id, children, className, overlay = true, fill = false, viewport = false }: HeroSectionProps) {
+export function HeroSection({ id, children, className, overlay = true, fill = false, viewport = false, backgroundImage }: HeroSectionProps) {
   return (
     <section
       id={id}
@@ -48,13 +49,23 @@ export function HeroSection({ id, children, className, overlay = true, fill = fa
         viewport && 'hero-viewport',
         className,
       )}
+      style={backgroundImage ? { backgroundImage: `url("${backgroundImage}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
     >
       {overlay && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFDFE_52%,#F1F6FA_100%)] dark:bg-[linear-gradient(180deg,#102A43_0%,#0E1626_52%,#102A43_100%)]" />
-          <div className="hero-grid absolute inset-x-0 top-0 h-[420px] opacity-60" />
-          <div className="absolute -right-44 -top-52 size-[560px] rounded-full bg-[#1769AA]/[0.07] blur-[110px]" />
-          <div className="absolute -left-36 top-24 size-[380px] rounded-full bg-[#1769AA]/[0.13] blur-[100px]" />
+          {backgroundImage ? (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-r from-card from-22% via-card/80 via-55% to-transparent to-92%" />
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card/70 to-transparent" />
+            </>
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFDFE_52%,#F1F6FA_100%)] dark:bg-[linear-gradient(180deg,#102A43_0%,#0E1626_52%,#102A43_100%)]" />
+              <div className="hero-grid absolute inset-x-0 top-0 h-[420px] opacity-60" />
+              <div className="absolute -right-44 -top-52 size-[560px] rounded-full bg-[#1769AA]/[0.07] blur-[110px]" />
+              <div className="absolute -left-36 top-24 size-[380px] rounded-full bg-[#1769AA]/[0.13] blur-[100px]" />
+            </>
+          )}
         </div>
       )}
       {children}

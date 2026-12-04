@@ -29,8 +29,9 @@ const operationRows = [
 export function ExecutiveHero() {
   return (
     <section id="inicio" className="hero-viewport relative isolate overflow-hidden bg-[#0A1C2E] text-white">
-      {/* Fondo: degradado, retícula y halos de marca */}
+      {/* Fondo: imagen de inicio con overlay */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/heros/Bannerinicio.jpg')] bg-cover bg-center opacity-40" />
         <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_8%,#12466F_0%,#0C2740_46%,#0A1C2E_100%)]" />
         <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-40" />
         <div className="absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/25 blur-[130px]" />

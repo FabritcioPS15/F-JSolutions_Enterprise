@@ -112,6 +112,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Instalación de sistemas operativos, aplicaciones y licencias con configuración segura y respaldo previo.',
     intro:
       'Dejamos cada equipo listo para trabajar con el software correcto, usuarios configurados y respaldos previos cuando corresponde. Sin instalaciones improvisadas que después generan problemas de licencias o compatibilidad.',
+    heroImage: {
+      src: '/images/heros/Instalacionyconfiguraciondesoftware.jpg',
+      alt: 'Instalación y configuración de software empresarial, sistemas operativos y licencias',
+    },
     includes: [
       { title: 'Sistemas operativos', copy: 'Instalación limpia, actualizaciones y configuración inicial.' },
       { title: 'Aplicaciones y licencias', copy: 'Software de oficina, herramientas de gestión y utilidades de trabajo.' },
@@ -146,6 +150,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Configuración de impresoras locales y en red, drivers, escaneo y control de impresión para tu oficina.',
     intro:
       'Instalamos y configuramos impresoras para que funcionen de forma estable en toda la oficina, con las opciones de escaneo y control que tu equipo realmente usa. Menos llamadas de “no imprime” y más trabajo resuelto.',
+    heroImage: {
+      src: '/images/heros/Configuracionimpresoras.jpg',
+      alt: 'Configuración de impresoras corporativas en red, drivers y escaneo de oficina',
+    },
     includes: [
       { title: 'Impresoras en red', copy: 'Asignación de IP, cola compartida y acceso desde todos los equipos.' },
       { title: 'Drivers y aplicaciones', copy: 'Controladores correctos según modelo y sistema operativo.' },
@@ -180,6 +188,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Planes de soporte TI gestionado por niveles, con SLA, monitoreo y un interlocutor técnico para tu empresa.',
     intro:
       'Un plan de soporte que se adapta al tamaño de tu operación, con tiempos de respuesta definidos y un responsable técnico que conoce tu empresa. Dejas de apagar incendios y trabajas con una estrategia clara.',
+    heroImage: {
+      src: '/images/heros/Soporteparaempresas.jpg',
+      alt: 'Soluciones de soporte TI para empresas con mesa de ayuda, SLA y monitoreo continuo',
+    },
     includes: [
       { title: 'Planes por niveles', copy: 'Cobertura según cantidad de equipos, sedes y criticidad.' },
       { title: 'Acuerdos de servicio (SLA)', copy: 'Tiempos de respuesta y atención comprometidos por escrito.' },
@@ -544,6 +556,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Consultoría tecnológica para definir, priorizar y ejecutar proyectos de software con alcance y presupuesto claros.',
     intro:
       'Acompañamos a tu empresa en la definición del proyecto correcto: revisamos procesos, priorizamos lo que genera valor y armamos una hoja de ruta realista antes de invertir en desarrollo.',
+    heroImage: {
+      src: '/images/heroes/Consultoriayproyectos.jpg',
+      alt: 'Consultoría y proyectos personalizados: equipo de trabajo analizando procesos y definiendo hoja de ruta tecnológica',
+    },
     includes: [
       { title: 'Diagnóstico de procesos', copy: 'Entendemos cómo opera tu empresa y dónde están los cuellos de botella.' },
       { title: 'Hoja de ruta', copy: 'Priorizamos etapas según impacto y esfuerzo.' },

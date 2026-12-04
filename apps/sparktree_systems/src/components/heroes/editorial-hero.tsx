@@ -21,6 +21,7 @@ type EditorialHeroProps = {
   aside?: ReactNode
   children?: ReactNode
   size?: 'lg' | 'md'
+  backgroundImage?: string
 }
 
 /**
@@ -38,13 +39,15 @@ export function EditorialHero({
   aside,
   children,
   size = 'lg',
+  backgroundImage,
 }: EditorialHeroProps) {
   return (
-    <HeroSection id={id} viewport>
+    <HeroSection id={id} viewport backgroundImage={backgroundImage}>
       <div className={`${HERO_CONTAINER} ${HERO_BODY} ${HERO_VIEWPORT_BODY}`}>
         <div
           className={cn(
             'grid grid-cols-1 gap-8',
+            backgroundImage && !aside && 'lg:grid-cols-[minmax(0,0.6fr)_minmax(0,0.4fr)] lg:items-center',
             aside && 'lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-12',
           )}
         >

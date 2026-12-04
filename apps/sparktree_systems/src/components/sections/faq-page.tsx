@@ -57,6 +57,7 @@ export function FaqPage() {
         {/* Hero Editorial */}
         <EditorialHero
           id="hero-faq"
+          backgroundImage="/images/heros/Preguntasfrecuentes.jpg"
           title={
             <>
               Preguntas frecuentes y <span className="text-blue-ink">respuestas claras</span>

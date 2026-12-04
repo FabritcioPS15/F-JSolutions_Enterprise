@@ -186,6 +186,7 @@ export function HowWeWorkPage() {
         {/* Hero Editorial */}
         <EditorialHero
           id="hero-como-trabajamos"
+          backgroundImage="/images/heros/Comotrabajamos.jpg"
           title={
             <>
               Procesos claros, <span className="text-blue-ink">entregas a tiempo</span> y sin sorpresas

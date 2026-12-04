@@ -195,6 +195,7 @@ export function ServicePage({
       {kind === 'soporte' && (
         <ServiceHero
           eyebrow={item.eyebrow}
+          backgroundImage="/images/heros/Soporteparaempresas.jpg"
           title={
             <>
               Tu operación <span className="text-blue-ink">no puede detenerse</span>.

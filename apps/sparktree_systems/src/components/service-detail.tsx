@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -236,22 +235,22 @@ export function ServiceDetail({
       {/* ─── Hero del servicio ─── */}
       {service.heroImage ? (
         <section className="hero-viewport-detail relative flex items-center overflow-hidden bg-[#08192A]">
-          <Image
-            src={service.heroImage.src}
-            alt={service.heroImage.alt}
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover object-center lg:object-right"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-[#08192A]/70" />
+          <div className="absolute inset-0">
+            <img
+              src={service.heroImage.src}
+              alt={service.heroImage.alt}
+              className="h-full w-full object-cover object-center lg:object-right"
+              style={{ width: '100%', height: '100%' }}
+            />
+          </div>
+          <div aria-hidden="true" className="absolute inset-0 bg-[#08192A]/10" />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#08192A] via-[#08192A]/85 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#08192A]/95 from-22% via-[#08192A]/75 via-55% to-transparent to-92%"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#08192A] via-transparent to-transparent"
+            className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#08192A]/45 to-transparent"
           />
 
           <div className={`relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8 ${HERO_BODY}`}>

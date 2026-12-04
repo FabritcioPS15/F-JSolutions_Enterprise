@@ -1,8 +1,21 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Send } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Code2,
+  Headset,
+  Loader2,
+  MessageSquare,
+  MonitorCog,
+  Network,
+  Send,
+} from 'lucide-react'
 import { isEmail } from '@fj-solutions/contracts/domain'
 
 type ContactFormData = {
@@ -26,12 +39,37 @@ const initialForm: ContactFormData = {
 }
 
 const topics = [
-  { value: 'cotizacion', label: 'Cotización de equipos' },
-  { value: 'soporte', label: 'Soporte TI' },
-  { value: 'software', label: 'Proyecto de software' },
-  { value: 'infraestructura', label: 'Redes e infraestructura' },
-  { value: 'otro', label: 'Otro tema' },
-]
+  {
+    value: 'cotizacion',
+    label: 'Cotización de equipos',
+    description: 'Laptops, PCs, servidores o equipamiento de oficina',
+    icon: MonitorCog,
+  },
+  {
+    value: 'soporte',
+    label: 'Soporte TI',
+    description: 'Incidencias, mantenimiento preventivo o mesa de ayuda',
+    icon: Headset,
+  },
+  {
+    value: 'software',
+    label: 'Proyecto de software',
+    description: 'Sistemas web, automatización o integraciones',
+    icon: Code2,
+  },
+  {
+    value: 'infraestructura',
+    label: 'Redes e infraestructura',
+    description: 'Cableado estructurado, Wi-Fi corporativo y racks',
+    icon: Network,
+  },
+  {
+    value: 'otro',
+    label: 'Otro tema',
+    description: 'Consultas generales o requerimientos especiales',
+    icon: MessageSquare,
+  },
+] as const
 
 const fieldClass =
   'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15'
@@ -41,6 +79,38 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [serverMessage, setServerMessage] = useState('')
+  const [topicOpen, setTopicOpen] = useState(false)
+  const topicContainerRef = useRef<HTMLDivElement>(null)
+  const topicButtonRef = useRef<HTMLButtonElement>(null)
+  const topicLabelId = useId()
+  const topicListboxId = useId()
+
+  const selectedTopic = topics.find((topic) => topic.value === form.topic) ?? topics[0]
+  const SelectedTopicIcon = selectedTopic.icon
+
+  useEffect(() => {
+    if (!topicOpen) return
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!topicContainerRef.current?.contains(event.target as Node)) {
+        setTopicOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setTopicOpen(false)
+        topicButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [topicOpen])
 
   const updateField = (field: keyof ContactFormData, value: string) => {
     setForm((previous) => ({ ...previous, [field]: value }))
@@ -227,20 +297,98 @@ export function ContactForm() {
             />
           </label>
 
-          <label className="block text-xs font-semibold text-foreground sm:col-span-2">
-            ¿En qué podemos ayudarte?
-            <select
-              value={form.topic}
-              onChange={(event) => updateField('topic', event.target.value)}
-              className={fieldClass}
+          <div ref={topicContainerRef} className="relative sm:col-span-2">
+            <span id={topicLabelId} className="block text-xs font-semibold text-foreground">
+              ¿En qué podemos ayudarte?
+            </span>
+            <button
+              ref={topicButtonRef}
+              type="button"
+              disabled={status === 'sending'}
+              aria-haspopup="listbox"
+              aria-expanded={topicOpen}
+              aria-labelledby={topicLabelId}
+              aria-controls={topicListboxId}
+              onClick={() => setTopicOpen((open) => !open)}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                  event.preventDefault()
+                  setTopicOpen(true)
+                }
+              }}
+              className={`mt-1.5 flex h-12 w-full items-center justify-between gap-3 rounded-xl border bg-card px-3 text-left text-sm transition outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+                topicOpen
+                  ? 'border-[#1769AA] ring-2 ring-[#1769AA]/15'
+                  : 'border-border hover:border-[#1769AA]/40 focus-visible:border-[#1769AA] focus-visible:ring-2 focus-visible:ring-[#1769AA]/15'
+              }`}
             >
-              {topics.map((topic) => (
-                <option key={topic.value} value={topic.value}>
-                  {topic.label}
-                </option>
-              ))}
-            </select>
-          </label>
+              <span className="flex min-w-0 items-center gap-2.5">
+                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-tint-blue text-blue-ink">
+                  <SelectedTopicIcon aria-hidden="true" className="size-3.5" />
+                </span>
+                <span className="truncate font-medium text-foreground">{selectedTopic.label}</span>
+              </span>
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${
+                  topicOpen ? 'rotate-180 text-blue-ink' : ''
+                }`}
+              />
+            </button>
+
+            {topicOpen && (
+              <div
+                id={topicListboxId}
+                role="listbox"
+                aria-labelledby={topicLabelId}
+                className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.35)]"
+              >
+                {topics.map((topic) => {
+                  const Icon = topic.icon
+                  const isSelected = topic.value === form.topic
+                  return (
+                    <button
+                      key={topic.value}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        updateField('topic', topic.value)
+                        setTopicOpen(false)
+                        topicButtonRef.current?.focus()
+                      }}
+                      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                        isSelected
+                          ? 'bg-tint-blue/70 text-foreground'
+                          : 'text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      <span
+                        className={`grid size-8 shrink-0 place-items-center rounded-lg transition ${
+                          isSelected
+                            ? 'bg-[#1769AA] text-white'
+                            : 'bg-muted text-muted-foreground'
+                        }`}
+                      >
+                        <Icon aria-hidden="true" className="size-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-xs font-semibold text-foreground">
+                          {topic.label}
+                        </span>
+                        <span className="block truncate text-[11px] text-muted-foreground">
+                          {topic.description}
+                        </span>
+                      </span>
+                      {isSelected && (
+                        <Check aria-hidden="true" className="size-4 shrink-0 text-blue-ink" />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
 
           <label className="block text-xs font-semibold text-foreground sm:col-span-2">
             Mensaje *

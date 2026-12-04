@@ -76,6 +76,7 @@ export function ContactPage() {
       <EnhancedHeader />
 
       <EditorialHero
+        backgroundImage="/images/heros/Contacto.jpg"
         title={
           <>
             Conversemos sobre lo que tu empresa{' '}
@@ -91,7 +92,6 @@ export function ContactPage() {
             </HeroAction>
           </>
         }
-        aside={<ContactCard />}
       />
 
       {/* Formulario */}
@@ -286,54 +286,3 @@ export function ContactPage() {
   )
 }
 
-function ContactCard() {
-  return (
-    <div className="hero-float-soft relative overflow-hidden rounded-[26px] border border-border bg-card/95 p-5 shadow-[0_36px_90px_-48px_rgba(15,23,42,0.5)] backdrop-blur">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,#F5F9FF_0%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(180deg,#101A2B_0%,rgba(11,18,32,0)_100%)]"
-      />
-      <div className="relative">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#2A82C4] to-[#1769AA] text-white shadow-[0_12px_24px_-12px_rgba(23,105,170,0.6)]">
-            <MessageCircle aria-hidden="true" className="size-5" />
-          </span>
-          <div>
-            <p className="font-heading text-sm font-bold tracking-[-0.02em] text-foreground">
-              Contacto directo
-            </p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">Ventas, soporte y proyectos</p>
-          </div>
-        </div>
-
-        <div className="mt-4 space-y-2">
-          <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-tint-blue text-blue-ink">
-              <MapPin aria-hidden="true" className="size-3.5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                Oficina
-              </span>
-              <span className="block truncate text-[11px] font-bold text-foreground">
-                Av. Javier Prado Este, Lima
-              </span>
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-3 rounded-2xl border border-blue-ink/25 bg-muted p-3.5">
-          <p className="text-[8.5px] font-bold uppercase tracking-[0.16em] text-blue-ink">
-            Tiempo de respuesta
-          </p>
-          <p className="mt-1.5 text-[12px] font-semibold leading-5 text-foreground">
-            Menos de 24 horas hábiles.
-          </p>
-          <p className="mt-1 text-[9.5px] leading-4 text-muted-foreground">
-            Si tu caso es urgente, llámanos directamente.
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}

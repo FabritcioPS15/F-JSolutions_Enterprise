@@ -69,6 +69,7 @@ export function ProjectsPage() {
             </>
           }
           description="Publicamos un proyecto solo cuando el alcance es real, los resultados se pueden sustentar y el cliente autoriza su difusión. Mientras preparamos los primeros casos, aquí está el estándar con el que documentamos cada implementación."
+          backgroundImage="/images/heros/Consultoriayproyectos.jpg"
           meta={[
             'Casos publicados con autorización',
             'Resultados verificables, sin estimaciones',

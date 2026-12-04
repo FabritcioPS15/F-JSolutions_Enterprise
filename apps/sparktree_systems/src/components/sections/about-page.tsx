@@ -295,6 +295,7 @@ export function AboutPage() {
           </>
         }
         description="Somos un equipo de infraestructura, soporte y desarrollo de software en Lima. Trabajamos con empresas que necesitan decisiones técnicas claras, implementaciones ordenadas y un aliado que siga ahí después de la entrega."
+        backgroundImage="/images/heros/Sobrenosotros.jpg"
         actions={
           <>
             <HeroAction href="/contacto">Hablemos de tu proyecto</HeroAction>
@@ -411,8 +412,18 @@ export function AboutPage() {
       />
 
       {/* Proyectos y experiencia */}
-      <section id="proyectos" className="scroll-mt-32 border-y border-border bg-muted">
-        <div className={`${CONTAINER} py-14 sm:py-16 lg:py-20`}>
+      <section id="proyectos" className="scroll-mt-32 border-y border-border bg-muted relative overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/images/heros/Proyectosyexperiencia.jpg"
+            alt="Proyectos y experiencia"
+            fill
+            className="object-cover opacity-30"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-muted/80 via-muted/90 to-muted" />
+        </div>
+        <div className={`${CONTAINER} py-14 sm:py-16 lg:py-20 relative z-10`}>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-ink">
@@ -794,69 +805,6 @@ function CompanyCard() {
 
   return (
     <div className="relative">
-      <div className="hero-float-soft relative overflow-hidden rounded-[26px] border border-border bg-card/95 p-5 shadow-[0_36px_90px_-48px_rgba(15,23,42,0.5)] backdrop-blur">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,#F5F9FF_0%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(180deg,#101A2B_0%,rgba(11,18,32,0)_100%)]"
-        />
-        <div className="relative">
-          <div className="flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#2A82C4] to-[#1769AA] font-heading text-sm font-bold tracking-tight text-white shadow-[0_12px_24px_-12px_rgba(23,105,170,0.6)]">
-              Sp
-            </span>
-            <div className="min-w-0">
-              <p className="font-heading text-sm font-bold tracking-[-0.02em] text-foreground">
-                SparkTree Group
-              </p>
-              <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
-                Tecnología empresarial · Lima, Perú
-              </p>
-            </div>
-            <span className="ml-auto shrink-0 rounded-full border border-blue-ink/25 bg-tint-blue px-2 py-1 text-[8px] font-bold uppercase tracking-[0.12em] text-blue-ink">
-              B2B
-            </span>
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            {items.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-border bg-muted p-2.5"
-              >
-                <span className="grid size-7 place-items-center rounded-lg bg-card text-blue-ink shadow-sm">
-                  <item.icon aria-hidden="true" className="size-3.5" />
-                </span>
-                <p className="mt-2 text-[10px] font-bold leading-4 text-foreground">{item.title}</p>
-                <p className="truncate text-[8.5px] text-muted-foreground">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-3 rounded-2xl border border-blue-ink/25 bg-muted p-3.5">
-            <p className="text-[8.5px] font-bold uppercase tracking-[0.16em] text-blue-ink">
-              Nuestro enfoque
-            </p>
-            <p className="mt-1.5 text-[12px] font-semibold leading-5 text-foreground">
-              Entender la operación antes de proponer tecnología.
-            </p>
-            <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-blue-ink/25 bg-card px-2 py-1 text-[9px] font-bold text-blue-ink">
-              <Sparkles aria-hidden="true" className="size-2.5" />
-              Diagnóstico sin costo
-            </p>
-          </div>
-
-          <div className="mt-3 flex items-center justify-between gap-2 text-[9.5px]">
-            <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-              <MapPin aria-hidden="true" className="size-3" />
-              Lima, Perú
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-semibold text-blue-ink">
-              <Clock aria-hidden="true" className="size-3" />
-              Lun-Sáb
-            </span>
-          </div>
-        </div>
-      </div>
     </div>
   )
 }

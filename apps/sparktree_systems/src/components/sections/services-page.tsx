@@ -159,6 +159,7 @@ export function ServicesPage() {
         }}
         secondary={{ label: 'Ver soporte TI', href: '/soporte-ti' }}
         proof={['Diagnóstico sin costo', 'Atención personalizada', 'Soporte remoto y en sitio']}
+        backgroundImage="/images/heros/bannerSoluciones de soporte para empresa.jpg"
         related={[
           { label: 'Soporte gestionado', hint: 'Mesa de ayuda y SLA', href: '/servicios/soporte-empresarial', icon: <Headset className="size-3.5" /> },
           { label: 'Redes y conectividad', hint: 'Wi-Fi y cableado', href: '/servicios/redes-y-conectividad', icon: <Network className="size-3.5" /> },
