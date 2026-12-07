@@ -1,5 +1,8 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -27,6 +30,7 @@ import {
   Users,
   Wifi,
   Workflow,
+  X,
 } from 'lucide-react'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { ExecutiveHero } from '@/components/home/executive-hero'
@@ -183,6 +187,8 @@ const ecosystemIcons = {
 } as const
 
 export function HomePage() {
+  const [isEcosystemModalOpen, setIsEcosystemModalOpen] = useState(false)
+
   return (
     <div className="min-h-screen bg-card text-foreground">
       <EnhancedHeader />
@@ -639,15 +645,13 @@ export function HomePage() {
                   y equipamiento.
                 </p>
               </div>
-              <a
-                href={GROUP_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setIsEcosystemModalOpen(true)}
                 className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#0F86B8]"
               >
                 Conocer el ecosistema
                 <ExternalLink className="size-3.5" />
-              </a>
+              </button>
             </Reveal>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -737,6 +741,59 @@ export function HomePage() {
           </div>
         </section>
       </main>
+
+      {/* Modal del Ecosistema */}
+      {isEcosystemModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl">
+            <button
+              onClick={() => setIsEcosystemModalOpen(false)}
+              className="absolute right-4 top-4 grid size-8 place-items-center rounded-full border border-border bg-muted text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
+            >
+              <X className="size-4" />
+            </button>
+            <div className="p-6 sm:p-8">
+              <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+                Ecosistema SparkTree
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Systems se conecta con las demás unidades del ecosistema para cubrir tecnología, software, formación y equipamiento.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {ECOSYSTEM_UNITS.map((unit) => {
+                  const Icon = ecosystemIcons[unit.icon]
+                  const isExternal = unit.href.startsWith('http')
+                  return (
+                    <a
+                      key={unit.slug}
+                      href={unit.href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      className="group flex items-center gap-3 rounded-xl border border-border bg-muted p-4 transition hover:border-[#1769AA]/35 hover:bg-card hover:shadow-md"
+                    >
+                      <span
+                        className="grid size-10 shrink-0 place-items-center rounded-xl text-white"
+                        style={{ backgroundColor: unit.accent }}
+                      >
+                        <Icon className="size-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-sm font-bold text-foreground">{unit.name}</h3>
+                        <p className="text-[10.5px] font-semibold text-blue-ink">{unit.tagline}</p>
+                      </div>
+                      {isExternal ? (
+                        <ExternalLink className="size-4 shrink-0 text-muted-foreground" />
+                      ) : (
+                        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
+                      )}
+                    </a>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

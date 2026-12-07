@@ -135,21 +135,44 @@ const sectionIcons: Record<string, React.ElementType> = {
   tienda: Store,
 }
 
-// Bloque de medios del menú móvil: reemplaza image/video/href por el contenido definitivo.
-const mobileMenuMedia: {
+// Bloque de medios del menú móvil: carrusel de recursos destacados
+const mobileMenuMediaItems: {
   href: string
   image: string
   video?: string
   eyebrow: string
   title: string
   description: string
-} = {
-  href: '/sistemas',
-  image: '/images/heroes/sistemas-web-a-medida.webp',
-  eyebrow: 'Recurso destacado',
-  title: 'Sistemas web a la medida',
-  description: 'Conoce cómo diseñamos software que se adapta a tu operación.',
-}
+}[] = [
+  {
+    href: '/sistemas',
+    image: '/images/heroes/sistemas-web-a-medida.webp',
+    eyebrow: 'Recurso destacado',
+    title: 'Sistemas web a la medida',
+    description: 'Conoce cómo diseñamos software que se adapta a tu operación.',
+  },
+  {
+    href: '/servicios',
+    image: '/images/heros/bannerSoluciones de soporte para empresa.jpg',
+    eyebrow: 'Soluciones TI',
+    title: 'Soporte para empresas',
+    description: 'Planes de soporte gestionado con SLA y monitoreo continuo.',
+  },
+  {
+    href: '/productos',
+    image: '/images/heros/Bannerinicio.jpg',
+    eyebrow: 'Catálogo',
+    title: 'Equipos y componentes',
+    description: 'Laptops, servidores, monitores y accesorios tecnológicos.',
+  },
+  {
+    href: '/proyectos',
+    image: '/images/heros/Consultoriayproyectos.jpg',
+    eyebrow: 'Experiencia',
+    title: 'Consultoría técnica',
+    description: 'Diagnóstico y hoja de ruta para tus proyectos tecnológicos.',
+  },
+]
 
 // ─── Componente: Mobile Accordion ─────────────────────────────────────────────────────────────
 
@@ -1166,7 +1189,16 @@ export function EnhancedHeader() {
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null)
   const [redirectOpen, setRedirectOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [mobileMediaIndex, setMobileMediaIndex] = useState(0)
   const scrolled = useSyncExternalStore(subscribeToScroll, getScrollSnapshot, getServerScrollSnapshot)
+
+  // Carrusel de media del menú móvil: rota cada 5 segundos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setMobileMediaIndex((prev) => (prev + 1) % mobileMenuMediaItems.length)
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [])
 
   const companyRef = useRef<HTMLDivElement>(null)
   const servicesRef = useRef<HTMLDivElement>(null)
@@ -1725,16 +1757,16 @@ export function EnhancedHeader() {
             </nav>
 
             <Link
-              href={mobileMenuMedia.href}
+              href={mobileMenuMediaItems[mobileMediaIndex].href}
               onClick={markMobileNavigation}
               className="group relative mt-5 block overflow-hidden rounded-2xl bg-slate-900 text-white shadow-[0_18px_40px_-28px_rgba(15,23,42,0.65)]"
             >
               <span className="block aspect-[16/9]">
-                {mobileMenuMedia.video ? (
+                {mobileMenuMediaItems[mobileMediaIndex].video ? (
                   <video
                     className="h-full w-full object-cover"
-                    src={mobileMenuMedia.video}
-                    poster={mobileMenuMedia.image}
+                    src={mobileMenuMediaItems[mobileMediaIndex].video}
+                    poster={mobileMenuMediaItems[mobileMediaIndex].image}
                     autoPlay
                     muted
                     loop
@@ -1743,7 +1775,7 @@ export function EnhancedHeader() {
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={mobileMenuMedia.image}
+                    src={mobileMenuMediaItems[mobileMediaIndex].image}
                     alt=""
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -1758,14 +1790,28 @@ export function EnhancedHeader() {
               </span>
               <span className="absolute inset-x-0 bottom-0 block p-3.5">
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
-                  {mobileMenuMedia.eyebrow}
+                  {mobileMenuMediaItems[mobileMediaIndex].eyebrow}
                 </span>
-                <span className="mt-1.5 block text-[15px] font-bold leading-snug">{mobileMenuMedia.title}</span>
+                <span className="mt-1.5 block text-[15px] font-bold leading-snug">{mobileMenuMediaItems[mobileMediaIndex].title}</span>
                 <span className="mt-0.5 block line-clamp-2 text-[11px] leading-snug text-white/75">
-                  {mobileMenuMedia.description}
+                  {mobileMenuMediaItems[mobileMediaIndex].description}
                 </span>
               </span>
             </Link>
+            
+            {/* Indicadores del carrusel */}
+            <div className="mt-3 flex justify-center gap-1.5">
+              {mobileMenuMediaItems.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setMobileMediaIndex(index)}
+                  className={`h-1.5 w-6 rounded-full transition-all ${
+                    index === mobileMediaIndex ? 'bg-[#1769AA]' : 'bg-muted-foreground/30'
+                  }`}
+                  aria-label={`Ir a slide ${index + 1}`}
+                />
+              ))}
+            </div>
             </div>
           </div>
 

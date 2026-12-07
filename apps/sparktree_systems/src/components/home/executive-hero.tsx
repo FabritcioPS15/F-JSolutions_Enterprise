@@ -90,7 +90,7 @@ export function ExecutiveHero() {
     <section id="inicio" className="hero-viewport relative isolate overflow-hidden bg-[#0A1C2E] text-white">
       {/* Fondo: imagen de inicio con overlay */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/heros/InicioHeromejor.jpg')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-[url('/images/heros/InicioHeromejor.jpg')] bg-cover bg-[right_10%_center] sm:bg-[length:100%_120%] sm:bg-center sm:bg-no-repeat sm:bg-[center_30%] lg:bg-cover lg:bg-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A1C2E] from-32% via-[#0A1C2E]/75 via-55% to-[#0A1C2E]/15 to-95%" />
         <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-30" />
         <div className="absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/20 blur-[130px]" />
