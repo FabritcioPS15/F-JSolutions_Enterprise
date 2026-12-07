@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { useState, useEffect } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -18,6 +21,9 @@ const TRUST_ITEMS = [
   'Diagnóstico técnico sin costo',
   'Soporte remoto y en sitio',
   'Atención en Lima y todo el Perú',
+  'Implementación por fases validadas',
+  'Documentación técnica completa',
+  'Garantía y soporte continuo',
 ]
 
 const operationRows = [
@@ -26,17 +32,71 @@ const operationRows = [
   { icon: Headset, label: 'Soporte', detail: 'Mesa de ayuda', state: 'En línea' },
 ]
 
+function TypingText({ texts }: { texts: string[] }) {
+  const [textIndex, setTextIndex] = useState(0)
+  const [displayText, setDisplayText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    const currentText = texts[textIndex]
+    const typingSpeed = 50
+    const deletingSpeed = 30
+    const pauseDuration = 2000
+
+    if (isPaused) {
+      const pauseTimer = setTimeout(() => {
+        setIsPaused(false)
+        setIsDeleting(true)
+      }, pauseDuration)
+      return () => clearTimeout(pauseTimer)
+    }
+
+    if (isDeleting) {
+      if (displayText.length > 0) {
+        const deleteTimer = setTimeout(() => {
+          setDisplayText(displayText.slice(0, -1))
+        }, deletingSpeed)
+        return () => clearTimeout(deleteTimer)
+      } else {
+        setIsDeleting(false)
+        setTextIndex((prev) => (prev + 1) % texts.length)
+      }
+    } else {
+      if (displayText.length < currentText.length) {
+        const typeTimer = setTimeout(() => {
+          setDisplayText(currentText.slice(0, displayText.length + 1))
+        }, typingSpeed)
+        return () => clearTimeout(typeTimer)
+      } else {
+        setIsPaused(true)
+      }
+    }
+  }, [displayText, isDeleting, isPaused, textIndex, texts])
+
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#00B8D9]/15 text-[#75D7E8]">
+        <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
+      </span>
+      <span>{displayText}</span>
+      <span className="inline-block w-0.5 h-4 bg-[#75D7E8] animate-pulse" />
+    </span>
+  )
+}
+
 export function ExecutiveHero() {
   return (
     <section id="inicio" className="hero-viewport relative isolate overflow-hidden bg-[#0A1C2E] text-white">
       {/* Fondo: imagen de inicio con overlay */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/heros/Bannerinicio.jpg')] bg-cover bg-center opacity-40" />
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_8%,#12466F_0%,#0C2740_46%,#0A1C2E_100%)]" />
-        <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-40" />
-        <div className="absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/25 blur-[130px]" />
+        <div className="absolute inset-0 bg-[url('/images/heros/InicioHeromejor.jpg')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1C2E] from-32% via-[#0A1C2E]/75 via-55% to-[#0A1C2E]/15 to-95%" />
+        <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-30" />
+        <div className="absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/20 blur-[130px]" />
         <div className="absolute -left-32 top-1/3 size-[360px] rounded-full bg-[#00B8D9]/10 blur-[110px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0A1C2E] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0A1C2E]/75 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A1C2E] to-transparent" />
       </div>
 
       <div className={`${CONTAINER} flex flex-1 items-center py-10 sm:py-14 lg:py-16`}>
@@ -74,16 +134,9 @@ export function ExecutiveHero() {
               </Link>
             </div>
 
-            <ul className="hero-reveal hero-delay-4 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[12px] font-medium text-[#9FB3C8]">
-              {TRUST_ITEMS.map((item) => (
-                <li key={item} className="flex items-center gap-1.5">
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#00B8D9]/15 text-[#75D7E8]">
-                    <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <div className="hero-reveal hero-delay-4 mt-8 flex items-center gap-1.5 text-[12px] font-medium text-[#9FB3C8]">
+              <TypingText texts={TRUST_ITEMS} />
+            </div>
           </div>
 
           {/* Columna derecha: composición de infraestructura */}
@@ -127,120 +180,6 @@ function HeroInfrastructureVisual() {
       </svg>
 
       <div className="relative [transform:perspective(1400px)_rotateY(-4deg)_rotateX(1.5deg)] motion-reduce:[transform:none]">
-        {/* Panel principal */}
-        <div className="hero-float-soft relative overflow-hidden rounded-[22px] border border-white/12 bg-[#0E263C]/85 text-white shadow-[0_50px_120px_-40px_rgba(2,10,20,0.9)] ring-1 ring-inset ring-white/5 backdrop-blur-xl">
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1769AA] to-[#0F86B8] text-white shadow-[0_8px_20px_-10px_rgba(0,184,217,0.8)]">
-                <Activity aria-hidden="true" className="size-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[12px] font-bold leading-4 text-white">Panel de operación</p>
-                <p className="truncate text-[10px] leading-4 text-[#8FA6BA]">Infraestructura y soporte SparkTree</p>
-              </div>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#00B8D9]/30 bg-[#00B8D9]/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#75D7E8]">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#2DD4BF] hero-pulse" />
-              En línea
-            </span>
-          </div>
-
-          <div className="p-4">
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { icon: Server, label: 'Servidores', value: 'Nodos' },
-                { icon: Network, label: 'Redes', value: 'Sedes' },
-                { icon: ShieldCheck, label: 'Seguridad', value: 'Perímetro' },
-              ].map((item) => (
-                <div key={item.label} className="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2.5">
-                  <item.icon aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
-                  <p className="mt-1.5 truncate text-[10px] font-bold text-white">{item.label}</p>
-                  <p className="truncate text-[9px] text-[#8FA6BA]">{item.value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-3 rounded-xl border border-white/10 bg-[#0A1C2E]/70 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[10.5px] font-bold text-white">Actividad de la red</p>
-                <span className="font-mono text-[9px] text-[#8FA6BA]">Vista de referencia</span>
-              </div>
-              <svg viewBox="0 0 320 84" className="mt-2 h-[70px] w-full" aria-hidden="true">
-                <defs>
-                  <linearGradient id="exec-hero-area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#00B8D9" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#00B8D9" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                {[16, 38, 60].map((y) => (
-                  <line key={y} x1="0" y1={y} x2="320" y2={y} stroke="#1C3A54" strokeWidth="1" strokeDasharray="3 5" />
-                ))}
-                <path
-                  d="M0 62 C 18 60, 30 54, 44 56 S 68 44, 84 46 S 110 36, 128 40 S 154 30, 172 33 S 198 39, 216 31 S 244 18, 262 24 S 292 16, 320 20 L320 84 L0 84 Z"
-                  fill="url(#exec-hero-area)"
-                />
-                <path
-                  d="M0 62 C 18 60, 30 54, 44 56 S 68 44, 84 46 S 110 36, 128 40 S 154 30, 172 33 S 198 39, 216 31 S 244 18, 262 24 S 292 16, 320 20"
-                  fill="none"
-                  stroke="#38CBE4"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  className="hero-draw"
-                />
-                <circle cx="320" cy="20" r="4" fill="#75D7E8" className="hero-pulse" />
-              </svg>
-            </div>
-
-            <div className="mt-3 space-y-1.5">
-              {operationRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2"
-                >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-md bg-[#00B8D9]/12 text-[#75D7E8]">
-                    <row.icon aria-hidden="true" className="size-3.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-bold leading-4 text-white">{row.label}</span>
-                    <span className="block truncate text-[8.5px] leading-3 text-[#8FA6BA]">{row.detail}</span>
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2DD4BF]/10 px-2 py-0.5 text-[8px] font-bold text-[#5EEAD4]">
-                    <span aria-hidden="true" className="size-1 rounded-full bg-[#2DD4BF]" />
-                    {row.state}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Rack de servidores */}
-        <div className="hero-float absolute -bottom-10 -right-3 hidden w-[168px] rounded-2xl border border-white/12 bg-[#0E263C]/95 p-3 text-white shadow-[0_30px_60px_-30px_rgba(2,10,20,0.9)] backdrop-blur-xl sm:block lg:-right-5">
-          <div className="flex items-center gap-1.5">
-            <HardDrive aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
-            <p className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8FA6BA]">Servidores</p>
-          </div>
-          <div className="mt-2 space-y-1.5">
-            {['Nodo primario', 'Nodo réplica', 'Almacenamiento'].map((label, index) => (
-              <div key={label} className="flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2 py-1.5">
-                <span className={`size-1.5 shrink-0 rounded-full ${index === 2 ? 'bg-[#75D7E8]' : 'bg-[#2DD4BF]'}`} />
-                <span className="truncate text-[8.5px] font-semibold text-white">{label}</span>
-                <span className="ml-auto font-mono text-[7.5px] text-[#5F7A90]">{index === 2 ? 'SYNC' : 'OK'}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Tarjeta flotante inferior */}
-        <div className="hero-float absolute -bottom-8 -left-3 hidden items-center gap-2 rounded-xl border border-white/12 bg-[#0E263C]/95 px-2.5 py-2 text-white shadow-[0_22px_44px_-24px_rgba(2,10,20,0.9)] backdrop-blur-xl sm:flex lg:-left-5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#00B8D9]/12 text-[#75D7E8]">
-            <Database aria-hidden="true" className="size-3.5" />
-          </span>
-          <span>
-            <span className="block text-[9.5px] font-bold leading-3.5">Respaldos</span>
-            <span className="block text-[8px] leading-3.5 text-[#8FA6BA]">Verificación programada</span>
-          </span>
-        </div>
       </div>
     </div>
   )
