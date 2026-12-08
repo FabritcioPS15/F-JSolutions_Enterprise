@@ -123,6 +123,7 @@ export function ServicePage({
 
       {kind === 'sistemas' && (
         <SoftwareHero
+          backgroundImage="/images/heros/desarrrollodesoftware.jpeg"
           title={
             <>
               Convertimos tus procesos en{' '}
@@ -132,12 +133,6 @@ export function ServicePage({
           description={item.description}
           primary={{ label: 'Cuéntanos tu proyecto', href: '#solicitud' }}
           secondary={{ label: 'Ver servicios TI', href: '/servicios' }}
-          visual={
-            <HeroGifVisual
-              src="/automatizacion.gif"
-              alt="Animación de flujos de trabajo y automatización de procesos."
-            />
-          }
         />
       )}
 

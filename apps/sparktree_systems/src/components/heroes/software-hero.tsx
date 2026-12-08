@@ -24,6 +24,7 @@ type SoftwareHeroProps = {
   secondary?: { label: string; href: string }
   proof?: string[]
   visual?: ReactNode
+  backgroundImage?: string
 }
 
 /**
@@ -43,9 +44,10 @@ export function SoftwareHero({
     'Acompañamiento posterior',
   ],
   visual,
+  backgroundImage,
 }: SoftwareHeroProps) {
   return (
-    <HeroSection id={id} viewport>
+    <HeroSection id={id} viewport backgroundImage={backgroundImage}>
       <div className={`${HERO_CONTAINER} ${HERO_BODY} ${HERO_VIEWPORT_BODY}`}>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12 xl:gap-16">
           <div className="min-w-0 max-w-[620px]">
@@ -69,7 +71,9 @@ export function SoftwareHero({
             {proof.length > 0 && <HeroProof items={proof} />}
           </div>
 
-          <div className="hidden min-w-0 sm:block">{visual ?? <SoftwareVisual />}</div>
+          {(visual || !backgroundImage) && (
+            <div className="hidden min-w-0 sm:block">{visual ?? <SoftwareVisual />}</div>
+          )}
         </div>
       </div>
     </HeroSection>

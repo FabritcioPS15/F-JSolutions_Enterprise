@@ -159,7 +159,7 @@ export function ServicesPage() {
         }}
         secondary={{ label: 'Ver soporte TI', href: '/soporte-ti' }}
         proof={['Diagnóstico sin costo', 'Atención personalizada', 'Soporte remoto y en sitio']}
-        backgroundImage="/images/heros/bannerSoluciones de soporte para empresa.jpg"
+        backgroundImage="/images/heros/serviciosdeti.jpeg"
         related={[
           { label: 'Soporte gestionado', hint: 'Mesa de ayuda y SLA', href: '/servicios/soporte-empresarial', icon: <Headset className="size-3.5" /> },
           { label: 'Redes y conectividad', hint: 'Wi-Fi y cableado', href: '/servicios/redes-y-conectividad', icon: <Network className="size-3.5" /> },
@@ -286,7 +286,7 @@ export function ServicesPage() {
             <div className="rounded-2xl border border-border bg-card/80 p-5 shadow-sm backdrop-blur">
               <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
-                  src="/images/secciones/alquiler-equipos.webp"
+                  src="/images/heros/Alquilerdeequipos.jpeg"
                   alt="Ilustración de laptops, computadoras de escritorio y cajas de equipos listos para entregar en alquiler."
                   fill
                   sizes="(min-width: 1024px) 420px, calc(100vw - 48px)"

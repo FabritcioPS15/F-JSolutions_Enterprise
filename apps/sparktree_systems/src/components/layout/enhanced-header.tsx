@@ -146,14 +146,14 @@ const mobileMenuMediaItems: {
 }[] = [
   {
     href: '/sistemas',
-    image: '/images/heroes/sistemas-web-a-medida.webp',
+    image: '/images/heros/Sistemaswebamedida.jpeg',
     eyebrow: 'Recurso destacado',
     title: 'Sistemas web a la medida',
     description: 'Conoce cómo diseñamos software que se adapta a tu operación.',
   },
   {
     href: '/servicios',
-    image: '/images/heros/bannerSoluciones de soporte para empresa.jpg',
+    image: '/images/heros/serviciosdeti.jpeg',
     eyebrow: 'Soluciones TI',
     title: 'Soporte para empresas',
     description: 'Planes de soporte gestionado con SLA y monitoreo continuo.',

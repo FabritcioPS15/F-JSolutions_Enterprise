@@ -38,6 +38,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Soporte técnico remoto y en sitio para empresas: diagnóstico, resolución de incidencias y visitas programadas cuando el caso lo exige.',
     intro:
       'Combinamos la rapidez del soporte remoto con la precisión de una visita en sitio. Atendemos hardware, software y conectividad con un equipo que conoce tu operación, y cada caso queda registrado para que el mismo problema no se repita.',
+    heroImage: {
+      src: '/images/heros/sportetecnico.jpeg',
+      alt: 'Soporte técnico remoto y presencial para empresas: mesa de ayuda, diagnóstico y visitas en sitio',
+    },
     includes: [
       { title: 'Diagnóstico de incidencias', copy: 'Identificamos la causa raíz antes de aplicar una solución definitiva.' },
       { title: 'Conexión remota segura', copy: 'Acceso autorizado, con registro y control de cada sesión.' },
@@ -228,6 +232,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Diseño e implementación de redes empresariales estables: Wi-Fi, switches, routers y cobertura por sede.',
     intro:
       'Diseñamos redes pensadas para la carga real de tu operación, con cobertura estable y equipo gestionable. Una red bien implementada evita caídas, lentitud y problemas que frenan el trabajo diario.',
+    heroImage: {
+      src: '/images/heros/Redesyconectividad.jpeg',
+      alt: 'Redes y conectividad empresarial: diseño e implementación de Wi-Fi, switches y routers',
+    },
     includes: [
       { title: 'Diseño de red', copy: 'Levantamiento de sedes, usuarios y necesidades de ancho de banda.' },
       { title: 'Wi-Fi empresarial', copy: 'Access points con cobertura uniforme y roaming entre áreas.' },
@@ -268,6 +276,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Instalación profesional de cableado de datos para oficinas, con orden, etiquetado y pruebas de certificación.',
     intro:
       'Instalamos cableado de red ordenado, identificado y probado, para que la infraestructura física no sea el punto débil de tu conectividad. Un trabajo limpio también simplifica el mantenimiento futuro.',
+    heroImage: {
+      src: '/images/heros/Cableadoestructurado.jpeg',
+      alt: 'Cableado estructurado profesional para oficinas: puntos de red, racks y certificación',
+    },
     includes: [
       { title: 'Diseño y trazado', copy: 'Recorridos, canaletas y puntos de red según el plano de tu oficina.' },
       { title: 'Puntos de red', copy: 'Instalación de tomas, patch panels y conectores certificados.' },
@@ -302,6 +314,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Proyectos de infraestructura TI llave en mano: servidores, redes, respaldo y puesta en marcha documentada.',
     intro:
       'Ejecutamos proyectos de infraestructura con un alcance claro, etapas definidas y documentación de cada entregable. Tu empresa recibe una base tecnológica que soporta el crecimiento sin improvisaciones.',
+    heroImage: {
+      src: '/images/heros/Implementacióndeinfraestructuratecnológica.jpeg',
+      alt: 'Implementación de infraestructura tecnológica: servidores, almacenamiento, redes y respaldos',
+    },
     includes: [
       { title: 'Dimensionamiento', copy: 'Análisis de carga, usuarios y proyección de crecimiento.' },
       { title: 'Servidores y almacenamiento', copy: 'Equipos físicos o virtuales dimensionados según el uso real.' },
@@ -336,6 +352,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Selección y suministro de equipos corporativos con asesoría técnica, configuración inicial y garantía de marca.',
     intro:
       'Te ayudamos a elegir los equipos correctos según el uso real de tu equipo de trabajo, con configuración inicial incluida. Comprar con asesoría técnica evita sobrecostos y equipos que no rinden lo esperado.',
+    heroImage: {
+      src: '/images/heros/Equipamientotecnológicoempresarial.jpeg',
+      alt: 'Equipamiento tecnológico empresarial: laptops, computadoras y servidores corporativos',
+    },
     includes: [
       { title: 'Asesoría de compra', copy: 'Recomendación según rol, software y presupuesto disponible.' },
       { title: 'Laptops y desktops', copy: 'Equipos corporativos de marcas con soporte y garantía.' },
@@ -373,7 +393,7 @@ export const serviceDefinitions: ServiceDefinition[] = [
     intro:
       'Diseñamos y desarrollamos plataformas web pensadas para tu forma de trabajar, con los módulos que realmente usas, accesos por rol y una interfaz simple para tu equipo. Sin licencias innecesarias ni funciones que nadie aprovecha.',
     heroImage: {
-      src: '/images/heroes/sistemas-web-a-medida.webp',
+      src: '/images/heros/Sistemaswebamedida.jpeg',
       alt: 'Desarrollo de software: interfaz de sistema web sobre una laptop con módulos de código, imágenes y base de datos',
     },
     includes: [
@@ -411,7 +431,7 @@ export const serviceDefinitions: ServiceDefinition[] = [
     intro:
       'Creamos páginas web pensadas para que tus clientes te encuentren, entiendan lo que ofreces y te contacten. Diseño adaptado a celulares, carga rápida y un panel simple para que actualices el contenido sin depender de un programador.',
     heroImage: {
-      src: '/images/heroes/Desarrollodesoftware.png',
+      src: '/images/heros/Creacióndepáginasweb.jpeg',
       alt: 'Creación de páginas web: laptop con interfaz de sitio web, módulos de código y base de datos',
     },
     includes: [
@@ -454,6 +474,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Sistemas de gestión y ERP a medida para centralizar ventas, compras, inventario y facturación en una sola plataforma.',
     intro:
       'Unificamos la información que hoy vive en hojas de cálculo y sistemas separados. Tu equipo consulta stock, ventas y clientes desde un solo lugar, con datos consistentes y trazabilidad de cada operación.',
+    heroImage: {
+      src: '/images/heros/Sistemasdegestiónempresarial.jpeg',
+      alt: 'Sistemas de gestión empresarial y ERP a medida para centralizar ventas, inventario y facturación',
+    },
     includes: [
       { title: 'Ventas y compras', copy: 'Cotizaciones, órdenes, comprobantes y seguimiento comercial.' },
       { title: 'Inventario y almacenes', copy: 'Stock por sede, movimientos y alertas de reposición.' },
@@ -488,6 +512,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Automatización de tareas y flujos de trabajo para reducir trabajo manual, errores y tiempos de respuesta.',
     intro:
       'Identificamos las tareas repetitivas que consumen tiempo de tu equipo y las convertimos en flujos automáticos. Menos copiar y pegar, menos errores y más tiempo para lo que realmente importa.',
+    heroImage: {
+      src: '/images/heros/Automatizacióndeprocesos.jpeg',
+      alt: 'Automatización de procesos empresariales y flujos de trabajo conectados',
+    },
     includes: [
       { title: 'Mapeo de tareas', copy: 'Identificamos qué se repite y cuánto tiempo consume hoy.' },
       { title: 'Flujos automáticos', copy: 'Aprobaciones, derivaciones y tareas que avanzan sin intervención.' },
@@ -522,6 +550,10 @@ export const serviceDefinitions: ServiceDefinition[] = [
       'Integramos sistemas, pasarelas de pago y servicios externos mediante APIs seguras y documentadas.',
     intro:
       'Conectamos las herramientas que ya usas para que la información fluya sin cargas manuales. Integramos facturación, pagos, almacenes, correo o cualquier servicio que cuente con API disponible.',
+    heroImage: {
+      src: '/images/heros/IntegracionesyAPI.jpeg',
+      alt: 'Integraciones y APIs seguras para conectar sistemas, pasarelas de pago y servicios externos',
+    },
     includes: [
       { title: 'Análisis de integración', copy: 'Revisamos qué sistemas deben conectarse y qué datos intercambiar.' },
       { title: 'APIs documentadas', copy: 'Endpoints claros y seguros para que otros sistemas se conecten.' },
