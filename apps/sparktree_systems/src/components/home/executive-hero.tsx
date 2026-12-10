@@ -1,19 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import {
-  Activity,
-  ArrowRight,
-  Check,
-  Database,
-  HardDrive,
-  Headset,
-  Network,
-  Server,
-  ShieldCheck,
-  Wifi,
-} from 'lucide-react'
+import { ArrowRight, Check, Headset, Server, Wifi } from 'lucide-react'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
 
@@ -75,12 +65,12 @@ function TypingText({ texts }: { texts: string[] }) {
   }, [displayText, isDeleting, isPaused, textIndex, texts])
 
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#00B8D9]/15 text-[#75D7E8]">
+    <span className="inline-flex min-h-5 items-center gap-2">
+      <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#00B8D9]/20 text-[#75D7E8]">
         <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
       </span>
-      <span>{displayText}</span>
-      <span className="inline-block w-0.5 h-4 bg-[#75D7E8] animate-pulse" />
+      <span className="leading-snug">{displayText}</span>
+      <span className="inline-block h-4 w-0.5 shrink-0 animate-pulse bg-[#75D7E8]" />
     </span>
   )
 }
@@ -88,99 +78,99 @@ function TypingText({ texts }: { texts: string[] }) {
 export function ExecutiveHero() {
   return (
     <section id="inicio" className="hero-viewport relative isolate overflow-hidden bg-[#0A1C2E] text-white">
-      {/* Fondo: imagen de inicio con overlay */}
+      {/* Fondo: imagen de inicio con overlay responsivo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/heros/InicioHeromejor.jpg')] bg-cover bg-[right_10%_center] sm:bg-[length:100%_120%] sm:bg-center sm:bg-no-repeat sm:bg-[center_30%] lg:bg-cover lg:bg-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1C2E] from-32% via-[#0A1C2E]/75 via-55% to-[#0A1C2E]/15 to-95%" />
-        <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-30" />
-        <div className="absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/20 blur-[130px]" />
-        <div className="absolute -left-32 top-1/3 size-[360px] rounded-full bg-[#00B8D9]/10 blur-[110px]" />
+        <Image
+          src="/images/heros/InicioHeromejor.jpg"
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-center lg:object-right"
+        />
+        {/* Overlay móvil / tablet: protege lectura de ancho completo */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A1C2E]/70 via-[#0A1C2E]/82 to-[#0A1C2E] lg:hidden" />
+        {/* Overlay desktop: fuerte a la izquierda, deja ver la foto a la derecha */}
+        <div className="hidden lg:block lg:absolute lg:inset-0 lg:bg-gradient-to-r lg:from-[#0A1C2E] lg:from-28% lg:via-[#0A1C2E]/80 lg:via-55% lg:to-[#0A1C2E]/15 lg:to-95%" />
+        <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-25" />
+        <div className="hero-float-soft absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/20 blur-[130px]" />
+        <div className="hero-float absolute -left-32 top-1/3 size-[360px] rounded-full bg-[#00B8D9]/10 blur-[110px]" />
         <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0A1C2E]/75 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A1C2E] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A1C2E] to-transparent" />
       </div>
 
-      <div className={`${CONTAINER} flex flex-1 items-center py-10 sm:py-14 lg:py-16`}>
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10 xl:gap-16">
-          {/* Columna izquierda */}
-          <div className="min-w-0 max-w-[700px]">
-
-
-            <h1 className="hero-reveal hero-delay-1 mt-5 max-w-[19ch] text-balance font-heading text-[clamp(2.4rem,1.3rem+3.2vw,4.2rem)] font-bold leading-[1.04] tracking-[-0.04em] text-white">
-              Impulsamos tu empresa con{' '}
-              <span className="bg-gradient-to-r from-[#75D7E8] via-[#38CBE4] to-[#00B8D9] bg-clip-text text-transparent">
-                tecnología inteligente.
-              </span>
-            </h1>
-
-            <p className="hero-reveal hero-delay-2 mt-5 max-w-[56ch] text-[clamp(0.98rem,0.94rem+0.3vw,1.14rem)] leading-[1.7] text-[#B9CBDA]">
-              Diseñamos, implementamos y gestionamos soluciones tecnológicas que conectan, protegen y potencian
-              las operaciones de tu negocio.
-            </p>
-
-            <div className="hero-reveal hero-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
-                href="/contacto"
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(0,184,217,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none sm:w-auto"
-              >
-                Solicitar asesoría
-                <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/#soluciones"
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/18 bg-white/[0.05] px-6 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none sm:w-auto"
-              >
-                Explorar soluciones
-                <ArrowRight aria-hidden="true" className="size-4 text-[#75D7E8] transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-
-            <div className="hero-reveal hero-delay-4 mt-8 flex items-center gap-1.5 text-[12px] font-medium text-[#9FB3C8]">
-              <TypingText texts={TRUST_ITEMS} />
-            </div>
+      <div className={`${CONTAINER} flex flex-1 flex-col justify-between py-5 sm:py-7 lg:py-8`}>
+        <div className="my-auto max-w-[660px]">
+          <div className="hero-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#9EE7F5] backdrop-blur-md">
+            <span className="size-1.5 rounded-full bg-[#00B8D9] shadow-[0_0_0_3px_rgba(0,184,217,0.22)]" />
+            Infraestructura, soporte y software
           </div>
 
-          {/* Columna derecha: composición de infraestructura */}
-          <div className="hero-reveal hero-delay-2 relative min-w-0">
-            <HeroInfrastructureVisual />
+          <h1 className="hero-reveal hero-delay-1 mt-3 max-w-[18ch] text-balance font-heading text-[clamp(1.85rem,1.2rem+3.1vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white sm:mt-4">
+            Impulsamos tu empresa con{' '}
+            <span className="bg-gradient-to-r from-[#75D7E8] via-[#38CBE4] to-[#00B8D9] bg-clip-text text-transparent">
+              tecnología inteligente.
+            </span>
+          </h1>
+
+          <p className="hero-reveal hero-delay-2 mt-3 max-w-[54ch] text-[0.95rem] leading-[1.65] text-[#C8D8E6] sm:mt-4 sm:text-base lg:text-[1.08rem]">
+            Diseñamos, implementamos y gestionamos soluciones tecnológicas que conectan, protegen y potencian
+            las operaciones de tu negocio.
+          </p>
+
+          <div className="hero-reveal hero-delay-3 mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link
+              href="/contacto"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(0,184,217,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none sm:w-auto"
+            >
+              Solicitar asesoría
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/#soluciones"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-6 text-sm font-semibold text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none sm:w-auto"
+            >
+              Explorar soluciones
+              <ArrowRight aria-hidden="true" className="size-4 text-[#75D7E8] transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
           </div>
+
+          <div className="hero-reveal hero-delay-4 mt-4 flex items-center text-[12px] font-medium text-[#B2C7DA] sm:mt-5">
+            <TypingText texts={TRUST_ITEMS} />
+          </div>
+        </div>
+
+        {/* Barra de estado operativo inferior (compacta en móvil, 3 columnas desde sm) */}
+        <div className="hero-reveal hero-delay-4 mt-5 grid grid-cols-1 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3 lg:mt-8 lg:max-w-[780px]">
+          {operationRows.map((row) => {
+            const Icon = row.icon
+            return (
+              <div
+                key={row.label}
+                className="flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#0A1C2E]/65 px-3.5 py-2.5 backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#00B8D9]/35 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#1769AA]/30 text-[#75D7E8]">
+                    <Icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-white">{row.label}</p>
+                    <p className="truncate text-[11px] text-[#9FB3C8]">{row.detail}</p>
+                  </div>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                  <span className="relative flex size-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+                  </span>
+                  {row.state}
+                </span>
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>
-  )
-}
-
-function HeroInfrastructureVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[560px] pt-6 sm:pt-10 lg:max-w-none">
-      {/* Conexiones y nodos detrás del panel */}
-      <svg
-        viewBox="0 0 560 520"
-        fill="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 size-full text-[#75D7E8]"
-      >
-        <defs>
-          <radialGradient id="hero-node-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#00B8D9" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#00B8D9" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <path d="M64 96 C 150 70, 250 60, 336 92" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.4" className="hero-dash" />
-        <path d="M56 300 C 130 296, 190 250, 268 232" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.4" className="hero-dash" />
-        <path d="M498 148 C 448 190, 430 228, 428 268" stroke="currentColor" strokeOpacity="0.24" strokeWidth="1.4" className="hero-dash" />
-        <path d="M500 402 C 452 396, 420 380, 396 352" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.4" className="hero-dash" />
-        <circle cx="64" cy="96" r="20" fill="url(#hero-node-glow)" className="hero-pulse" />
-        <circle cx="64" cy="96" r="3.5" fill="#75D7E8" />
-        <circle cx="56" cy="300" r="16" fill="url(#hero-node-glow)" className="hero-pulse" />
-        <circle cx="56" cy="300" r="3" fill="#75D7E8" />
-        <circle cx="500" cy="402" r="18" fill="url(#hero-node-glow)" className="hero-pulse" />
-        <circle cx="500" cy="402" r="3" fill="#75D7E8" />
-        <circle cx="498" cy="148" r="12" fill="url(#hero-node-glow)" className="hero-pulse" />
-        <circle cx="498" cy="148" r="2.5" fill="#75D7E8" />
-      </svg>
-
-      <div className="relative [transform:perspective(1400px)_rotateY(-4deg)_rotateX(1.5deg)] motion-reduce:[transform:none]">
-      </div>
-    </div>
   )
 }

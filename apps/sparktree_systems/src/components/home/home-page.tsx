@@ -1,8 +1,5 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -30,9 +27,9 @@ import {
   Users,
   Wifi,
   Workflow,
-  X,
 } from 'lucide-react'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
+import { EcosystemModalTrigger } from '@/components/home/ecosystem-modal'
 import { ExecutiveHero } from '@/components/home/executive-hero'
 import { Reveal } from '@/components/home/reveal'
 import { MediaBand } from '@/components/sections/media-band'
@@ -187,8 +184,6 @@ const ecosystemIcons = {
 } as const
 
 export function HomePage() {
-  const [isEcosystemModalOpen, setIsEcosystemModalOpen] = useState(false)
-
   return (
     <div className="min-h-screen bg-card text-foreground">
       <EnhancedHeader />
@@ -226,8 +221,8 @@ export function HomePage() {
                   const Icon = capability.icon
                   return (
                     <Reveal key={capability.title} delay={index * 80}>
-                      <div className="flex h-full flex-col border-t-2 border-[#1769AA]/20 pt-4 transition-colors duration-300 hover:border-[#1769AA]/60">
-                        <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink">
+                      <div className="group flex h-full flex-col border-t-2 border-[#1769AA]/20 pt-4 transition-colors duration-300 hover:border-[#1769AA]/60">
+                        <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink transition-transform duration-300 group-hover:scale-105">
                           <Icon className="size-5" />
                         </span>
                         <h3 className="mt-3 font-heading text-base font-bold text-foreground">{capability.title}</h3>
@@ -520,8 +515,8 @@ export function HomePage() {
                 const Icon = profile.icon
                 return (
                   <Reveal key={profile.title} delay={index * 80} className="h-full">
-                    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:border-[#1769AA]/35 hover:shadow-md motion-reduce:transition-none">
-                      <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-tint-blue to-[#E0F3F9] text-blue-ink">
+                    <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-[#1769AA]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                      <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-tint-blue to-[#E0F3F9] text-blue-ink transition-transform duration-300 group-hover:scale-105">
                         <Icon className="size-5" />
                       </span>
                       <h3 className="mt-4 font-heading text-base font-bold text-foreground">{profile.title}</h3>
@@ -645,13 +640,7 @@ export function HomePage() {
                   y equipamiento.
                 </p>
               </div>
-              <button
-                onClick={() => setIsEcosystemModalOpen(true)}
-                className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#0F86B8]"
-              >
-                Conocer el ecosistema
-                <ExternalLink className="size-3.5" />
-              </button>
+              <EcosystemModalTrigger />
             </Reveal>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -741,59 +730,6 @@ export function HomePage() {
           </div>
         </section>
       </main>
-
-      {/* Modal del Ecosistema */}
-      {isEcosystemModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-2xl rounded-2xl border border-border bg-card shadow-2xl">
-            <button
-              onClick={() => setIsEcosystemModalOpen(false)}
-              className="absolute right-4 top-4 grid size-8 place-items-center rounded-full border border-border bg-muted text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
-            >
-              <X className="size-4" />
-            </button>
-            <div className="p-6 sm:p-8">
-              <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
-                Ecosistema SparkTree
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Systems se conecta con las demás unidades del ecosistema para cubrir tecnología, software, formación y equipamiento.
-              </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {ECOSYSTEM_UNITS.map((unit) => {
-                  const Icon = ecosystemIcons[unit.icon]
-                  const isExternal = unit.href.startsWith('http')
-                  return (
-                    <a
-                      key={unit.slug}
-                      href={unit.href}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="group flex items-center gap-3 rounded-xl border border-border bg-muted p-4 transition hover:border-[#1769AA]/35 hover:bg-card hover:shadow-md"
-                    >
-                      <span
-                        className="grid size-10 shrink-0 place-items-center rounded-xl text-white"
-                        style={{ backgroundColor: unit.accent }}
-                      >
-                        <Icon className="size-5" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-sm font-bold text-foreground">{unit.name}</h3>
-                        <p className="text-[10.5px] font-semibold text-blue-ink">{unit.tagline}</p>
-                      </div>
-                      {isExternal ? (
-                        <ExternalLink className="size-4 shrink-0 text-muted-foreground" />
-                      ) : (
-                        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
-                      )}
-                    </a>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

@@ -8,6 +8,7 @@ const nextConfig = {
   },
   experimental: {
     agentUpgrade: 'security',
+    optimizePackageImports: ['lucide-react', 'react-icons', '@base-ui/react'],
   },
   async redirects() {
     return [
