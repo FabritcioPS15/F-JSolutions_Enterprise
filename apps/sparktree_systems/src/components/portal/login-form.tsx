@@ -7,11 +7,10 @@ import { Loader2, Lock, Mail, Sparkles } from 'lucide-react'
 const fieldClass =
   'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15'
 
-// Acceso demo de un clic: solo visible en desarrollo o si se habilita con
-// NEXT_PUBLIC_PORTAL_DEMO_LOGIN=true en el entorno.
-const DEMO_LOGIN_ENABLED =
-  process.env.NODE_ENV !== 'production' ||
-  process.env.NEXT_PUBLIC_PORTAL_DEMO_LOGIN === 'true'
+// Acceso demo de un clic: visible en todos los entornos (incluido producción
+// en Vercel). Para ocultarlo en producción define
+// NEXT_PUBLIC_PORTAL_DEMO_LOGIN=false en las variables de entorno.
+const DEMO_LOGIN_ENABLED = process.env.NEXT_PUBLIC_PORTAL_DEMO_LOGIN !== 'false'
 
 const DEMO_CREDENTIALS = {
   email: 'cliente.demo@fjsolutions.pe',
@@ -171,6 +170,18 @@ export function LoginForm() {
               {loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
               Probar con cuenta demo
             </button>
+          ) : null}
+          {DEMO_LOGIN_ENABLED ? (
+            <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">
+              Demo:{' '}
+              <span className="font-mono font-medium text-foreground">
+                {DEMO_CREDENTIALS.email}
+              </span>{' '}
+              /{' '}
+              <span className="font-mono font-medium text-foreground">
+                {DEMO_CREDENTIALS.password}
+              </span>
+            </p>
           ) : null}
         </form>
 
