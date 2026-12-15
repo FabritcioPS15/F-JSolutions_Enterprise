@@ -19,6 +19,13 @@ interface FooterColumn {
   links: FooterNavLink[]
 }
 
+const LEGAL_LINKS = [
+  { label: 'Términos y condiciones', href: '/terminos-y-condiciones' },
+  { label: 'Política de privacidad', href: '/politica-de-privacidad' },
+  { label: 'Información legal', href: '/informacion-legal' },
+  { label: 'Libro de reclamaciones', href: '/libro-de-reclamaciones' },
+]
+
 const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Navegación',
@@ -202,18 +209,87 @@ function FooterNavColumn({
   )
 }
 
-export function SiteFooter() {
+// Versión resumida del footer para el portal de clientes en móvil:
+// el footer completo es marketing del sitio y resta espacio útil en la app.
+function PortalCompactFooter() {
   const currentYear = new Date().getFullYear()
-  const pathname = usePathname()
-
-  if (pathname === '/login' || pathname === '/registro') return null
 
   return (
     <footer
       data-surface="dark"
-      className="border-t border-[#17324A]/80 bg-gradient-to-b from-[#0A1C2E] via-[#102A43] to-[#0C2E4A] text-muted-foreground selection:bg-[#1769AA]/30 selection:text-white"
-      aria-label="Pie de página"
+      aria-label="Pie de página del portal"
+      className="border-t border-[#17324A]/80 bg-gradient-to-b from-[#0A1C2E] to-[#0C2E4A] text-muted-foreground sm:hidden"
     >
+      <div className="mx-auto max-w-[1280px] px-4 py-6">
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/Logotipo_SparkTree_Systems.svg"
+            alt="SparkTree Systems"
+            className="h-10 w-auto object-contain brightness-0 invert"
+          />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-white">SparkTree Systems</p>
+            <p className="text-xs text-muted-foreground">Portal de clientes</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+          <a
+            href={`tel:${EMPRESA.telefono.replace(/\s/g, '')}`}
+            className="inline-flex items-center gap-1.5 font-semibold text-[#E2E8F0] transition-colors hover:text-[#9FE2EF]"
+          >
+            <Phone aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
+            {EMPRESA.telefono}
+          </a>
+          <a
+            href={`mailto:${EMPRESA.emailSoporte}`}
+            className="inline-flex items-center gap-1.5 font-semibold text-[#E2E8F0] transition-colors hover:text-[#9FE2EF]"
+          >
+            <Mail aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
+            {EMPRESA.emailSoporte}
+          </a>
+        </div>
+
+        <div className="mt-4 border-t border-[#17324A]/80 pt-4">
+          <p className="text-[11px] text-muted-foreground">
+            &copy; {currentYear} SparkTree Systems. Todos los derechos reservados.
+          </p>
+          <nav aria-label="Enlaces legales" className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            {LEGAL_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-8 items-center text-[11px] text-muted-foreground transition-colors hover:text-[#9FE2EF]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+export function SiteFooter() {
+  const currentYear = new Date().getFullYear()
+  const pathname = usePathname()
+  const isPortal = pathname.startsWith('/portal')
+
+  if (pathname === '/login' || pathname === '/registro') return null
+
+  return (
+    <>
+      {isPortal ? <PortalCompactFooter /> : null}
+      <footer
+        data-surface="dark"
+        className={cn(
+          'border-t border-[#17324A]/80 bg-gradient-to-b from-[#0A1C2E] via-[#102A43] to-[#0C2E4A] text-muted-foreground selection:bg-[#1769AA]/30 selection:text-white',
+          isPortal && 'hidden sm:block'
+        )}
+        aria-label="Pie de página"
+      >
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
         <div className="grid gap-10 border-b border-[#17324A]/80 pb-10 lg:grid-cols-[1.15fr_1.85fr] lg:gap-14">
           {/* Marca, descripción y contacto */}
@@ -311,12 +387,7 @@ export function SiteFooter() {
             <p>&copy; {currentYear} SparkTree Systems. Todos los derechos reservados.</p>
 
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
-              {[
-                { label: 'Términos y condiciones', href: '/terminos-y-condiciones' },
-                { label: 'Política de privacidad', href: '/politica-de-privacidad' },
-                { label: 'Información legal', href: '/informacion-legal' },
-                { label: 'Libro de reclamaciones', href: '/libro-de-reclamaciones' },
-              ].map((item) => {
+              {LEGAL_LINKS.map((item) => {
                 const active = isActiveLink(item.href, pathname)
                 return (
                   <li key={item.href}>
@@ -340,6 +411,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-    </footer>
+      </footer>
+    </>
   )
 }

@@ -56,6 +56,20 @@ export async function optionalAuthenticate(req: Request, res: Response, next: Ne
   return authenticate(req, res, next)
 }
 
+export function requireRole(...roles: string[]) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (!req.auth) {
+      return sendError(res, 'No autorizado: se requiere una sesión válida.', 401)
+    }
+
+    if (!roles.includes(req.auth.user.role)) {
+      return sendError(res, 'No tienes acceso a este recurso.', 403)
+    }
+
+    return next()
+  }
+}
+
 export function requirePermission(...required: string[]) {
   return (req: Request, res: Response, next: NextFunction) => {
     if (!req.auth) {

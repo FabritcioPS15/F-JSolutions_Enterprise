@@ -221,6 +221,8 @@ model User {
   passwordHash String
   roleId       String
   role         Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  clientId     String?
+  client       Client?    @relation(fields: [clientId], references: [id], onDelete: SetNull)
   phone        String?
   company      String?
   status       UserStatus @default(ACTIVE)
@@ -251,6 +253,7 @@ model User {
 
   @@index([roleId])
   @@index([status])
+  @@index([clientId])
   @@map("users")
 }
 
@@ -429,10 +432,11 @@ model Client {
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
-  contacts ClientContact[]
-  quotes   Quote[]
-  requests ServiceRequest[]
-  projects Project[]
+  contacts    ClientContact[]
+  portalUsers User[]
+  quotes      Quote[]
+  requests    ServiceRequest[]
+  projects    Project[]
 
   @@unique([documentType, documentNumber])
   @@index([email])

@@ -9,6 +9,7 @@ export type MainNavItem = {
   hasMenu?: boolean
   activeExact?: string[]
   activeMatch?: string[]
+  highlight?: boolean
 }
 
 const supportServicePaths = getServicesByCategory('Soporte TI').map(
@@ -54,6 +55,7 @@ export const mainNav: MainNavItem[] = [
     activeMatch: ['/sistemas'],
   },
   { label: 'Tienda', href: storeUrl('/productos') },
+  { label: 'Portal', href: '/portal', highlight: true },
 ]
 
 // ─── Menús de Servicios ──────────────────────────────────────────────────────────────────

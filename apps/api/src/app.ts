@@ -22,6 +22,7 @@ import serviceOfferingRoutes from './routes/service-offering.routes'
 import projectRoutes from './routes/project.routes'
 import settingsRoutes from './routes/settings.routes'
 import inventoryRoutes from './routes/inventory.routes'
+import portalRoutes from './routes/portal.routes'
 
 const app = express()
 
@@ -58,6 +59,7 @@ app.use(`${PREFIX}/dashboard`, dashboardRoutes)
 app.use(`${PREFIX}/services`, serviceOfferingRoutes)
 app.use(`${PREFIX}/projects`, projectRoutes)
 app.use(`${PREFIX}/settings`, settingsRoutes)
+app.use(`${PREFIX}/portal`, portalRoutes)
 app.use(`${PREFIX}/inventory`, inventoryRoutes)
 
 // ── Error handler (must be last) ──────────────────────────────────────────────

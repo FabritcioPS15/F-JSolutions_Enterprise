@@ -1,0 +1,61 @@
+import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
+import { PortalHeader } from '@/components/portal/portal-header'
+import { getPortalAccessToken, portalApiBaseUrl } from '@/lib/portal/session'
+import type { PortalMe } from '@/lib/portal/types'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Mi portal | SparkTree Systems',
+  robots: { index: false, follow: false },
+}
+
+type MeResult = { status: 'ok'; me: PortalMe } | { status: 'unauthorized' } | { status: 'error' }
+
+async function loadMe(token: string): Promise<MeResult> {
+  try {
+    const response = await fetch(`${portalApiBaseUrl()}/portal/me`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8_000),
+    })
+    if (response.status === 401 || response.status === 403) return { status: 'unauthorized' }
+    if (!response.ok) return { status: 'error' }
+    const body = (await response.json()) as { data?: PortalMe }
+    return body.data ? { status: 'ok', me: body.data } : { status: 'error' }
+  } catch {
+    return { status: 'error' }
+  }
+}
+
+export default async function PortalAppLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const token = await getPortalAccessToken()
+  if (!token) redirect('/portal/login')
+
+  const result = await loadMe(token)
+  // Sesión inválida o cuenta sin rol de cliente: se pide iniciar sesión de nuevo.
+  if (result.status === 'unauthorized') redirect('/portal/login')
+
+  const me = result.status === 'ok' ? result.me : null
+  const userName = me?.user.name ?? 'Mi cuenta'
+  const userEmail = me?.user.email ?? ''
+  // Nombre visible de la cuenta: empresa del cliente > empresa del usuario > nombre de la persona.
+  const accountName =
+    me?.client?.company ?? me?.user.company ?? me?.user.name ?? 'Mi cuenta'
+
+  return (
+    <div className="min-h-screen bg-muted/20">
+      <PortalHeader
+        userName={userName}
+        accountName={accountName}
+        userEmail={userEmail}
+      />
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+    </div>
+  )
+}

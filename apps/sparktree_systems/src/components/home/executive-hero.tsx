@@ -102,10 +102,6 @@ export function ExecutiveHero() {
 
       <div className={`${CONTAINER} flex flex-1 flex-col justify-between py-5 sm:py-7 lg:py-8`}>
         <div className="my-auto max-w-[660px]">
-          <div className="hero-reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#9EE7F5] backdrop-blur-md">
-            <span className="size-1.5 rounded-full bg-[#00B8D9] shadow-[0_0_0_3px_rgba(0,184,217,0.22)]" />
-            Infraestructura, soporte y software
-          </div>
 
           <h1 className="hero-reveal hero-delay-1 mt-3 max-w-[18ch] text-balance font-heading text-[clamp(1.85rem,1.2rem+3.1vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white sm:mt-4">
             Impulsamos tu empresa con{' '}

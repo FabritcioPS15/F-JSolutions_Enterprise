@@ -445,9 +445,6 @@ export function ServiceQuotePage({
         <div className={`${HERO_CONTAINER} ${HERO_BODY}`}>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-12">
             <div className="min-w-0">
-              <HeroEyebrow icon={<Calculator aria-hidden="true" className="size-3" />}>
-                Cotizador de servicios
-              </HeroEyebrow>
               <HeroTitle size="lg">
                 Cotiza tu proyecto con <HeroAccent>un rango claro</HeroAccent>.
               </HeroTitle>

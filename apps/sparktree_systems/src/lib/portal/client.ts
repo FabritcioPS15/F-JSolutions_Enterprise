@@ -1,0 +1,163 @@
+import type {
+  PortalMe,
+  PortalProject,
+  PortalQuote,
+  PortalRequest,
+  PortalSummary,
+} from './types'
+
+// Cliente del portal: consume las rutas BFF /api/portal/* que a su vez
+// reenvían a la API con el token de sesión en cookies httpOnly.
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`/api/portal${path}`, {
+    ...init,
+    headers: {
+      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
+      ...init?.headers,
+    },
+    cache: 'no-store',
+  })
+
+  const body = (await response.json().catch(() => null)) as
+    | { success?: boolean; data?: T; message?: string }
+    | null
+
+  if (response.status === 401) {
+    // Navegación completa: redirect() de Next no funciona dentro de promesas.
+    if (typeof window !== 'undefined') window.location.href = '/portal/login'
+    throw new Error('Tu sesión expiró. Inicia sesión nuevamente.')
+  }
+
+  if (!response.ok || body?.success === false) {
+    throw new Error(body?.message ?? 'No se pudo completar la operación.')
+  }
+
+  return body?.data as T
+}
+
+export function getPortalMe() {
+  return request<PortalMe>('/me')
+}
+
+export function getPortalSummary() {
+  return request<PortalSummary>('/summary')
+}
+
+export function getPortalRequests() {
+  return request<PortalRequest[]>('/requests')
+}
+
+export function getPortalRequest(id: string) {
+  return request<PortalRequest>(`/requests/${encodeURIComponent(id)}`)
+}
+
+export function createPortalRequest(input: {
+  asunto: string
+  mensaje: string
+  categoria?: string
+}) {
+  return request<PortalRequest>('/requests', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  })
+}
+
+export function getPortalProjects() {
+  return request<PortalProject[]>('/projects')
+}
+
+export function getPortalQuotes() {
+  return request<PortalQuote[]>('/quotes')
+}
+
+export function getPortalQuote(id: string) {
+  return request<PortalQuote>(`/quotes/${encodeURIComponent(id)}`)
+}
+
+// ─── Utilidades de presentación ───────────────────────────────────────────────
+
+export function formatPortalDate(value?: string) {
+  if (!value) return '—'
+  return new Intl.DateTimeFormat('es-PE', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(value))
+}
+
+export function formatPortalMoney(value: number, currency = 'PEN') {
+  return new Intl.NumberFormat('es-PE', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 2,
+  }).format(value)
+}
+
+export const requestStatusLabels: Record<string, string> = {
+  NEW: 'Nueva',
+  REVIEW: 'En revisión',
+  ATTENDED: 'Atendida',
+  DISCARDED: 'Descartada',
+}
+
+export const requestStatusTones: Record<string, string> = {
+  NEW: 'bg-sky-100 text-sky-800',
+  REVIEW: 'bg-amber-100 text-amber-800',
+  ATTENDED: 'bg-emerald-100 text-emerald-800',
+  DISCARDED: 'bg-slate-200 text-slate-600',
+}
+
+export const projectStatusLabels: Record<string, string> = {
+  PLANNING: 'Planificación',
+  DEVELOPMENT: 'En desarrollo',
+  STAGING: 'Staging',
+  LIVE: 'En producción',
+  PAUSED: 'Pausado',
+  ARCHIVED: 'Archivado',
+}
+
+export const projectStatusTones: Record<string, string> = {
+  PLANNING: 'bg-slate-200 text-slate-700',
+  DEVELOPMENT: 'bg-sky-100 text-sky-800',
+  STAGING: 'bg-violet-100 text-violet-800',
+  LIVE: 'bg-emerald-100 text-emerald-800',
+  PAUSED: 'bg-amber-100 text-amber-800',
+  ARCHIVED: 'bg-slate-200 text-slate-600',
+}
+
+export const projectTypeLabels: Record<string, string> = {
+  LANDING: 'Landing page',
+  WEBSITE: 'Sitio web',
+  WEBAPP: 'Aplicación web',
+  ECOMMERCE: 'Tienda virtual',
+  MAINTENANCE: 'Mantenimiento',
+  SOFTWARE: 'Software',
+}
+
+export const quoteStatusLabels: Record<string, string> = {
+  DRAFT: 'Borrador',
+  NEW: 'Nueva',
+  REVIEW: 'En revisión',
+  SENT: 'Enviada',
+  APPROVED: 'Aprobada',
+  REJECTED: 'Rechazada',
+  EXPIRED: 'Expirada',
+}
+
+export const quoteStatusTones: Record<string, string> = {
+  DRAFT: 'bg-slate-200 text-slate-600',
+  NEW: 'bg-sky-100 text-sky-800',
+  REVIEW: 'bg-amber-100 text-amber-800',
+  SENT: 'bg-indigo-100 text-indigo-800',
+  APPROVED: 'bg-emerald-100 text-emerald-800',
+  REJECTED: 'bg-red-100 text-red-700',
+  EXPIRED: 'bg-slate-200 text-slate-600',
+}
+
+export const requestChannelLabels: Record<string, string> = {
+  WEB: 'Portal web',
+  EMAIL: 'Correo',
+  WHATSAPP: 'WhatsApp',
+  PHONE: 'Teléfono',
+}

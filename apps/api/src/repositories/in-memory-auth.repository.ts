@@ -18,6 +18,12 @@ import type {
 export const DEMO_EMAIL = 'admin@fjsolutions.com.pe'
 export const DEMO_PASSWORD = 'Admin12345!'
 
+// Credenciales del portal de clientes para el modo demo sin base de datos.
+export const DEMO_CLIENT_EMAIL = 'cliente.demo@fjsolutions.pe'
+export const DEMO_CLIENT_PASSWORD = 'Cliente123'
+export const DEMO_STAFF_EMAIL = 'soporte.demo@fjsolutions.pe'
+export const DEMO_STAFF_PASSWORD = 'Soporte123'
+
 // El catálogo de permisos vive en contracts/permissions y es el mismo que usa la
 // matriz del panel. Aquí solo se declaran los módulos que aún no tienen pantalla
 // pero sí existen en el seed de Prisma (MODULES en prisma/seed.ts).
@@ -83,6 +89,7 @@ export class InMemoryAuthRepository implements AuthRepository {
       ['ventas', 'Ventas'],
       ['soporte', 'Soporte'],
       ['consulta', 'Consulta'],
+      ['cliente', 'Cliente del portal'],
     ] as const) {
       this.roles.set(key, { id: randomUUID(), key, name })
     }
@@ -93,6 +100,8 @@ export class InMemoryAuthRepository implements AuthRepository {
   private async ensureLoaded(): Promise<void> {
     this.loading ??= (async () => {
       const passwordHash = await hashPassword(DEMO_PASSWORD)
+      const clientPasswordHash = await hashPassword(DEMO_CLIENT_PASSWORD)
+      const staffPasswordHash = await hashPassword(DEMO_STAFF_PASSWORD)
 
       const accounts = [
         demoUser({
@@ -111,10 +120,32 @@ export class InMemoryAuthRepository implements AuthRepository {
           role: this.roles.get('consulta')!,
           permissions: VIEW_ONLY_PERMISSION_KEYS,
         }),
+        demoUser({
+          id: 'demo-cliente',
+          name: 'Cliente Demo',
+          email: DEMO_CLIENT_EMAIL,
+          role: this.roles.get('cliente')!,
+          permissions: [],
+          company: 'Cliente Demo S.A.C.',
+          phone: '+51 999 000 111',
+        }),
+        demoUser({
+          id: 'demo-soporte',
+          name: 'Soporte Demo',
+          email: DEMO_STAFF_EMAIL,
+          role: this.roles.get('soporte')!,
+          permissions: VIEW_ONLY_PERMISSION_KEYS,
+          company: 'F&J Systems S.A.C.',
+        }),
       ]
 
+      const hashes: Record<string, string> = {
+        [DEMO_CLIENT_EMAIL]: clientPasswordHash,
+        [DEMO_STAFF_EMAIL]: staffPasswordHash,
+      }
+
       for (const account of accounts) {
-        account.passwordHash = passwordHash
+        account.passwordHash = hashes[account.email] ?? passwordHash
         this.users.set(account.id, account)
         this.usersByEmail.set(account.email, account.id)
       }

@@ -45,6 +45,7 @@ import {
   Sparkles,
   Store,
   Tag,
+  UserRound,
   Workflow,
   Wrench,
   X,
@@ -133,6 +134,7 @@ const sectionIcons: Record<string, React.ElementType> = {
   'infraestructura-ti': Network,
   'desarrollo-de-software': Code2,
   tienda: Store,
+  portal: UserRound,
 }
 
 // Bloque de medios del menú móvil: carrusel de recursos destacados
@@ -1479,6 +1481,20 @@ export function EnhancedHeader() {
                         />
                       )}
                     </>
+                  ) : link.highlight ? (
+                    <Link
+                      href={link.href}
+                      aria-current={active ? 'page' : undefined}
+                      className={`relative ml-1 flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-3.5 text-[13px] font-bold text-white shadow-[0_12px_26px_-16px_rgba(20,184,166,0.95)] transition-all hover:-translate-y-px hover:from-[#0D9488] hover:to-[#0F766E] hover:shadow-[0_16px_30px_-16px_rgba(20,184,166,1)] xl:px-4 xl:text-sm ${
+                        active ? 'ring-2 ring-white/60' : ''
+                      }`}
+                    >
+                      <UserRound aria-hidden="true" className="size-4 shrink-0" />
+                      {link.label}
+                      <span className="ml-0.5 hidden items-center rounded-full bg-white/20 px-1.5 py-px text-[9px] font-bold uppercase leading-none tracking-wider xl:inline-flex">
+                        Clientes
+                      </span>
+                    </Link>
                   ) : (
                     <Link
                       href={link.href}
@@ -1716,35 +1732,66 @@ export function EnhancedHeader() {
                           markMobileNavigation()
                         }}
                         aria-current={active ? 'page' : undefined}
-                        className={`group flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors ${
-                          active
-                            ? 'bg-tint-blue/40 text-blue-ink'
-                            : 'text-foreground hover:bg-muted/60 hover:text-blue-ink'
-                        }`}
+                        className={
+                          link.highlight
+                            ? 'group relative mt-2 flex items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-4 py-3.5 text-white shadow-[0_16px_34px_-20px_rgba(20,184,166,0.95)] transition-transform hover:-translate-y-px'
+                            : `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors ${
+                                active
+                                  ? 'bg-tint-blue/40 text-blue-ink'
+                                  : 'text-foreground hover:bg-muted/60 hover:text-blue-ink'
+                              }`
+                        }
                       >
+                        {link.highlight && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-white/15 blur-2xl"
+                          />
+                        )}
                         {(() => {
                           const PlainIcon = sectionIcons[dropdownKey]
                           return PlainIcon ? (
                             <span
-                              className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors ${
-                                active
-                                  ? 'bg-tint-blue text-blue-ink'
-                                  : 'bg-muted text-muted-foreground group-hover:text-blue-ink'
+                              className={`relative grid size-10 shrink-0 place-items-center rounded-xl transition-colors ${
+                                link.highlight
+                                  ? 'bg-white/15 text-white'
+                                  : active
+                                    ? 'bg-tint-blue text-blue-ink'
+                                    : 'bg-muted text-muted-foreground group-hover:text-blue-ink'
                               }`}
                             >
-                              <PlainIcon className="size-4" />
+                              <PlainIcon className="size-5" />
                             </span>
                           ) : null
                         })()}
-                        <span className="min-w-0 flex-1">
-                          <span className={`block text-base font-bold ${active ? 'text-blue-ink' : 'text-foreground'}`}>
+                        <span className="relative min-w-0 flex-1">
+                          <span
+                            className={`flex items-center gap-2 text-base font-bold ${
+                              link.highlight ? 'text-white' : active ? 'text-blue-ink' : 'text-foreground'
+                            }`}
+                          >
                             {link.label}
+                            {link.highlight && (
+                              <span className="rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">
+                                Clientes
+                              </span>
+                            )}
                           </span>
-                          <span className="mt-0.5 block text-[10.5px] font-medium text-muted-foreground">
-                            {isExternalHref(link.href) ? 'Catálogo en línea' : 'Página principal'}
+                          <span
+                            className={`mt-0.5 block text-[10.5px] font-medium ${
+                              link.highlight ? 'text-white/75' : 'text-muted-foreground'
+                            }`}
+                          >
+                            {link.highlight
+                              ? 'Solicitudes, proyectos y cotizaciones'
+                              : isExternalHref(link.href)
+                                ? 'Catálogo en línea'
+                                : 'Página principal'}
                           </span>
                         </span>
-                        {isExternalHref(link.href) ? (
+                        {link.highlight ? (
+                          <ArrowUpRight className="relative size-5 shrink-0 text-white" />
+                        ) : isExternalHref(link.href) ? (
                           <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-blue-ink" />
                         ) : (
                           <ChevronRight className="size-4 shrink-0 text-muted-foreground group-hover:text-blue-ink" />

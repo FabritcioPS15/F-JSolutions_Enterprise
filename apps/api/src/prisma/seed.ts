@@ -163,6 +163,13 @@ const ROLES: RoleSeed[] = [
     description: 'Acceso de solo lectura a la información operativa.',
     permissions: VIEW_KEYS,
   },
+  {
+    key: 'cliente',
+    name: 'Cliente del portal',
+    description:
+      'Acceso al portal de clientes: consulta sus solicitudes, proyectos y cotizaciones.',
+    permissions: [],
+  },
 ]
 
 const STORE_SETTING = {
@@ -298,6 +305,102 @@ async function seedSuperadmin(roles: Awaited<ReturnType<typeof seedRoles>>) {
   return user
 }
 
+async function seedDemoAccounts(roles: Awaited<ReturnType<typeof seedRoles>>) {
+  const clienteRole = roles.find((role) => role.key === 'cliente')
+  const soporteRole = roles.find((role) => role.key === 'soporte')
+  if (!clienteRole || !soporteRole) {
+    throw new Error('No se encontraron los roles cliente y soporte para la demo.')
+  }
+
+  const clientEmail = (process.env.SEED_CLIENT_EMAIL ?? 'cliente.demo@fjsolutions.pe').toLowerCase()
+  const clientPassword = process.env.SEED_CLIENT_PASSWORD ?? 'Cliente123'
+  const staffEmail = (process.env.SEED_STAFF_EMAIL ?? 'soporte.demo@fjsolutions.pe').toLowerCase()
+  const staffPassword = process.env.SEED_STAFF_PASSWORD ?? 'Soporte123'
+
+  if (!process.env.SEED_CLIENT_PASSWORD || !process.env.SEED_STAFF_PASSWORD) {
+    console.warn(
+      '[seed] Credenciales demo por defecto: cliente.demo@fjsolutions.pe / Cliente123 y soporte.demo@fjsolutions.pe / Soporte123.'
+    )
+    console.warn('[seed] Cámbialas con SEED_CLIENT_PASSWORD y SEED_STAFF_PASSWORD antes de producción.')
+  }
+
+  // Ficha de cliente de demostración: el portal la usa para mostrar solicitudes,
+  // proyectos y cotizaciones de ejemplo.
+  let client = await prisma.client.findFirst({ where: { email: clientEmail } })
+  if (!client) {
+    client = await prisma.client.create({
+      data: {
+        name: 'Cliente Demo S.A.C.',
+        company: 'Cliente Demo S.A.C.',
+        email: clientEmail,
+        phone: '+51 999 000 111',
+        city: 'Lima',
+        segment: 'COMPANY',
+        status: 'ACTIVE',
+        notes: 'Cliente de demostración del portal.',
+      },
+    })
+    console.log(`[seed] Cliente demo creado: ${clientEmail}`)
+  }
+
+  const ensureUser = async (input: {
+    name: string
+    email: string
+    password: string
+    roleId: string
+    clientId?: string | null
+    company?: string
+  }) => {
+    const passwordHash = await bcrypt.hash(input.password, 12)
+    const existing = await prisma.user.findUnique({ where: { email: input.email } })
+
+    const user = await prisma.user.upsert({
+      where: { email: input.email },
+      update: {
+        name: input.name,
+        roleId: input.roleId,
+        status: 'ACTIVE',
+        clientId: input.clientId ?? null,
+        company: input.company ?? null,
+        ...(existing ? {} : { passwordHash }),
+      },
+      create: {
+        name: input.name,
+        email: input.email,
+        passwordHash,
+        roleId: input.roleId,
+        status: 'ACTIVE',
+        clientId: input.clientId ?? null,
+        company: input.company ?? null,
+      },
+    })
+
+    console.log(
+      existing
+        ? `[seed] Usuario demo actualizado: ${input.email} (contraseña conservada)`
+        : `[seed] Usuario demo creado: ${input.email}`
+    )
+    return user
+  }
+
+  await ensureUser({
+    name: 'Cliente Demo',
+    email: clientEmail,
+    password: clientPassword,
+    roleId: clienteRole.id,
+    clientId: client.id,
+    company: client.company ?? client.name,
+  })
+
+  await ensureUser({
+    name: 'Soporte Demo',
+    email: staffEmail,
+    password: staffPassword,
+    roleId: soporteRole.id,
+    company: 'F&J Systems S.A.C.',
+  })
+}
+
 async function seedSettings() {
   await prisma.setting.upsert({
     where: { key: 'store' },
@@ -323,6 +426,7 @@ async function main() {
   const roles = await seedRoles()
   await seedRolePermissions(roles, permissions)
   await seedSuperadmin(roles)
+  await seedDemoAccounts(roles)
   await seedSettings()
   await seedSequences()
 

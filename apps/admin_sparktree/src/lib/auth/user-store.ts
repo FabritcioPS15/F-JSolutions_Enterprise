@@ -12,6 +12,30 @@ import {
   localAdminName,
   verifySeededPassword,
 } from './local-admin'
+
+// Cuenta demo de soporte para probar el panel sin crear usuarios a mano.
+// Se puede ajustar con SEED_STAFF_*; la contraseña solo aplica al crearla.
+export const DEMO_STAFF_ID = 'usr_local_demo_staff'
+
+function demoStaffEmail() {
+  return (process.env.SEED_STAFF_EMAIL?.trim() || 'soporte.demo@fjsolutions.pe').toLowerCase()
+}
+
+function demoStaffName() {
+  return process.env.SEED_STAFF_NAME?.trim() || 'Soporte Demo'
+}
+
+function demoStaffPassword() {
+  return process.env.SEED_STAFF_PASSWORD ?? 'Soporte123!'
+}
+
+// El hash se calcula una sola vez por proceso: ensureDemoStaff corre en cada
+// lectura del almacén y scrypt no es gratis.
+let demoStaffHash: string | null = null
+function demoStaffPasswordHash() {
+  demoStaffHash ??= hashPassword(demoStaffPassword())
+  return demoStaffHash
+}
 import { passwordProblem } from './password'
 import type { ManagedUser, SessionUser } from './types'
 
@@ -117,14 +141,52 @@ function ensureSeeded(store: StoreFile) {
       updatedAt: now,
       linkProfileId: null,
     })
+  } else {
+    current.seeded = true
+    current.role = 'superadmin'
+    current.status = 'active'
+    if (current.email !== email) current.email = email
+    if (current.name !== name) current.name = name
+  }
+
+  ensureDemoStaff(store)
+}
+
+function ensureDemoStaff(store: StoreFile) {
+  const email = demoStaffEmail()
+  const name = demoStaffName()
+  const now = new Date().toISOString()
+
+  const current = store.users.find((user) => user.id === DEMO_STAFF_ID)
+
+  // Si otro usuario ya usa ese correo, no se crea la cuenta demo para no
+  // duplicar ni reasignar credenciales existentes.
+  if (!current && store.users.some((user) => user.email === email)) return
+
+  if (!current) {
+    store.users.push({
+      id: DEMO_STAFF_ID,
+      name,
+      email,
+      phone: '',
+      role: 'soporte',
+      status: 'active',
+      twoFactorEnabled: false,
+      seeded: false,
+      passwordHash: demoStaffPasswordHash(),
+      lastLoginAt: null,
+      createdAt: now,
+      updatedAt: now,
+      linkProfileId: null,
+    })
     return
   }
 
-  current.seeded = true
-  current.role = 'superadmin'
+  current.name = name
+  current.email = email
+  current.role = 'soporte'
   current.status = 'active'
-  if (current.email !== email) current.email = email
-  if (current.name !== name) current.name = name
+  if (!current.passwordHash) current.passwordHash = demoStaffPasswordHash()
 }
 
 function toPublic(user: StoredUser): ManagedUser {
