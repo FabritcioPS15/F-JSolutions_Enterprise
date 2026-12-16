@@ -60,11 +60,17 @@ function RotatingServicesIcon({ className }: { className?: string }) {
   )
 }
 
-const BUBBLES = [
-  '¿Necesitas una página web?',
-  '¿Y si automatizamos tu negocio?',
-  'Hablemos por WhatsApp',
-  'Puedo ayudarte a cotizar',
+type BubbleAction = 'wave' | 'think' | 'point' | 'dance'
+
+const BUBBLES: { text: string; action: BubbleAction }[] = [
+  { text: '¿Necesitas una página web?', action: 'point' },
+  { text: '¿Y si automatizamos tu negocio?', action: 'think' },
+  { text: 'Hablemos por WhatsApp', action: 'wave' },
+  { text: 'Puedo ayudarte a cotizar', action: 'point' },
+  { text: '¿Tienes problemas con tu equipo?', action: 'think' },
+  { text: 'Te ayudo con infraestructura TI', action: 'dance' },
+  { text: '¿Buscas proteger tu información?', action: 'think' },
+  { text: 'Cotiza varios servicios a la vez', action: 'dance' },
 ]
 
 const CART_COMMENTS = [
@@ -72,6 +78,14 @@ const CART_COMMENTS = [
   '¡Anotado! Está en tu cotización',
   '¡Lo tengo! Ya quedó guardado',
   '¡Perfecto! Lo sumé a tu cotización',
+  '¡Genial! Uno más para tu lista',
+  '¡Hecho! Ya está en tu cotización',
+  '¡Excelente elección! Lo guardé',
+  '¡Sumado! Revisa tu cotización',
+  '¡Buenísimo! Ya lo anoté',
+  '¡Ahí va! Lo agregué a tu lista',
+  '¡Listo para cotizar! Lo guardé',
+  '¡Perfecto! Sumo uno más a tu cotización',
 ]
 
 const SUGGESTIONS = [
@@ -110,9 +124,10 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
   const mountRef = useRef<HTMLDivElement>(null)
   const waveRef = useRef<() => void>(() => {})
   const celebrateRef = useRef<() => void>(() => {})
+  const actionRef = useRef<(action: BubbleAction) => void>(() => {})
   const [open, setOpen] = useState(false)
   const [tab, setTab] = useState<'help' | 'quote'>('help')
-  const [bubble, setBubble] = useState<string | null>(null)
+  const [bubble, setBubble] = useState<{ text: string; action: BubbleAction } | null>(null)
   const [cartSlugs, setCartSlugs] = useState<string[]>([])
   const [comment, setComment] = useState<string | null>(null)
   const prevCartCount = useRef(0)
@@ -226,6 +241,8 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       let saludoHasta = 1.2 // saluda apenas aparece
       let miradaHasta = 0 // al hacer clic, los ojos miran hacia el panel
       let fiestaHasta = 0 // celebración al agregar un servicio
+      let accionActual: BubbleAction | null = null
+      let accionInicio = -10
 
       new GLTFLoader().load(
         '/robotcito/robot.glb',
@@ -297,19 +314,35 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
             saludoHasta = reloj.elapsedTime + 1.9
             miradaHasta = reloj.elapsedTime + 1.4
           }
+          actionRef.current = (action: BubbleAction) => {
+            accionActual = action
+            accionInicio = reloj.elapsedTime
+            if (action === 'wave') saludoHasta = reloj.elapsedTime + 2.2
+            if (action === 'point') miradaHasta = reloj.elapsedTime + 5
+          }
 
           renderer.setAnimationLoop(() => {
             reloj.getDelta()
             const t = reloj.elapsedTime
             const saluda = t < saludoHasta
             const fiesta = t < fiestaHasta
+            const accion =
+              accionActual && t - accionInicio < 5.5 ? accionActual : null
             robot.position.y =
-              Math.sin(t * 2) * 0.06 + (fiesta ? Math.abs(Math.sin(t * 9)) * 0.22 : 0)
-            robot.rotation.z += ((fiesta ? Math.sin(t * 8) * 0.14 : 0) - robot.rotation.z) * 0.2
+              Math.sin(t * 2) * 0.06 +
+              (fiesta ? Math.abs(Math.sin(t * 9)) * 0.22 : 0) +
+              (accion === 'dance' ? Math.abs(Math.sin(t * 6)) * 0.08 : 0)
+            const balanceo = fiesta
+              ? Math.sin(t * 8) * 0.14
+              : accion === 'dance'
+                ? Math.sin(t * 6) * 0.12
+                : 0
+            robot.rotation.z += (balanceo - robot.rotation.z) * 0.2
             robot.rotation.y += (mouse.x * 0.25 - robot.rotation.y) * 0.05
 
             cabeza.rotation.y += (mouse.x * 0.4 - cabeza.rotation.y) * 0.08
             cabeza.rotation.x += (mouse.y * 0.25 - cabeza.rotation.x) * 0.08
+            cabeza.rotation.z += ((accion === 'think' ? 0.18 : 0) - cabeza.rotation.z) * 0.1
             const parpadeo = t % 4 < 0.15 ? 0.1 : 1
             const miraPanel = t < miradaHasta
             ojos.forEach((o) => {
@@ -330,17 +363,27 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
               o.scale.y = parpadeo
             })
 
-            // Manos: fiesta = brazos arriba, saludo = saludo, resto = reposo
-            const objetivo = fiesta
-              ? -1.9 + Math.sin(t * 12) * 0.3
-              : saluda
-                ? Math.sin(t * 10) * 0.35
-                : Math.sin(t * 2) * 0.05
-            mano.rotation.z += (objetivo - mano.rotation.z) * 0.22
-            const objetivoOtra = fiesta
-              ? -1.7 + Math.sin(t * 12 + 1) * 0.3
-              : Math.sin(t * 2 + 1) * 0.08
-            otra.rotation.z += (objetivoOtra - otra.rotation.z) * 0.22
+            // Manos según la acción activa
+            let objetivo: number
+            let objetivoOtra: number
+            if (fiesta) {
+              objetivo = -1.9 + Math.sin(t * 12) * 0.3
+              objetivoOtra = -1.7 + Math.sin(t * 12 + 1) * 0.3
+            } else if (accion === 'dance') {
+              objetivo = Math.sin(t * 6) * 0.7
+              objetivoOtra = Math.sin(t * 6 + Math.PI) * 0.7
+            } else if (accion === 'think') {
+              objetivo = -1.1 + Math.sin(t * 3) * 0.06
+              objetivoOtra = Math.sin(t * 2 + 1) * 0.08
+            } else if (accion === 'point') {
+              objetivo = -1.45
+              objetivoOtra = Math.sin(t * 2 + 1) * 0.08
+            } else {
+              objetivo = saluda ? Math.sin(t * 10) * 0.35 : Math.sin(t * 2) * 0.05
+              objetivoOtra = Math.sin(t * 2 + 1) * 0.08
+            }
+            mano.rotation.z += (objetivo - mano.rotation.z) * 0.2
+            otra.rotation.z += (objetivoOtra - otra.rotation.z) * 0.2
 
             rayas.visible = true
             rayas.scale.setScalar(
@@ -384,12 +427,14 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     if (isExcluded || open) return
     let index = 0
     const show = () => {
-      setBubble(BUBBLES[index % BUBBLES.length])
+      const next = BUBBLES[index % BUBBLES.length]
       index += 1
-      window.setTimeout(() => setBubble(null), 4200)
+      setBubble(next)
+      actionRef.current(next.action)
+      window.setTimeout(() => setBubble(null), 6000)
     }
-    const first = window.setTimeout(show, 6000)
-    const interval = window.setInterval(show, 11000)
+    const first = window.setTimeout(show, 8000)
+    const interval = window.setInterval(show, 15000)
     return () => {
       window.clearTimeout(first)
       window.clearInterval(interval)
@@ -606,7 +651,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
                 : 'border-border bg-card text-foreground'
             )}
           >
-            {comment ?? bubble}
+            {comment ?? bubble?.text}
             <span
               className={cn(
                 'absolute -bottom-1.5 right-6 size-3 rotate-45 border-b border-r',
