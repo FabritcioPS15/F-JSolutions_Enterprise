@@ -17,7 +17,7 @@ import {
 // Se puede ajustar con SEED_STAFF_*; la contraseña solo aplica al crearla.
 export const DEMO_STAFF_ID = 'usr_local_demo_staff'
 
-function demoStaffEmail() {
+export function demoStaffEmail() {
   return (process.env.SEED_STAFF_EMAIL?.trim() || 'soporte.demo@fjsolutions.pe').toLowerCase()
 }
 
@@ -25,7 +25,7 @@ function demoStaffName() {
   return process.env.SEED_STAFF_NAME?.trim() || 'Soporte Demo'
 }
 
-function demoStaffPassword() {
+export function demoStaffPassword() {
   return process.env.SEED_STAFF_PASSWORD ?? 'Soporte123!'
 }
 

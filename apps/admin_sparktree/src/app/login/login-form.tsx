@@ -27,9 +27,14 @@ type ApiResponse = {
   }
 }
 
-type DemoCredentials = {
+type DemoAccount = {
+  label?: string
   email: string
   password: string | null
+}
+
+type DemoCredentials = DemoAccount & {
+  staff?: DemoAccount
 }
 
 type Challenge = {
@@ -99,13 +104,14 @@ export function LoginForm({ demo }: { demo?: DemoCredentials | null }) {
     setPassword('')
   }
 
-  function applyDemoCredentials() {
-    if (!demo) return
-    setEmail(demo.email)
-    setPassword(demo.password ?? '')
+  function applyDemoCredentials(account?: DemoAccount) {
+    const target = account ?? demo
+    if (!target) return
+    setEmail(target.email)
+    setPassword(target.password ?? '')
     setError(null)
     setDemoOpen(false)
-    if (demo.password) void signIn(demo.email, demo.password)
+    if (target.password) void signIn(target.email, target.password)
   }
 
   async function signIn(emailValue: string, passwordValue: string) {
@@ -493,12 +499,44 @@ export function LoginForm({ demo }: { demo?: DemoCredentials | null }) {
               </a>
               <button
                 type="button"
-                onClick={applyDemoCredentials}
+                onClick={() => applyDemoCredentials(demo)}
                 disabled={loading || !demo.password}
                 className="mt-1.5 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[11.5px] font-semibold text-foreground/80 transition hover:border-input hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Usar credenciales y entrar
               </button>
+
+              {demo.staff ? (
+                <>
+                  <div className="my-2.5 border-t border-border" aria-hidden="true" />
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                    {demo.staff.label ?? 'Cuenta demo'}
+                  </p>
+                  <dl className="mt-1.5 space-y-1 text-[11.5px]">
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="shrink-0 text-muted-foreground">Correo</dt>
+                      <dd className="min-w-0 break-all text-right font-mono text-foreground">
+                        {demo.staff.email}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="shrink-0 text-muted-foreground">Contraseña</dt>
+                      <dd className="min-w-0 break-all text-right font-mono text-foreground">
+                        {demo.staff.password}
+                      </dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    onClick={() => applyDemoCredentials(demo.staff)}
+                    disabled={loading || !demo.staff.password}
+                    className="mt-1.5 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[11.5px] font-semibold text-foreground/80 transition hover:border-input hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    Usar credenciales y entrar
+                  </button>
+                </>
+              ) : null}
+
               <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
                 Cualquiera con este enlace puede entrar al panel. No lo dejes visible si el entorno
                 tiene datos reales.

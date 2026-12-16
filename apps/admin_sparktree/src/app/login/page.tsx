@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { FileSpreadsheet, Globe, History, LifeBuoy, Package, ShieldCheck } from 'lucide-react'
 import { localAdminEmail, localAdminPassword } from '@/lib/auth/local-admin'
 import { getSessionUser } from '@/lib/auth/session'
+import { demoStaffEmail, demoStaffPassword } from '@/lib/auth/user-store'
 import { LoginForm } from './login-form'
 import { LoginTypewriter } from './login-typewriter'
 
@@ -33,6 +34,11 @@ export default async function LoginPage() {
   const demo = {
     email: localAdminEmail(),
     password: localAdminPassword(),
+    staff: {
+      label: 'Soporte (demo)',
+      email: demoStaffEmail(),
+      password: demoStaffPassword(),
+    },
   }
 
   return (
