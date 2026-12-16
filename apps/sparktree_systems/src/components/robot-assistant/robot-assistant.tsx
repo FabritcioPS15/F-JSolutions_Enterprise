@@ -374,6 +374,11 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     }
   }, [isExcluded])
 
+  // Cierra el desplegable al navegar entre páginas.
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
   // Burbuja de sugerencia rotativa cuando el chat está cerrado.
   useEffect(() => {
     if (isExcluded || open) return
