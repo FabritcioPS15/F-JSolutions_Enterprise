@@ -21,6 +21,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa'
 import { cn } from '@/lib/utils'
 import { EMPRESA } from '@/lib/constants'
+import { getService } from '@/lib/services'
 import { ServiceCategoryIcon } from '@/components/quote/service-category-icon'
 import {
   QUOTE_CART_EVENT,
@@ -72,6 +73,47 @@ const BUBBLES: { text: string; action: BubbleAction }[] = [
   { text: '¿Buscas proteger tu información?', action: 'think' },
   { text: 'Cotiza varios servicios a la vez', action: 'dance' },
 ]
+
+function getContextComment(
+  pathname: string,
+): { text: string; action: BubbleAction } | null {
+  const serviceMatch = pathname.match(/^\/(servicios|sistemas)\/([^/]+)/)
+  if (serviceMatch) {
+    const service = getService(serviceMatch[2])
+    return {
+      text: service
+        ? `¿Te interesa ${service.title.toLowerCase()}? ¡Puedo ayudarte a cotizarlo!`
+        : '¿Te interesa este servicio? ¡Puedo ayudarte a cotizarlo!',
+      action: 'point',
+    }
+  }
+  if (pathname === '/cotizador-servicios') {
+    const count = readQuoteCart().length
+    return count > 0
+      ? {
+          text: `¡Vas muy bien! Ya tienes ${count} servicio${count > 1 ? 's' : ''} en tu cotización`,
+          action: 'dance',
+        }
+      : { text: 'Agrega servicios y te ayudo a cotizar', action: 'point' }
+  }
+  if (pathname === '/cotizador' || pathname === '/cotizacion')
+    return {
+      text: '¿Necesitas una cotización formal? Te guío paso a paso',
+      action: 'point',
+    }
+  if (pathname === '/contacto')
+    return { text: '¿Prefieres hablar con una persona? Escríbenos', action: 'wave' }
+  if (pathname === '/infraestructura-ti')
+    return { text: '¿Tu infraestructura necesita una revisión?', action: 'think' }
+  if (pathname === '/sistemas')
+    return {
+      text: 'Desarrollamos software a medida para tu empresa o negocio',
+      action: 'point',
+    }
+  if (pathname === '/servicios' || pathname === '/soporte-ti')
+    return { text: '¿Qué servicio necesitas? Puedo orientarte', action: 'think' }
+  return null
+}
 
 const CART_COMMENTS = [
   '¡Listo! Ya lo agregué a tu cotización',
@@ -125,6 +167,8 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
   const waveRef = useRef<() => void>(() => {})
   const celebrateRef = useRef<() => void>(() => {})
   const actionRef = useRef<(action: BubbleAction) => void>(() => {})
+  const suppressUntil = useRef(0)
+  const lastContextPath = useRef<string | null>(null)
   const [open, setOpen] = useState(false)
   const [tab, setTab] = useState<'help' | 'quote'>('help')
   const [bubble, setBubble] = useState<{ text: string; action: BubbleAction } | null>(null)
@@ -422,11 +466,27 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     setOpen(false)
   }, [pathname])
 
+  // Comentario contextual al entrar a una página relevante.
+  useEffect(() => {
+    if (isExcluded || open || lastContextPath.current === pathname) return
+    lastContextPath.current = pathname
+    const comment = getContextComment(pathname)
+    if (!comment) return
+    setBubble(comment)
+    actionRef.current(comment.action)
+    suppressUntil.current = Date.now() + 9000
+    window.setTimeout(
+      () => setBubble((current) => (current === comment ? null : current)),
+      6000
+    )
+  }, [pathname, isExcluded, open])
+
   // Burbuja de sugerencia rotativa cuando el chat está cerrado.
   useEffect(() => {
     if (isExcluded || open) return
     let index = 0
     const show = () => {
+      if (Date.now() < suppressUntil.current) return
       const next = BUBBLES[index % BUBBLES.length]
       index += 1
       setBubble(next)
