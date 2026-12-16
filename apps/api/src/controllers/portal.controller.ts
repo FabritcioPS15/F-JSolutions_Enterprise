@@ -59,3 +59,10 @@ export const findQuote = async (req: Request, res: Response, next: NextFunction)
     return sendSuccess(res, quote)
   } catch (err) { next(err) }
 }
+
+export const listNotifications = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const notifications = await portalService.listNotifications(userId(req))
+    return sendSuccess(res, notifications)
+  } catch (err) { next(err) }
+}

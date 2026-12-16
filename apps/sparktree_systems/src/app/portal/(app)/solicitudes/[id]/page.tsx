@@ -3,13 +3,14 @@
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Loader2, MessageSquareReply } from 'lucide-react'
+import { ArrowLeft, MessageSquareReply } from 'lucide-react'
 import {
   PortalCard,
   PortalEmptyState,
   requestChannelLabel,
   requestStatusBadge,
 } from '@/components/portal/ui'
+import { PortalDetailSkeleton } from '@/components/portal/portal-skeleton'
 import {
   formatPortalDate,
   getPortalRequest,
@@ -31,9 +32,7 @@ export default function PortalRequestDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
+      <PortalDetailSkeleton />
     )
   }
 

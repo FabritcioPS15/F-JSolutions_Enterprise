@@ -1,5 +1,6 @@
 import type {
   PortalMe,
+  PortalNotification,
   PortalProject,
   PortalQuote,
   PortalRepository,
@@ -274,6 +275,62 @@ export class InMemoryPortalRepository implements PortalRepository {
 
   async findQuote(_scope: PortalScope, id: string) {
     return this.quoteList.find((quote) => quote.id === id) ?? null
+  }
+
+  async listNotifications(): Promise<PortalNotification[]> {
+    const notifications: PortalNotification[] = []
+
+    for (const ticket of this.requests) {
+      for (const reply of ticket.replies ?? []) {
+        notifications.push({
+          id: `reply-${ticket.id}-${reply.at}`,
+          type: 'reply',
+          title: `Respuesta en ${ticket.code}`,
+          message: reply.subject || reply.message.slice(0, 120),
+          at: reply.at,
+          href: `/portal/solicitudes/${ticket.id}`,
+        })
+      }
+    }
+
+    for (const quote of this.quoteList) {
+      if (quote.status !== 'APPROVED' && quote.status !== 'REJECTED') continue
+      const at = quote.decidedAt ?? quote.updatedAt
+      const approved = quote.status === 'APPROVED'
+      notifications.push({
+        id: `quote-${quote.id}`,
+        type: 'quote',
+        title: approved
+          ? `Cotización ${quote.code} aprobada`
+          : `Cotización ${quote.code} rechazada`,
+        message: approved
+          ? 'Tu cotización fue aprobada. Coordinaremos los siguientes pasos contigo.'
+          : 'Tu cotización fue rechazada. Puedes solicitar una nueva propuesta.',
+        at,
+        href: `/portal/cotizaciones/${quote.id}`,
+      })
+    }
+
+    const expiryLimit = Date.now() + 30 * 86_400_000
+    for (const project of this.projectList) {
+      if (!project.endDate || project.status === 'ARCHIVED') continue
+      const end = new Date(project.endDate).getTime()
+      if (end > expiryLimit) continue
+      const daysLeft = Math.ceil((end - Date.now()) / 86_400_000)
+      notifications.push({
+        id: `expiry-${project.id}`,
+        type: 'service_expiry',
+        title: daysLeft < 0 ? `Servicio por vencer: ${project.name}` : `Servicio próximo a vencer: ${project.name}`,
+        message:
+          daysLeft < 0
+            ? 'La fecha estimada de fin de este servicio ya pasó. Contacta a soporte para renovarlo o coordinar la continuidad.'
+            : `Este servicio vence en ${daysLeft} día${daysLeft === 1 ? '' : 's'}. Renueva o coordina la continuidad con nuestro equipo.`,
+        at: project.endDate,
+        href: '/portal/servicios',
+      })
+    }
+
+    return notifications.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30)
   }
 }
 

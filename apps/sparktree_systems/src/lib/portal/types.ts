@@ -87,6 +87,15 @@ export type PortalQuote = {
   updatedAt: string
 }
 
+export type PortalNotification = {
+  id: string
+  type: 'reply' | 'quote' | 'service_expiry'
+  title: string
+  message: string
+  at: string
+  href: string
+}
+
 export type PortalSummary = {
   client: PortalMe['client']
   requests: {

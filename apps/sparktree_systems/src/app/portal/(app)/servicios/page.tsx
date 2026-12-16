@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ChevronDown, ExternalLink, Loader2 } from 'lucide-react'
+import { ChevronDown, ExternalLink } from 'lucide-react'
 import {
   PortalCard,
   PortalEmptyState,
@@ -10,6 +10,7 @@ import {
   projectTypeIcon,
   projectTypeLabel,
 } from '@/components/portal/ui'
+import { PortalListSkeleton } from '@/components/portal/portal-skeleton'
 import {
   formatPortalDate,
   getPortalProjects,
@@ -152,9 +153,7 @@ export default function PortalProjectsPage() {
       {error ? (
         <PortalEmptyState title="No se pudieron cargar tus servicios" description={error} />
       ) : projects === null ? (
-        <div className="flex min-h-[30vh] items-center justify-center">
-          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-        </div>
+        <PortalListSkeleton />
       ) : projects.length === 0 ? (
         <PortalEmptyState
           title="No hay servicios registrados"

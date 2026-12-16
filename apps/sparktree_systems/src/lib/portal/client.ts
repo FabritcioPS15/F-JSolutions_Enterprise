@@ -1,5 +1,6 @@
 import type {
   PortalMe,
+  PortalNotification,
   PortalProject,
   PortalQuote,
   PortalRequest,
@@ -73,6 +74,10 @@ export function getPortalQuotes() {
 
 export function getPortalQuote(id: string) {
   return request<PortalQuote>(`/quotes/${encodeURIComponent(id)}`)
+}
+
+export function getPortalNotifications() {
+  return request<PortalNotification[]>('/notifications')
 }
 
 // ─── Utilidades de presentación ───────────────────────────────────────────────

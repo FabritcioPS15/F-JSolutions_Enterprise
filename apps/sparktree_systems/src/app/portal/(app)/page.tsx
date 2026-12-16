@@ -9,7 +9,6 @@ import {
   FileText,
   Globe,
   Headset,
-  Loader2,
   Mail,
   Phone,
   Plus,
@@ -23,6 +22,7 @@ import {
   requestStatusBadge,
 } from '@/components/portal/ui'
 import { EMPRESA } from '@/lib/constants'
+import { PortalSkeletonBody } from '@/components/portal/portal-skeleton'
 import {
   formatPortalDate,
   formatPortalMoney,
@@ -74,11 +74,7 @@ export default function PortalDashboardPage() {
   }, [])
 
   if (loading) {
-    return (
-      <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
-    )
+    return <PortalSkeletonBody />
   }
 
   if (error || !summary) {

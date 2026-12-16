@@ -2,13 +2,14 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ArrowRight, Loader2, Plus } from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
 import {
   PortalEmptyState,
   PortalPageHeader,
   requestChannelLabel,
   requestStatusBadge,
 } from '@/components/portal/ui'
+import { PortalListSkeleton } from '@/components/portal/portal-skeleton'
 import { formatPortalDate, getPortalRequests } from '@/lib/portal/client'
 import type { PortalRequest } from '@/lib/portal/types'
 
@@ -41,9 +42,7 @@ export default function PortalRequestsPage() {
       {error ? (
         <PortalEmptyState title="No se pudieron cargar tus solicitudes" description={error} />
       ) : requests === null ? (
-        <div className="flex min-h-[30vh] items-center justify-center">
-          <Loader2 className="size-6 animate-spin text-muted-foreground" />
-        </div>
+        <PortalListSkeleton />
       ) : requests.length === 0 ? (
         <PortalEmptyState
           title="Aún no tienes solicitudes"

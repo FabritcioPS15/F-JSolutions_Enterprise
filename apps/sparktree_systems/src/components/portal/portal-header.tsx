@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react'
 import { EMPRESA } from '@/lib/constants'
+import { NotificationBell } from './notification-bell'
 import { cn } from '@/lib/utils'
 
 const serviceMenuIcons = [Globe, AppWindow, ShoppingCart, Code2, Wrench, Server]
@@ -159,12 +160,16 @@ export function PortalHeader({
         <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-6">
           <Link
             href="/portal"
-            className="flex shrink-0 items-center gap-2.5 font-bold text-white"
+            className="flex shrink-0 items-center gap-3 text-white"
             aria-label="Portal de clientes"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1769AA] to-[#14B8A6] text-white shadow-sm ring-1 ring-white/15">
-              <LayoutDashboard className="size-5" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/Logotipo_SparkTree_Systems.svg"
+              alt="SparkTree Systems"
+              className="h-12 w-auto object-contain brightness-0 invert transition-transform duration-200 hover:scale-105 sm:h-14"
+            />
+            <span className="hidden h-7 w-px bg-white/20 min-[420px]:block" aria-hidden="true" />
             <span className="hidden text-base font-extrabold tracking-tight min-[420px]:inline sm:text-lg">
               Portal de clientes
             </span>
@@ -197,7 +202,8 @@ export function PortalHeader({
           </nav>
 
           {/* Cuenta y menú desplegable (escritorio) */}
-          <div ref={userMenuRef} className="relative ml-auto hidden md:block">
+          <div ref={userMenuRef} className="relative ml-auto hidden items-center gap-2 md:flex">
+            <NotificationBell />
             <button
               type="button"
               onClick={() => setUserMenuOpen((prev) => !prev)}
@@ -245,6 +251,15 @@ export function PortalHeader({
 
                 <div className="my-1.5 border-t border-border" />
 
+                <Link
+                  href="/portal/perfil"
+                  role="menuitem"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none"
+                >
+                  <UserRound aria-hidden="true" className="size-4 shrink-0" />
+                  <span>Mi perfil y seguridad</span>
+                </Link>
+
                 <button
                   type="button"
                   role="menuitem"
@@ -259,16 +274,19 @@ export function PortalHeader({
             )}
           </div>
 
-          {/* Botón menú móvil */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuOpen}
-            className="ml-auto grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.06] text-white/85 transition-colors hover:bg-white/12 hover:text-white md:hidden"
-          >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          {/* Notificaciones + menú móvil */}
+          <div className="ml-auto flex items-center gap-2 md:hidden">
+            <NotificationBell />
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={menuOpen}
+              className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.06] text-white/85 transition-colors hover:bg-white/12 hover:text-white"
+            >
+              {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -289,9 +307,13 @@ export function PortalHeader({
             <div className="bg-gradient-to-r from-primary via-[#0F766E] to-[#14B8A6] px-4 pb-5 pt-4 text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-primary">
-                    <LayoutDashboard className="size-5" />
-                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/Logotipo_SparkTree_Systems.svg"
+                    alt="SparkTree Systems"
+                    className="h-10 w-auto object-contain brightness-0 invert"
+                  />
+                  <span className="h-6 w-px bg-white/30" aria-hidden="true" />
                   <div className="min-w-0">
                     <p className="truncate text-base font-extrabold tracking-tight">
                       Portal de clientes
@@ -382,10 +404,21 @@ export function PortalHeader({
                   {initials || <LayoutDashboard className="size-5" />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-foreground">{accountName}</p>
+                  <Link
+                    href="/portal/perfil"
+                    className="block truncate text-sm font-bold text-foreground transition-colors hover:text-primary"
+                  >
+                    {accountName}
+                  </Link>
                   <p className="truncate text-xs text-muted-foreground">
                     {userEmail || userName}
                   </p>
+                  <Link
+                    href="/portal/perfil"
+                    className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+                  >
+                    Mi perfil y seguridad
+                  </Link>
                 </div>
               </div>
               <button

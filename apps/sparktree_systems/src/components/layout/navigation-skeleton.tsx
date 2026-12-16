@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { PageSkeleton } from '@/components/layout/page-skeleton'
+import { PortalPageSkeleton } from '@/components/portal/portal-skeleton'
 
 const PROGRESS_DELAY = 40
 const SKELETON_DELAY = 650
@@ -24,6 +25,7 @@ export function NavigationSkeleton() {
   const router = useRouter()
   const [showProgress, setShowProgress] = useState(false)
   const [showSkeleton, setShowSkeleton] = useState(false)
+  const [pendingPath, setPendingPath] = useState<string | null>(null)
   const progressTimer = useRef<number | null>(null)
   const skeletonTimer = useRef<number | null>(null)
   const safetyTimer = useRef<number | null>(null)
@@ -42,6 +44,7 @@ export function NavigationSkeleton() {
     clearTimers()
     setShowProgress(false)
     setShowSkeleton(false)
+    setPendingPath(null)
   }, [pathname])
 
   useEffect(() => {
@@ -76,6 +79,7 @@ export function NavigationSkeleton() {
       if (path === window.location.pathname || path === here) return
 
       clearTimers()
+      setPendingPath(path)
       progressTimer.current = window.setTimeout(() => setShowProgress(true), PROGRESS_DELAY)
       skeletonTimer.current = window.setTimeout(() => setShowSkeleton(true), SKELETON_DELAY)
       safetyTimer.current = window.setTimeout(() => {
@@ -107,7 +111,7 @@ export function NavigationSkeleton() {
       )}
       {showSkeleton && (
         <div className="fixed inset-0 z-[70] overflow-y-auto bg-card">
-          <PageSkeleton />
+          {pendingPath?.startsWith('/portal') ? <PortalPageSkeleton /> : <PageSkeleton />}
         </div>
       )}
     </>

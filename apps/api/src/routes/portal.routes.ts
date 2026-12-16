@@ -5,6 +5,7 @@ import {
   findRequest,
   getMe,
   getSummary,
+  listNotifications,
   listProjects,
   listQuotes,
   listRequests,
@@ -27,5 +28,6 @@ router.get('/requests/:id', findRequest)
 router.get('/projects', listProjects)
 router.get('/quotes', listQuotes)
 router.get('/quotes/:id', findQuote)
+router.get('/notifications', listNotifications)
 
 export default router

@@ -220,42 +220,27 @@ function PortalCompactFooter() {
       aria-label="Pie de página del portal"
       className="border-t border-[#17324A]/80 bg-gradient-to-b from-[#0A1C2E] to-[#0C2E4A] text-muted-foreground sm:hidden"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-6">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto max-w-md px-4 py-6">
+        {/* Marca */}
+        <div className="flex items-center justify-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/Logotipo_SparkTree_Systems.svg"
             alt="SparkTree Systems"
-            className="h-10 w-auto object-contain brightness-0 invert"
+            className="h-16 w-auto object-contain brightness-0 invert"
           />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">SparkTree Systems</p>
-            <p className="text-xs text-muted-foreground">Portal de clientes</p>
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
-          <a
-            href={`tel:${EMPRESA.telefono.replace(/\s/g, '')}`}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#E2E8F0] transition-colors hover:text-[#9FE2EF]"
-          >
-            <Phone aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
-            {EMPRESA.telefono}
-          </a>
-          <a
-            href={`mailto:${EMPRESA.emailSoporte}`}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#E2E8F0] transition-colors hover:text-[#9FE2EF]"
-          >
-            <Mail aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
-            {EMPRESA.emailSoporte}
-          </a>
-        </div>
-
-        <div className="mt-4 border-t border-[#17324A]/80 pt-4">
-          <p className="text-[11px] text-muted-foreground">
-            &copy; {currentYear} SparkTree Systems. Todos los derechos reservados.
+          <span className="h-9 w-px bg-white/20" aria-hidden="true" />
+          <p className="text-lg font-extrabold tracking-tight text-white">
+            Portal de clientes
           </p>
-          <nav aria-label="Enlaces legales" className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+        </div>
+
+        {/* Legal */}
+        <div className="mt-4 border-t border-[#17324A]/80 pt-4">
+          <nav
+            aria-label="Enlaces legales"
+            className="grid grid-cols-2 justify-items-center gap-x-3 gap-y-1"
+          >
             {LEGAL_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -266,6 +251,9 @@ function PortalCompactFooter() {
               </Link>
             ))}
           </nav>
+          <p className="mt-3 text-center text-[11px] text-muted-foreground">
+            &copy; {currentYear} SparkTree Systems. Todos los derechos reservados.
+          </p>
         </div>
       </div>
     </footer>

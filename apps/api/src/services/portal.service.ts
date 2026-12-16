@@ -82,6 +82,10 @@ export class PortalService {
     if (!quote) throw new AppError('La cotización no existe o no pertenece a tu cuenta.', 404)
     return quote
   }
+
+  async listNotifications(userId: string) {
+    return this.repository.listNotifications(await this.scope(userId))
+  }
 }
 
 export const portalService = new PortalService()

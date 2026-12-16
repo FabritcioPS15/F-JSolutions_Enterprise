@@ -3,17 +3,19 @@
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Loader2 } from 'lucide-react'
+import { ArrowLeft, Download } from 'lucide-react'
 import {
   PortalCard,
   PortalEmptyState,
   quoteStatusBadge,
 } from '@/components/portal/ui'
+import { PortalDetailSkeleton } from '@/components/portal/portal-skeleton'
 import {
   formatPortalDate,
   formatPortalMoney,
   getPortalQuote,
 } from '@/lib/portal/client'
+import { downloadQuoteDocument } from '@/lib/portal/quote-document'
 import type { PortalQuote } from '@/lib/portal/types'
 
 export default function PortalQuoteDetailPage() {
@@ -31,9 +33,7 @@ export default function PortalQuoteDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
+      <PortalDetailSkeleton />
     )
   }
 
@@ -77,8 +77,45 @@ export default function PortalQuoteDetailPage() {
                 : ''}
             </p>
           </div>
-          {quoteStatusBadge(quote.status)}
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {quoteStatusBadge(quote.status)}
+            <button
+              type="button"
+              onClick={() => downloadQuoteDocument(quote)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
+            >
+              <Download className="size-3.5" />
+              Descargar
+            </button>
+          </div>
         </div>
+
+        <dl className="mt-4 grid gap-3 rounded-xl border border-border bg-muted/30 p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt className="text-xs text-muted-foreground">Cliente</dt>
+            <dd className="mt-0.5 font-medium text-foreground">
+              {quote.clientCompany || quote.clientName}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-muted-foreground">Emitida</dt>
+            <dd className="mt-0.5 font-medium text-foreground">
+              {formatPortalDate(quote.issuedAt ?? quote.createdAt)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-muted-foreground">Enviada</dt>
+            <dd className="mt-0.5 font-medium text-foreground">
+              {quote.sentAt ? formatPortalDate(quote.sentAt) : '—'}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-muted-foreground">Vigente hasta</dt>
+            <dd className="mt-0.5 font-medium text-foreground">
+              {quote.validUntil ? formatPortalDate(quote.validUntil) : '—'}
+            </dd>
+          </div>
+        </dl>
 
         {quote.notes ? (
           <p className="mt-4 rounded-xl bg-muted/50 p-4 text-sm text-foreground">
@@ -139,7 +176,7 @@ export default function PortalQuoteDetailPage() {
             <dt className="text-muted-foreground">IGV</dt>
             <dd>{formatPortalMoney(quote.taxAmount, quote.currency)}</dd>
           </div>
-          <div className="flex justify-between border-t border-border pt-2 text-base font-bold">
+          <div className="flex justify-between rounded-lg bg-primary/10 px-3 py-2.5 text-base font-extrabold text-foreground">
             <dt>Total</dt>
             <dd>{formatPortalMoney(quote.total, quote.currency)}</dd>
           </div>

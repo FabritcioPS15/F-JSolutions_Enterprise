@@ -107,6 +107,15 @@ export type PortalQuote = {
   updatedAt: string
 }
 
+export type PortalNotification = {
+  id: string
+  type: 'reply' | 'quote' | 'service_expiry'
+  title: string
+  message: string
+  at: string
+  href: string
+}
+
 export type PortalSummary = {
   client: PortalMe['client']
   requests: {
@@ -143,6 +152,7 @@ export interface PortalRepository {
   listProjects(scope: PortalScope): Promise<PortalProject[]>
   listQuotes(scope: PortalScope): Promise<PortalQuote[]>
   findQuote(scope: PortalScope, id: string): Promise<PortalQuote | null>
+  listNotifications(scope: PortalScope): Promise<PortalNotification[]>
 }
 
 // ─── Helpers de mapeo ─────────────────────────────────────────────────────────
@@ -545,6 +555,95 @@ class PrismaPortalRepository implements PortalRepository {
       include: quoteInclude,
     })
     return quote ? toPortalQuote(quote) : null
+  }
+
+  async listNotifications(scope: PortalScope): Promise<PortalNotification[]> {
+    const expiryLimit = new Date(Date.now() + 30 * 86_400_000)
+    const [requests, quotes, projects] = await Promise.all([
+      prisma.serviceRequest.findMany({
+        where: this.requestWhere(scope),
+        include: {
+          activities: {
+            where: { type: 'REPLY' },
+            orderBy: { createdAt: 'desc' },
+            take: 5,
+          },
+        },
+        orderBy: { updatedAt: 'desc' },
+        take: 15,
+      }),
+      prisma.quote.findMany({
+        where: {
+          ...this.quoteWhere(scope),
+          status: { in: [PrismaQuoteStatus.APPROVED, PrismaQuoteStatus.REJECTED] },
+          decidedAt: { not: null },
+        },
+        orderBy: { decidedAt: 'desc' },
+        take: 10,
+      }),
+      prisma.project.findMany({
+        where: {
+          ...this.projectWhere(scope),
+          status: { not: PrismaProjectStatus.ARCHIVED },
+          endDate: { not: null, lte: expiryLimit },
+        },
+        select: { id: true, name: true, endDate: true, status: true },
+        take: 10,
+      }),
+    ])
+
+    const notifications: PortalNotification[] = []
+
+    for (const ticket of requests) {
+      for (const activity of ticket.activities) {
+        const reply = parseReplyNote(activity.note, activity.createdAt)
+        if (!reply) continue
+        notifications.push({
+          id: `reply-${activity.id}`,
+          type: 'reply',
+          title: `Respuesta en ${ticket.code}`,
+          message: reply.subject || reply.message.slice(0, 120),
+          at: activity.createdAt.toISOString(),
+          href: `/portal/solicitudes/${ticket.id}`,
+        })
+      }
+    }
+
+    for (const quote of quotes) {
+      const approved = quote.status === PrismaQuoteStatus.APPROVED
+      notifications.push({
+        id: `quote-${quote.id}`,
+        type: 'quote',
+        title: approved
+          ? `Cotización ${quote.code} aprobada`
+          : `Cotización ${quote.code} rechazada`,
+        message: approved
+          ? 'Tu cotización fue aprobada. Coordinaremos los siguientes pasos contigo.'
+          : 'Tu cotización fue rechazada. Puedes solicitar una nueva propuesta.',
+        at: (quote.decidedAt ?? quote.updatedAt).toISOString(),
+        href: `/portal/cotizaciones/${quote.id}`,
+      })
+    }
+
+    for (const project of projects) {
+      if (!project.endDate) continue
+      const daysLeft = Math.ceil((project.endDate.getTime() - Date.now()) / 86_400_000)
+      notifications.push({
+        id: `expiry-${project.id}`,
+        type: 'service_expiry',
+        title: daysLeft < 0 ? `Servicio por vencer: ${project.name}` : `Servicio próximo a vencer: ${project.name}`,
+        message:
+          daysLeft < 0
+            ? 'La fecha estimada de fin de este servicio ya pasó. Contacta a soporte para renovarlo o coordinar la continuidad.'
+            : `Este servicio vence en ${daysLeft} día${daysLeft === 1 ? '' : 's'}. Renueva o coordina la continuidad con nuestro equipo.`,
+        at: project.endDate.toISOString(),
+        href: '/portal/servicios',
+      })
+    }
+
+    return notifications
+      .sort((a, b) => b.at.localeCompare(a.at))
+      .slice(0, 30)
   }
 }
 
