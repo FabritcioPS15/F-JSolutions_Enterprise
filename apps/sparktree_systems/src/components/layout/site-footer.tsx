@@ -235,6 +235,38 @@ function PortalCompactFooter() {
           </p>
         </div>
 
+        {/* Redes sociales */}
+        {SOCIAL_NETWORKS.length > 0 && (
+          <div
+            className="mt-4 flex items-center justify-center gap-2.5"
+            aria-label="Redes sociales oficiales"
+          >
+            {SOCIAL_NETWORKS.map((social) => (
+              <a
+                key={social.id}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className={`grid size-10 place-items-center rounded-full border border-[#17324A] bg-[#0B2236]/70 text-muted-foreground transition duration-200 hover:border-[#00B8D9]/50 hover:text-white ${FOCUS_STYLE}`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {social.path}
+                </svg>
+              </a>
+            ))}
+          </div>
+        )}
+
         {/* Legal */}
         <div className="mt-4 border-t border-[#17324A]/80 pt-4">
           <nav

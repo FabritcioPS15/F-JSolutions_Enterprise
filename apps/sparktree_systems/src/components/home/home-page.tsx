@@ -31,6 +31,7 @@ import {
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EcosystemModalTrigger } from '@/components/home/ecosystem-modal'
 import { ExecutiveHero } from '@/components/home/executive-hero'
+import { ProductsSection } from '@/components/home/products-section'
 import { Reveal } from '@/components/home/reveal'
 import { MediaBand } from '@/components/sections/media-band'
 import { ProcessSequence } from '@/components/ui/process-sequence'
@@ -38,6 +39,10 @@ import { ECOSYSTEM_UNITS, GROUP_APP_URL } from '@/lib/ecosystem'
 import { storeUrl } from '@/lib/store-url'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
+
+// Sección "Nuestros productos": oculta hasta que el catálogo esté listo.
+// Para publicarla, cambia este valor a true.
+const SHOW_PRODUCTS_SECTION = false
 
 const capabilities = [
   {
@@ -322,6 +327,9 @@ export function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* 3b. Nuestros productos (oculta hasta definir el catálogo) */}
+        {SHOW_PRODUCTS_SECTION && <ProductsSection />}
 
         {/* 4. Infraestructura tecnológica */}
         <section className="relative isolate overflow-hidden bg-[#0A1C2E] py-16 text-white sm:py-24" aria-labelledby="infraestructura-title">

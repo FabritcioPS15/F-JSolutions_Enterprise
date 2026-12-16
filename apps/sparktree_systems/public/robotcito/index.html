@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi robot</title>
+<style>
+  body{margin:0;background:#f4f8ff}
+  #robot{width:100%;height:100vh;cursor:pointer}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="robot"></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const caja = document.getElementById('robot');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+caja.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+function ajustar(){
+  const w = caja.clientWidth, h = caja.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.position.set(0, 1.5, 6.5 / Math.min(1, camera.aspect));
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', ajustar); ajustar();
+
+const mouse = new THREE.Vector2();
+addEventListener('pointermove', e => {
+  const r = caja.getBoundingClientRect();
+  mouse.x = THREE.MathUtils.clamp((e.clientX - r.left - r.width/2) / (innerWidth/2), -1, 1);
+  mouse.y = THREE.MathUtils.clamp((e.clientY - r.top - r.height/2) / (innerHeight/2), -1, 1);
+});
+let saludoHasta = 3;
+const reloj = new THREE.Clock();
+caja.addEventListener('click', () => saludoHasta = reloj.elapsedTime + 2.5);
+
+new GLTFLoader().load('robot.glb', gltf => {
+  const modelo = gltf.scene;
+  const robot = new THREE.Group();
+  robot.add(modelo); scene.add(robot); scene.updateMatrixWorld(true);
+
+  // Une piezas y las hace girar desde un punto
+  function grupo(padre, x, y, z, nombres){
+    const g = new THREE.Group();
+    g.position.set(x, y, z); padre.add(g); g.updateMatrixWorld(true);
+    nombres.forEach(n => { const p = modelo.getObjectByName(n); if (p) g.attach(p); });
+    return g;
+  }
+  const cabeza = grupo(robot, -0.06, 1.75, 0, ['cabeza','visor']);
+  const ojos = ['ojo_izq','ojo_der'].map(n => {
+    const c = new THREE.Box3().setFromObject(modelo.getObjectByName(n)).getCenter(new THREE.Vector3());
+    const g = grupo(cabeza, 0, 0, 0, []);
+    g.position.copy(cabeza.worldToLocal(c.clone())); g.updateMatrixWorld(true);
+    g.attach(modelo.getObjectByName(n));
+    g.userData.base = g.position.clone();
+    return g;
+  });
+  const mano = grupo(robot, 0.69, 1.33, 0, ['brazo_der','brazo_der_luz']);
+  const otra = grupo(robot, -0.46, 0.99, 0, ['brazo_izq','brazo_izq_luz']);
+  const rayas = grupo(robot, 0.7, 2.48, 0, ['destello0','destello1']);
+  const aros = ['aro0','aro1'].map(n => modelo.getObjectByName(n));
+  aros.forEach(a => scene.attach(a));   // los aros no flotan
+
+  renderer.setAnimationLoop(() => {
+    reloj.getDelta();
+    const t = reloj.elapsedTime;
+    const saluda = t < saludoHasta;
+    robot.position.y = Math.sin(t*2) * 0.06;
+    robot.rotation.y += (mouse.x*0.25 - robot.rotation.y) * 0.05;
+
+    // Cabeza y ojos miran al cursor
+    cabeza.rotation.y += (mouse.x*0.4 - cabeza.rotation.y) * 0.08;
+    cabeza.rotation.x += (mouse.y*0.25 - cabeza.rotation.x) * 0.08;
+    const parpadeo = (t % 4) < 0.15 ? 0.1 : 1;
+    ojos.forEach(o => {
+      o.position.x = o.userData.base.x + mouse.x*0.05;
+      o.position.y = o.userData.base.y - mouse.y*0.03;
+      o.scale.y = parpadeo;
+    });
+
+    // Manos
+    const objetivo = saluda ? Math.sin(t*10)*0.35 : Math.sin(t*2)*0.05;
+    mano.rotation.z += (objetivo - mano.rotation.z) * 0.2;
+    otra.rotation.z = Math.sin(t*2 + 1) * 0.08;
+
+    // Rayas azules y aros
+    rayas.visible = true;
+    rayas.scale.setScalar(1 + Math.sin(t*(saluda ? 12 : 3)) * (saluda ? 0.18 : 0.06));
+    aros.forEach((a,i) => {
+      const s = 1 + Math.sin(t*2 - i) * 0.06;
+      a.scale.set(s, 1, s);
+    });
+    renderer.render(scene, camera);
+  });
+}, undefined, () => caja.textContent = 'No se pudo cargar robot.glb');
+</script>
+</body>
+</html>

@@ -1516,11 +1516,11 @@ export function EnhancedHeader() {
                       href={link.href}
                       aria-label="Portal de clientes"
                       aria-current={active ? 'page' : undefined}
-                      className={`group relative flex h-10 items-center whitespace-nowrap rounded-xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-3.5 text-[13px] font-bold text-white shadow-[0_12px_26px_-16px_rgba(20,184,166,0.95)] transition-all duration-300 hover:-translate-y-px hover:from-[#0D9488] hover:to-[#0F766E] hover:shadow-[0_16px_30px_-16px_rgba(20,184,166,1)] xl:px-4 xl:text-sm ${
+                      className={`group relative flex h-11 items-center whitespace-nowrap rounded-full border border-white/25 bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#14B8A6] py-0 pl-4 pr-5 text-[13px] font-bold text-white shadow-[0_14px_32px_-14px_rgba(20,184,166,0.9),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#115E59] hover:via-[#0F766E] hover:to-[#0D9488] hover:shadow-[0_20px_40px_-14px_rgba(20,184,166,1)] xl:pl-5 xl:pr-6 xl:text-sm ${
                         active ? 'ring-2 ring-white/60' : ''
                       }`}
                     >
-                      <UserRound aria-hidden="true" className="mr-1.5 size-4 shrink-0" />
+                      <UserRound aria-hidden="true" className="mr-2 size-4 shrink-0" />
                       <span>{link.label}</span>
                       <span className="inline-flex max-w-0 items-center overflow-hidden rounded-full bg-white/20 py-px text-[9px] font-bold uppercase leading-none tracking-wider opacity-0 transition-all duration-300 group-hover:ml-1.5 group-hover:max-w-[72px] group-hover:px-1.5 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[72px] group-focus-visible:px-1.5 group-focus-visible:opacity-100">
                         Clientes
