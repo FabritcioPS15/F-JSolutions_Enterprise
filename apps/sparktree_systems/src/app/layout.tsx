@@ -7,7 +7,6 @@ import { EngagementPopup } from '@/components/layout/engagement-popup'
 import { RobotAssistant } from '@/components/robot-assistant/robot-assistant'
 import { NavigationSkeleton } from '@/components/layout/navigation-skeleton'
 import { ScrollManager } from '@/components/layout/scroll-manager'
-import { QuoteCartWidget } from '@/components/quote/quote-cart-widget'
 import { ThemeScript } from '@/components/theme-script'
 import { serviceDefinitions } from '@/lib/services'
 import { SITE_URL } from '@/lib/site'
@@ -82,8 +81,7 @@ export default function RootLayout({
         <SiteFooter />
         <CookieConsent />
         <EngagementPopup />
-        <RobotAssistant />
-        <QuoteCartWidget services={quoteCartServices} />
+        <RobotAssistant services={quoteCartServices} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

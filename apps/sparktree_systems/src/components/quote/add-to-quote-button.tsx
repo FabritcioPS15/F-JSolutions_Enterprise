@@ -9,6 +9,7 @@ import {
   addToQuoteCart,
   readQuoteCart,
 } from '@/lib/quote-cart'
+import { flyToAssistant } from '@/lib/fly-to-assistant'
 
 export function AddToQuoteButton({
   slug,
@@ -72,7 +73,8 @@ export function AddToQuoteButton({
   return (
     <button
       type="button"
-      onClick={() => {
+      onClick={(event) => {
+        flyToAssistant(event.currentTarget.getBoundingClientRect())
         const next = addToQuoteCart(slug)
         setCount(next.length)
         setAdded(next.includes(slug))

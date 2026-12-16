@@ -2,12 +2,13 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type * as THREE from 'three'
 import {
   AppWindow,
   ArrowRight,
   Bot,
+  ClipboardList,
   Code2,
   FileText,
   Globe,
@@ -17,9 +18,21 @@ import {
   Wrench,
   X,
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { FaWhatsapp } from 'react-icons/fa'
+import { cn } from '@/lib/utils'
 import { EMPRESA } from '@/lib/constants'
+import { ServiceCategoryIcon } from '@/components/quote/service-category-icon'
+import {
+  QUOTE_CART_EVENT,
+  readQuoteCart,
+  writeQuoteCart,
+} from '@/lib/quote-cart'
+
+type AssistantService = {
+  slug: string
+  title: string
+  category: string
+}
 
 const serviceIcons = [Globe, AppWindow, ShoppingCart, Code2, Wrench, Server]
 
@@ -54,6 +67,13 @@ const BUBBLES = [
   'Puedo ayudarte a cotizar',
 ]
 
+const CART_COMMENTS = [
+  '¡Listo! Ya lo agregué a tu cotización',
+  '¡Anotado! Está en tu cotización',
+  '¡Lo tengo! Ya quedó guardado',
+  '¡Perfecto! Lo sumé a tu cotización',
+]
+
 const SUGGESTIONS = [
   {
     label: 'Hablar por WhatsApp',
@@ -85,17 +105,66 @@ const SUGGESTIONS = [
   },
 ]
 
-export function RobotAssistant() {
+export function RobotAssistant({ services }: { services: AssistantService[] }) {
   const pathname = usePathname()
   const mountRef = useRef<HTMLDivElement>(null)
   const waveRef = useRef<() => void>(() => {})
+  const celebrateRef = useRef<() => void>(() => {})
   const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState<'help' | 'quote'>('help')
   const [bubble, setBubble] = useState<string | null>(null)
+  const [cartSlugs, setCartSlugs] = useState<string[]>([])
+  const [comment, setComment] = useState<string | null>(null)
+  const prevCartCount = useRef(0)
+  const commentTimer = useRef<number | null>(null)
 
   const isExcluded =
     pathname.startsWith('/portal') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/registro')
+
+  const servicesBySlug = useMemo(
+    () => new Map(services.map((service) => [service.slug, service])),
+    [services]
+  )
+
+  const cartItems = cartSlugs.map((slug) => {
+    const service = servicesBySlug.get(slug)
+    return {
+      slug,
+      title: service?.title ?? slug,
+      category: service?.category ?? 'Servicio',
+    }
+  })
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readQuoteCart()
+      // Si el carrito creció, el robot celebra el agregado.
+      if (prevCartCount.current > 0 && next.length > prevCartCount.current) {
+        const phrase =
+          CART_COMMENTS[Math.floor(Math.random() * CART_COMMENTS.length)]
+        setComment(phrase)
+        celebrateRef.current()
+        if (commentTimer.current) window.clearTimeout(commentTimer.current)
+        commentTimer.current = window.setTimeout(() => setComment(null), 5000)
+      }
+      prevCartCount.current = next.length
+      setCartSlugs(next)
+    }
+    sync()
+    window.addEventListener(QUOTE_CART_EVENT, sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener(QUOTE_CART_EVENT, sync)
+      window.removeEventListener('storage', sync)
+      if (commentTimer.current) window.clearTimeout(commentTimer.current)
+    }
+  }, [])
+
+  const removeFromCart = (slug: string) => {
+    writeQuoteCart(cartSlugs.filter((item) => item !== slug))
+  }
 
   // Escena 3D: robot flotante con seguimiento de cursor, parpadeo y saludo.
   useEffect(() => {
@@ -156,6 +225,7 @@ export function RobotAssistant() {
       const reloj = new THREE.Clock()
       let saludoHasta = 1.2 // saluda apenas aparece
       let miradaHasta = 0 // al hacer clic, los ojos miran hacia el panel
+      let fiestaHasta = 0 // celebración al agregar un servicio
 
       new GLTFLoader().load(
         '/robotcito/robot.glb',
@@ -222,12 +292,20 @@ export function RobotAssistant() {
             saludoHasta = reloj.elapsedTime + 2.5
             miradaHasta = reloj.elapsedTime + 1.6
           }
+          celebrateRef.current = () => {
+            fiestaHasta = reloj.elapsedTime + 1.9
+            saludoHasta = reloj.elapsedTime + 1.9
+            miradaHasta = reloj.elapsedTime + 1.4
+          }
 
           renderer.setAnimationLoop(() => {
             reloj.getDelta()
             const t = reloj.elapsedTime
             const saluda = t < saludoHasta
-            robot.position.y = Math.sin(t * 2) * 0.06
+            const fiesta = t < fiestaHasta
+            robot.position.y =
+              Math.sin(t * 2) * 0.06 + (fiesta ? Math.abs(Math.sin(t * 9)) * 0.22 : 0)
+            robot.rotation.z += ((fiesta ? Math.sin(t * 8) * 0.14 : 0) - robot.rotation.z) * 0.2
             robot.rotation.y += (mouse.x * 0.25 - robot.rotation.y) * 0.05
 
             cabeza.rotation.y += (mouse.x * 0.4 - cabeza.rotation.y) * 0.08
@@ -252,9 +330,17 @@ export function RobotAssistant() {
               o.scale.y = parpadeo
             })
 
-            const objetivo = saluda ? Math.sin(t * 10) * 0.35 : Math.sin(t * 2) * 0.05
-            mano.rotation.z += (objetivo - mano.rotation.z) * 0.2
-            otra.rotation.z = Math.sin(t * 2 + 1) * 0.08
+            // Manos: fiesta = brazos arriba, saludo = saludo, resto = reposo
+            const objetivo = fiesta
+              ? -1.9 + Math.sin(t * 12) * 0.3
+              : saluda
+                ? Math.sin(t * 10) * 0.35
+                : Math.sin(t * 2) * 0.05
+            mano.rotation.z += (objetivo - mano.rotation.z) * 0.22
+            const objetivoOtra = fiesta
+              ? -1.7 + Math.sin(t * 12 + 1) * 0.3
+              : Math.sin(t * 2 + 1) * 0.08
+            otra.rotation.z += (objetivoOtra - otra.rotation.z) * 0.22
 
             rayas.visible = true
             rayas.scale.setScalar(
@@ -356,61 +442,172 @@ export function RobotAssistant() {
             </div>
           </div>
 
-          <div className="p-3">
-            <p className="px-1 pb-2 text-xs font-semibold text-muted-foreground">
-              ¿En qué te ayudo hoy?
-            </p>
-            <ul className="space-y-1.5">
-              {SUGGESTIONS.map((item) => {
-                const Icon = item.icon
-                const inner = (
-                  <>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint-blue text-blue-ink transition-transform duration-300 group-hover/item:scale-110">
-                      <Icon className="size-[18px]" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-bold text-foreground">
-                        {item.label}
-                      </span>
-                      <span className="block truncate text-[11px] text-muted-foreground">
-                        {item.hint}
-                      </span>
-                    </span>
-                    <ArrowRight className="size-4 shrink-0 text-muted-foreground/50 transition-transform duration-300 group-hover/item:translate-x-1" />
-                  </>
-                )
-                const className =
-                  'group/item flex w-full items-center gap-3 rounded-xl border border-border bg-muted/40 px-3 py-3 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#1769AA]/40 hover:bg-card hover:shadow-sm'
-                return item.external ? (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={className}
-                    >
-                      {inner}
-                    </a>
-                  </li>
-                ) : (
-                  <li key={item.label}>
-                    <Link href={item.href} className={className}>
-                      {inner}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+          <div className="max-h-[70vh] overflow-y-auto p-3">
+            {/* Pestañas */}
+            <div
+              role="tablist"
+              aria-label="Secciones del asistente"
+              className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted/60 p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === 'help'}
+                onClick={() => setTab('help')}
+                className={cn(
+                  'flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold transition-all duration-200',
+                  tab === 'help'
+                    ? 'bg-card text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <Bot className="size-3.5" />
+                ¿En qué te ayudo?
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === 'quote'}
+                onClick={() => setTab('quote')}
+                className={cn(
+                  'flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold transition-all duration-200',
+                  tab === 'quote'
+                    ? 'bg-card text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <ClipboardList className="size-3.5" />
+                Mi cotización
+                {cartItems.length > 0 && (
+                  <span className="grid min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[9px] font-extrabold leading-4 text-white shadow-sm">
+                    {cartItems.length}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {tab === 'quote' ? (
+              cartItems.length === 0 ? (
+                <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-muted/30 px-4 py-8 text-center">
+                  <ClipboardList className="size-8 text-muted-foreground/50" />
+                  <p className="mt-2 text-xs font-bold text-foreground">
+                    Tu cotización está vacía
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                    Agrega servicios desde cualquier página y aparecerán aquí
+                    para cotizarlos juntos.
+                  </p>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-xl border border-[#1769AA]/25 bg-gradient-to-br from-[#1769AA]/[0.07] to-[#00B8D9]/[0.07]">
+                  <ul className="max-h-56 space-y-0.5 overflow-y-auto p-1.5">
+                    {cartItems.map((item) => (
+                      <li
+                        key={item.slug}
+                        className="flex items-center gap-2 rounded-lg px-1.5 py-1.5 transition hover:bg-white/70"
+                      >
+                        <span className="grid size-7 shrink-0 place-items-center rounded-md bg-tint-blue text-blue-ink">
+                          <ServiceCategoryIcon category={item.category} className="size-3.5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[11px] font-bold text-foreground">
+                            {item.title}
+                          </span>
+                          <span className="block truncate text-[10px] text-muted-foreground">
+                            {item.category}
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item.slug)}
+                          aria-label={`Quitar ${item.title}`}
+                          className="grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-card hover:text-foreground"
+                        >
+                          <X className="size-3" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/cotizador-servicios"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-center gap-1.5 border-t border-[#1769AA]/15 bg-[#1769AA] px-3 py-2.5 text-[11px] font-extrabold text-white transition hover:bg-[#12568C]"
+                  >
+                    Definir alcance y cotizar
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                </div>
+              )
+            ) : (
+              <>
+                <p className="px-1 pb-2 text-xs font-semibold text-muted-foreground">
+                  ¿En qué te ayudo hoy?
+                </p>
+                <ul className="space-y-1.5">
+                  {SUGGESTIONS.map((item) => {
+                    const Icon = item.icon
+                    const inner = (
+                      <>
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint-blue text-blue-ink transition-transform duration-300 group-hover/item:scale-110">
+                          <Icon className="size-[18px]" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-xs font-bold text-foreground">
+                            {item.label}
+                          </span>
+                          <span className="block truncate text-[11px] text-muted-foreground">
+                            {item.hint}
+                          </span>
+                        </span>
+                        <ArrowRight className="size-4 shrink-0 text-muted-foreground/50 transition-transform duration-300 group-hover/item:translate-x-1" />
+                      </>
+                    )
+                    const className =
+                      'group/item flex w-full items-center gap-3 rounded-xl border border-border bg-muted/40 px-3 py-3 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#1769AA]/40 hover:bg-card hover:shadow-sm'
+                    return item.external ? (
+                      <li key={item.label}>
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={className}
+                        >
+                          {inner}
+                        </a>
+                      </li>
+                    ) : (
+                      <li key={item.label}>
+                        <Link href={item.href} className={className}>
+                          {inner}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </>
+            )}
           </div>
         </div>
       )}
 
       {/* Robot + burbuja */}
       <div className="relative">
-        {!open && bubble && (
-          <div className="absolute bottom-full right-0 z-10 mb-2 max-w-[13rem] rounded-2xl rounded-br-md border border-border bg-card px-3.5 py-2.5 text-xs font-semibold text-foreground shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-300">
-            {bubble}
-            <span className="absolute -bottom-1.5 right-6 size-3 rotate-45 border-b border-r border-border bg-card" />
+        {!open && (comment ?? bubble) && (
+          <div
+            className={cn(
+              'absolute bottom-full right-0 z-10 mb-2 max-w-[13rem] rounded-2xl rounded-br-md border px-3.5 py-2.5 text-xs font-semibold shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-300',
+              comment
+                ? 'border-[#1769AA]/30 bg-[#1769AA] text-white'
+                : 'border-border bg-card text-foreground'
+            )}
+          >
+            {comment ?? bubble}
+            <span
+              className={cn(
+                'absolute -bottom-1.5 right-6 size-3 rotate-45 border-b border-r',
+                comment ? 'border-[#1769AA]/30 bg-[#1769AA]' : 'border-border bg-card'
+              )}
+            />
           </div>
         )}
 
