@@ -45,8 +45,9 @@ export default async function PortalAppLayout({
   const userName = me?.user.name ?? 'Mi cuenta'
   const userEmail = me?.user.email ?? ''
   // Nombre visible de la cuenta: empresa del cliente > empresa del usuario > nombre de la persona.
-  const accountName =
-    me?.client?.company ?? me?.user.company ?? me?.user.name ?? 'Mi cuenta'
+  const companyName = me?.client?.company?.trim() || me?.user.company?.trim() || ''
+  const isCompany = Boolean(companyName)
+  const accountName = companyName || me?.user.name || 'Mi cuenta'
 
   return (
     <div className="min-h-screen bg-muted/20">
@@ -54,6 +55,7 @@ export default async function PortalAppLayout({
         userName={userName}
         accountName={accountName}
         userEmail={userEmail}
+        isCompany={isCompany}
       />
       <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
     </div>

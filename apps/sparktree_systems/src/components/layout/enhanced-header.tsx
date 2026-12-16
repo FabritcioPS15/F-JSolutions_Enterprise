@@ -1421,7 +1421,7 @@ export function EnhancedHeader() {
           <div className="hidden min-w-0 flex-1 lg:block">
             <nav className="flex items-center" aria-label="Navegación principal">
             <div className="flex flex-1 items-center justify-center gap-0.5 xl:gap-1">
-            {mainNav.map((link, index) => {
+            {mainNav.filter((link) => !link.highlight).map((link, index) => {
               const active = isActive(link)
               const itemTone = scrolled
                 ? active
@@ -1481,20 +1481,6 @@ export function EnhancedHeader() {
                         />
                       )}
                     </>
-                  ) : link.highlight ? (
-                    <Link
-                      href={link.href}
-                      aria-current={active ? 'page' : undefined}
-                      className={`relative ml-1 flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-3.5 text-[13px] font-bold text-white shadow-[0_12px_26px_-16px_rgba(20,184,166,0.95)] transition-all hover:-translate-y-px hover:from-[#0D9488] hover:to-[#0F766E] hover:shadow-[0_16px_30px_-16px_rgba(20,184,166,1)] xl:px-4 xl:text-sm ${
-                        active ? 'ring-2 ring-white/60' : ''
-                      }`}
-                    >
-                      <UserRound aria-hidden="true" className="size-4 shrink-0" />
-                      {link.label}
-                      <span className="ml-0.5 hidden items-center rounded-full bg-white/20 px-1.5 py-px text-[9px] font-bold uppercase leading-none tracking-wider xl:inline-flex">
-                        Clientes
-                      </span>
-                    </Link>
                   ) : (
                     <Link
                       href={link.href}
@@ -1518,18 +1504,39 @@ export function EnhancedHeader() {
             })}
             </div>
 
-            {/* CTA: Asesoría */}
-            <div className="shrink-0">
+            {/* CTAs: Portal y Asesoría */}
+            <div className="flex shrink-0 items-center gap-2">
+              {mainNav
+                .filter((link) => link.highlight)
+                .map((link) => {
+                  const active = isActive(link)
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-label="Portal de clientes"
+                      aria-current={active ? 'page' : undefined}
+                      className={`group relative flex h-10 items-center whitespace-nowrap rounded-xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-3.5 text-[13px] font-bold text-white shadow-[0_12px_26px_-16px_rgba(20,184,166,0.95)] transition-all duration-300 hover:-translate-y-px hover:from-[#0D9488] hover:to-[#0F766E] hover:shadow-[0_16px_30px_-16px_rgba(20,184,166,1)] xl:px-4 xl:text-sm ${
+                        active ? 'ring-2 ring-white/60' : ''
+                      }`}
+                    >
+                      <UserRound aria-hidden="true" className="mr-1.5 size-4 shrink-0" />
+                      <span>{link.label}</span>
+                      <span className="inline-flex max-w-0 items-center overflow-hidden rounded-full bg-white/20 py-px text-[9px] font-bold uppercase leading-none tracking-wider opacity-0 transition-all duration-300 group-hover:ml-1.5 group-hover:max-w-[72px] group-hover:px-1.5 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[72px] group-focus-visible:px-1.5 group-focus-visible:opacity-100">
+                        Clientes
+                      </span>
+                    </Link>
+                  )
+                })}
               <Link
                 href="/contacto"
-                className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[13px] font-semibold transition-colors xl:px-4 xl:text-sm ${scrolled
+                className={`flex h-10 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[13px] font-semibold transition-colors xl:px-4 xl:text-sm ${scrolled
                   ? 'bg-white text-[#12568C] hover:bg-[#DCEEFB]'
                   : 'bg-gradient-to-r from-[#1769AA] to-[#12568C] text-white hover:from-[#12568C] hover:to-[#1769AA]'
                   }`}
               >
                 <FaTeamspeak aria-hidden="true" className="size-4" />
-                <span className="hidden xl:inline">Solicitar asesoría</span>
-                <span className="xl:hidden">Asesoría</span>
+                <span>Asesoría</span>
               </Link>
             </div>
             </nav>

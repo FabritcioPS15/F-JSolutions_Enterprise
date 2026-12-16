@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   AppWindow,
+  Building2,
+  ChevronDown,
   Code2,
   FileText,
   Globe,
@@ -16,6 +18,7 @@ import {
   Server,
   ShoppingCart,
   Ticket,
+  UserRound,
   Wrench,
   X,
 } from 'lucide-react'
@@ -76,15 +79,21 @@ export function PortalHeader({
   userName,
   accountName,
   userEmail,
+  isCompany = false,
 }: {
   userName: string
   accountName: string
   userEmail: string
+  isCompany?: boolean
 }) {
   const pathname = usePathname()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const userMenuRef = useRef<HTMLDivElement>(null)
+
+  const AccountIcon = isCompany ? Building2 : UserRound
 
   const initials = accountName
     .split(/\s+/)
@@ -97,10 +106,29 @@ export function PortalHeader({
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname.startsWith(href)
 
-  // Cierra el menú al navegar y bloquea el scroll del body mientras está abierto.
+  // Cierra los menús al navegar y bloquea el scroll del body mientras el drawer está abierto.
   useEffect(() => {
     setMenuOpen(false)
+    setUserMenuOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!userMenuOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
+        setUserMenuOpen(false)
+      }
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setUserMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [userMenuOpen])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -123,18 +151,18 @@ export function PortalHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-gradient-to-r from-[#0B1F33] via-[#102A43] to-[#0E3A4D] text-white shadow-[0_10px_30px_-18px_rgba(10,28,46,0.85)]">
         <div
-          className="h-1 w-full bg-gradient-to-r from-primary via-teal-400 to-primary"
+          className="h-[3px] w-full bg-gradient-to-r from-[#1769AA] via-[#14B8A6] to-[#00B8D9]"
           aria-hidden="true"
         />
         <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-6">
           <Link
             href="/portal"
-            className="flex shrink-0 items-center gap-2.5 font-bold text-foreground"
+            className="flex shrink-0 items-center gap-2.5 font-bold text-white"
             aria-label="Portal de clientes"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1769AA] to-[#14B8A6] text-white shadow-sm ring-1 ring-white/15">
               <LayoutDashboard className="size-5" />
             </span>
             <span className="hidden text-base font-extrabold tracking-tight min-[420px]:inline sm:text-lg">
@@ -157,34 +185,78 @@ export function PortalHeader({
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                     active
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      ? 'bg-white/14 text-white ring-1 ring-white/15 shadow-xs'
+                      : 'text-white/75 hover:bg-white/[0.08] hover:text-white'
                   )}
                 >
-                  <Icon className="size-4 shrink-0" />
+                  <Icon className={cn('size-4 shrink-0', active && 'text-[#5EEAD4]')} />
                   {label}
                 </Link>
               )
             })}
           </nav>
 
-          {/* Usuario y salir (escritorio) */}
-          <div className="ml-auto hidden items-center gap-3 md:flex">
-            <span
-              className="max-w-44 truncate text-sm text-muted-foreground"
-              title={userName}
-            >
-              {accountName}
-            </span>
+          {/* Cuenta y menú desplegable (escritorio) */}
+          <div ref={userMenuRef} className="relative ml-auto hidden md:block">
             <button
               type="button"
-              onClick={logout}
-              disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+              onClick={() => setUserMenuOpen((prev) => !prev)}
+              aria-expanded={userMenuOpen}
+              aria-haspopup="menu"
+              title={userName}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-white/90 transition-colors hover:border-white/25 hover:bg-white/[0.12] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
             >
-              <LogOut className="size-4 shrink-0" />
-              Salir
+              <AccountIcon aria-hidden="true" className="size-3.5 shrink-0 text-[#5EEAD4]" />
+              <span className="max-w-44 truncate">{accountName}</span>
+              <ChevronDown
+                aria-hidden="true"
+                className={cn(
+                  'size-3.5 shrink-0 text-white/65 transition-transform duration-200',
+                  userMenuOpen && 'rotate-180'
+                )}
+              />
             </button>
+
+            {userMenuOpen && (
+              <div
+                role="menu"
+                aria-label="Opciones de cuenta"
+                className="absolute right-0 top-full z-50 mt-2 w-64 origin-top-right rounded-2xl border border-border bg-card p-2 text-foreground shadow-xl animate-in fade-in zoom-in-95 duration-150"
+              >
+                <div className="flex items-center gap-2.5 rounded-xl bg-muted/50 px-3 py-2.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/12 text-primary">
+                    <AccountIcon aria-hidden="true" className="size-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <p className="truncate text-xs font-bold text-foreground">{accountName}</p>
+                      <span className="shrink-0 rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-primary">
+                        {isCompany ? 'Empresa' : 'Cliente'}
+                      </span>
+                    </div>
+                    {userEmail && (
+                      <p className="truncate text-[11px] text-muted-foreground">{userEmail}</p>
+                    )}
+                    {!userEmail && userName !== accountName && (
+                      <p className="truncate text-[11px] text-muted-foreground">{userName}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="my-1.5 border-t border-border" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={logout}
+                  disabled={loading}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-600 focus-visible:bg-red-500/10 focus-visible:text-red-600 focus-visible:outline-none disabled:opacity-50"
+                >
+                  <LogOut aria-hidden="true" className="size-4 shrink-0" />
+                  <span>{loading ? 'Cerrando sesión...' : 'Cerrar sesión'}</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Botón menú móvil */}
@@ -193,7 +265,7 @@ export function PortalHeader({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={menuOpen}
-            className="ml-auto grid size-10 shrink-0 place-items-center rounded-xl border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+            className="ml-auto grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.06] text-white/85 transition-colors hover:bg-white/12 hover:text-white md:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -320,7 +392,7 @@ export function PortalHeader({
                 type="button"
                 onClick={logout}
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
               >
                 <LogOut className="size-4 shrink-0" />
                 Cerrar sesión
