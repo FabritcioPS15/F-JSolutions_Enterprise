@@ -46,7 +46,8 @@ export const ECOSYSTEM_NAV = [
 ]
 
 export const COMPANY = {
-  ruc: '20XXXXXXXXX',
+  name: 'BYR TECHNOLOGIES',
+  ruc: '20616923782',
   phone: '+51 999 888 777',
   phoneHref: 'tel:+51999888777',
   email: 'ventas@fjsolutions.pe',

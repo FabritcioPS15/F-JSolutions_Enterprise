@@ -4,6 +4,116 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@layer base {
+  /* Selección de texto: azul primario en fondos claros, cian en fondos/secciones oscuras. */
+  ::selection {
+    background: color-mix(in srgb, var(--tech-blue) 28%, #ffffff);
+    color: #0a1c2e;
+  }
+
+  ::-moz-selection {
+    background: color-mix(in srgb, var(--tech-blue) 28%, #ffffff);
+    color: #0a1c2e;
+  }
+
+  /* Fondos oscuros (secciones navy/dark): cian de marca para que resalte. */
+  .dark ::selection,
+  .dark *::selection,
+  [data-theme='dark'] ::selection,
+  [data-theme='dark'] *::selection,
+  .bg-\[\#0A1C2E\] ::selection,
+  .bg-\[\#0A1C2E\] *::selection,
+  .bg-\[\#08192A\] ::selection,
+  .bg-\[\#08192A\] *::selection,
+  .bg-\[\#07162B\] ::selection,
+  .bg-\[\#07162B\] *::selection {
+    background: color-mix(in srgb, var(--electric-cyan) 35%, transparent);
+    color: #f8fafc;
+  }
+
+  .dark ::-moz-selection,
+  .dark *::-moz-selection,
+  [data-theme='dark'] ::-moz-selection,
+  [data-theme='dark'] *::-moz-selection,
+  .bg-\[\#0A1C2E\] ::-moz-selection,
+  .bg-\[\#0A1C2E\] *::-moz-selection,
+  .bg-\[\#08192A\] ::-moz-selection,
+  .bg-\[\#08192A\] *::-moz-selection,
+  .bg-\[\#07162B\] ::-moz-selection,
+  .bg-\[\#07162B\] *::-moz-selection {
+    background: color-mix(in srgb, var(--electric-cyan) 35%, transparent);
+    color: #f8fafc;
+  }
+
+  /* Bloques técnicos: coherentes con su contexto (claro/oscuro). */
+  pre ::selection,
+  code ::selection,
+  kbd ::selection,
+  samp ::selection {
+    background: color-mix(in srgb, var(--tech-blue) 22%, #ffffff);
+    color: #0a1c2e;
+  }
+
+  pre ::-moz-selection,
+  code ::-moz-selection,
+  kbd ::-moz-selection,
+  samp ::-moz-selection {
+    background: color-mix(in srgb, var(--tech-blue) 22%, #ffffff);
+    color: #0a1c2e;
+  }
+
+  .dark pre ::selection,
+  .dark code ::selection,
+  .dark kbd ::selection,
+  .dark samp ::selection,
+  .dark pre ::-moz-selection,
+  .dark code ::-moz-selection,
+  .dark kbd ::-moz-selection,
+  .dark samp ::-moz-selection,
+  [data-theme='dark'] pre ::selection,
+  [data-theme='dark'] code ::selection,
+  [data-theme='dark'] kbd ::selection,
+  [data-theme='dark'] samp ::selection,
+  [data-theme='dark'] pre ::-moz-selection,
+  [data-theme='dark'] code ::-moz-selection,
+  [data-theme='dark'] kbd ::-moz-selection,
+  [data-theme='dark'] samp ::-moz-selection {
+    background: color-mix(in srgb, var(--electric-cyan) 35%, transparent);
+    color: #f8fafc;
+  }
+
+  .dark pre ::-moz-selection,
+  .dark code ::-moz-selection,
+  .dark kbd ::-moz-selection,
+  .dark samp ::-moz-selection,
+  [data-theme='dark'] pre ::-moz-selection,
+  [data-theme='dark'] code ::-moz-selection,
+  [data-theme='dark'] kbd ::-moz-selection,
+  [data-theme='dark'] samp ::-moz-selection {
+    background: color-mix(in srgb, var(--electric-cyan) 35%, transparent);
+    color: #f8fafc;
+  }
+
+  /* Evita selección accidental en controles UI; el contenido sigue seleccionable. */
+  button,
+  [role='button'],
+  [role='tab'],
+  [role='menuitem'],
+  label,
+  svg {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Excepción: labels que envuelven campos de texto deben permitir selección. */
+  label:has(input:not([type='checkbox']):not([type='radio']):not([type='range'])),
+  label:has(textarea),
+  label:has([contenteditable='true']) {
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+}
+
 html {
   scroll-padding-top: calc(var(--site-header-height) + 0.75rem);
   overflow-x: clip;
@@ -947,6 +1057,125 @@ html {
   }
 }
 
+/* ─── Popup "¿Te convencimos?" · Robotcito animado ───────────────────────── */
+.popup-robot-shell {
+  animation: popup-robot-bob 2.6s ease-in-out infinite;
+}
+
+.popup-robot-antenna {
+  animation: popup-robot-antenna 2.6s ease-in-out infinite;
+}
+
+.popup-robot-bulb {
+  animation: popup-robot-bulb 1.3s ease-in-out infinite;
+}
+
+.popup-robot-ear-left {
+  animation: popup-robot-ear-left 2.6s ease-in-out infinite;
+}
+
+.popup-robot-ear-right {
+  animation: popup-robot-ear-right 2.6s ease-in-out infinite;
+}
+
+.popup-robot-eye-left {
+  animation: popup-robot-blink 4s ease-in-out infinite;
+}
+
+.popup-robot-wink {
+  animation: popup-robot-wink 4s ease-in-out infinite;
+}
+
+.popup-robot-smile {
+  animation: popup-robot-smile 2.6s ease-in-out infinite;
+}
+
+@keyframes popup-robot-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes popup-robot-antenna {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes popup-robot-bulb {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes popup-robot-ear-left {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes popup-robot-ear-right {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes popup-robot-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes popup-robot-wink {
+  0%,
+  66%,
+  74%,
+  100% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes popup-robot-smile {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .auth-aside,
   .auth-panel {
@@ -956,7 +1185,52 @@ html {
   .auth-aside,
   .auth-sheen,
   .auth-orb,
-  .auth-content {
+  .auth-content,
+  .popup-robot-shell,
+  .popup-robot-antenna,
+  .popup-robot-bulb,
+  .popup-robot-ear-left,
+  .popup-robot-ear-right,
+  .popup-robot-eye-left,
+  .popup-robot-wink,
+  .popup-robot-smile,
+  .robot-ripple,
+  .click-spark {
     animation: none !important;
+  }
+}
+
+@keyframes robot-tap {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.88, 0.8); }
+  100% { transform: scale(1); }
+}
+
+@keyframes robot-ripple {
+  0% { transform: scale(0.5); opacity: 0.6; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.click-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(56, 189, 248, 0.9);
+  background: transparent;
+  opacity: 0;
+  animation: click-spark 280ms ease-out forwards;
+}
+
+@keyframes click-spark {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
   }
 }

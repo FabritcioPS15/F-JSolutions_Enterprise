@@ -173,9 +173,9 @@ const ROLES: RoleSeed[] = [
 ]
 
 const STORE_SETTING = {
-  storeName: 'SparkTree Store',
+  storeName: 'BYR TECHNOLOGIES',
   legalName: 'F&J Systems S.A.C.',
-  ruc: '20601234567',
+  ruc: '20616923782',
   email: 'ventas@fjsystems.pe',
   phone: '+51 999 888 777',
   address: 'Av. Javier Prado Este 1234, San Isidro, Lima',

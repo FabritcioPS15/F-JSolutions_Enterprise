@@ -76,6 +76,7 @@ const BUBBLES: { text: string; action: BubbleAction }[] = [
 
 function getContextComment(
   pathname: string,
+  services: AssistantService[],
 ): { text: string; action: BubbleAction } | null {
   const serviceMatch = pathname.match(/^\/(servicios|sistemas)\/([^/]+)/)
   if (serviceMatch) {
@@ -88,13 +89,30 @@ function getContextComment(
     }
   }
   if (pathname === '/cotizador-servicios') {
-    const count = readQuoteCart().length
-    return count > 0
-      ? {
-          text: `¡Vas muy bien! Ya tienes ${count} servicio${count > 1 ? 's' : ''} en tu cotización`,
-          action: 'dance',
-        }
-      : { text: 'Agrega servicios y te ayudo a cotizar', action: 'point' }
+    const cart = readQuoteCart()
+    const count = cart.length
+    if (count === 0) {
+      return { text: 'Agrega servicios y te ayudo a armar tu cotización', action: 'point' }
+    }
+    // Sugerir un servicio complementario que aún no esté en el carrito.
+    const missing = services.filter((s) => !cart.includes(s.slug))
+    if (missing.length > 0 && count < 8) {
+      const pick = missing[Math.floor(Math.random() * missing.length)]
+      const ideas = [
+        `¿Y si agregamos ${pick.title.toLowerCase()}? Podrían combinar muy bien`,
+        `Llevas ${count} servicio${count > 1 ? 's' : ''}. ¿Sumamos ${pick.title.toLowerCase()}?`,
+        `Tip: ${pick.title.toLowerCase()} suele complementar lo que elegiste`,
+        `¿Has pensado en ${pick.title.toLowerCase()}? Podría encajar con tu proyecto`,
+      ]
+      return { text: ideas[Math.floor(Math.random() * ideas.length)], action: 'think' }
+    }
+    if (count >= 8) {
+      return { text: '¡Lista completa! Ya tienes 8 servicios, el máximo para una cotización', action: 'dance' }
+    }
+    return {
+      text: `¡Vas muy bien! Ya tienes ${count} servicio${count > 1 ? 's' : ''} en tu cotización`,
+      action: 'dance',
+    }
   }
   if (pathname === '/cotizador' || pathname === '/cotizacion')
     return {
@@ -164,6 +182,8 @@ const SUGGESTIONS = [
 export function RobotAssistant({ services }: { services: AssistantService[] }) {
   const pathname = usePathname()
   const mountRef = useRef<HTMLDivElement>(null)
+  const btnRef = useRef<HTMLButtonElement>(null)
+  const [tapId, setTapId] = useState(0)
   const waveRef = useRef<() => void>(() => {})
   const celebrateRef = useRef<() => void>(() => {})
   const actionRef = useRef<(action: BubbleAction) => void>(() => {})
@@ -201,12 +221,28 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       const next = readQuoteCart()
       // Si el carrito creció, el robot celebra el agregado.
       if (prevCartCount.current > 0 && next.length > prevCartCount.current) {
+        const onQuoter = pathname === '/cotizador-servicios'
+        const missing = services.filter((s) => !next.includes(s.slug))
+        // En el cotizador sugiere una combinación; fuera, celebra el agregado.
         const phrase =
-          CART_COMMENTS[Math.floor(Math.random() * CART_COMMENTS.length)]
+          onQuoter && missing.length > 0 && next.length < 8
+            ? (() => {
+                const pick = missing[Math.floor(Math.random() * missing.length)]
+                const ideas = [
+                  `¡Listo! ¿Y si agregamos ${pick.title.toLowerCase()}?`,
+                  `¡Sumado! ${pick.title} podría combinar muy bien`,
+                  `¡Anotado! ¿Te animas a sumar ${pick.title.toLowerCase()}?`,
+                  `¡Va! ¿Y si también cotizamos ${pick.title.toLowerCase()}?`,
+                ]
+                return ideas[Math.floor(Math.random() * ideas.length)]
+              })()
+            : onQuoter && next.length >= 8
+              ? '¡Listo! Ya tienes 8 servicios, el máximo para cotizar'
+              : CART_COMMENTS[Math.floor(Math.random() * CART_COMMENTS.length)]
         setComment(phrase)
         celebrateRef.current()
         if (commentTimer.current) window.clearTimeout(commentTimer.current)
-        commentTimer.current = window.setTimeout(() => setComment(null), 5000)
+        commentTimer.current = window.setTimeout(() => setComment(null), 5500)
       }
       prevCartCount.current = next.length
       setCartSlugs(next)
@@ -219,7 +255,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       window.removeEventListener('storage', sync)
       if (commentTimer.current) window.clearTimeout(commentTimer.current)
     }
-  }, [])
+  }, [pathname, services])
 
   const removeFromCart = (slug: string) => {
     writeQuoteCart(cartSlugs.filter((item) => item !== slug))
@@ -470,7 +506,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
   useEffect(() => {
     if (isExcluded || open || lastContextPath.current === pathname) return
     lastContextPath.current = pathname
-    const comment = getContextComment(pathname)
+    const comment = getContextComment(pathname, services)
     if (!comment) return
     setBubble(comment)
     actionRef.current(comment.action)
@@ -479,7 +515,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       () => setBubble((current) => (current === comment ? null : current)),
       6000
     )
-  }, [pathname, isExcluded, open])
+  }, [pathname, isExcluded, open, services])
 
   // Burbuja de sugerencia rotativa cuando el chat está cerrado.
   useEffect(() => {
@@ -487,7 +523,27 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     let index = 0
     const show = () => {
       if (Date.now() < suppressUntil.current) return
-      const next = BUBBLES[index % BUBBLES.length]
+      let next: { text: string; action: BubbleAction }
+      if (pathname === '/cotizador-servicios') {
+        const cart = readQuoteCart()
+        const missing = services.filter((s) => !cart.includes(s.slug))
+        if (cart.length === 0) {
+          next = { text: 'Marca los servicios que necesitas y te doy un rango al instante', action: 'point' }
+        } else if (missing.length > 0 && cart.length < 8) {
+          const pick = missing[Math.floor(Math.random() * missing.length)]
+          const ideas: { text: string; action: BubbleAction }[] = [
+            { text: `¿Y si agregamos ${pick.title.toLowerCase()}? Podrían combinar bien`, action: 'think' },
+            { text: `Tip: ${pick.title.toLowerCase()} suele ir muy bien con lo que elegiste`, action: 'point' },
+            { text: `¿Te animas a sumar ${pick.title.toLowerCase()} a tu cotización?`, action: 'dance' },
+            { text: `Puedes cotizar hasta 8 servicios juntos. ¿Sumamos ${pick.title.toLowerCase()}?`, action: 'point' },
+          ]
+          next = ideas[index % ideas.length]
+        } else {
+          next = { text: 'Ya tienes 8 servicios (el máximo). ¡Define el alcance y envíala!', action: 'dance' }
+        }
+      } else {
+        next = BUBBLES[index % BUBBLES.length]
+      }
       index += 1
       setBubble(next)
       actionRef.current(next.action)
@@ -499,13 +555,25 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       window.clearTimeout(first)
       window.clearInterval(interval)
     }
-  }, [isExcluded, open])
+  }, [isExcluded, open, pathname, services])
 
   if (isExcluded) return null
 
   function handleRobotClick() {
     waveRef.current()
     setOpen((prev) => !prev)
+  }
+
+  function handleRobotPress() {
+    setTapId((n) => n + 1)
+    btnRef.current?.animate(
+      [
+        { transform: 'scale(1)' },
+        { transform: 'scale(0.88, 0.8)', offset: 0.35 },
+        { transform: 'scale(1)' },
+      ],
+      { duration: 260, easing: 'ease-out' }
+    )
   }
 
   return (
@@ -643,7 +711,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
                     onClick={() => setOpen(false)}
                     className="flex items-center justify-center gap-1.5 border-t border-[#1769AA]/15 bg-[#1769AA] px-3 py-2.5 text-[11px] font-extrabold text-white transition hover:bg-[#12568C]"
                   >
-                    Definir alcance y cotizar
+                    Ajustar alcance y cotizar ({cartItems.length}/8)
                     <ArrowRight className="size-3.5" />
                   </Link>
                 </div>
@@ -723,6 +791,8 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
 
         <button
           type="button"
+          ref={btnRef}
+          onPointerDown={handleRobotPress}
           onClick={handleRobotClick}
           aria-label={open ? 'Cerrar asistente' : 'Abrir asistente SparkTree'}
           aria-expanded={open}
@@ -730,6 +800,13 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
         >
           {/* Halo sutil */}
           <span className="absolute inset-3 rounded-full bg-gradient-to-br from-[#1769AA]/20 to-[#00B8D9]/15 blur-lg transition-opacity group-hover:opacity-100" />
+          {tapId > 0 && (
+            <span
+              key={tapId}
+              aria-hidden="true"
+              className="robot-ripple pointer-events-none absolute inset-1 rounded-full border-2 border-[#00B8D9]/70 animate-[robot-ripple_420ms_ease-out_forwards]"
+            />
+          )}
           <div
             ref={mountRef}
             className="absolute inset-0 [&>canvas]:h-full [&>canvas]:w-full"

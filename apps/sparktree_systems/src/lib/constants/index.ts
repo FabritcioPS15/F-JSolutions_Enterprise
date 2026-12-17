@@ -1,8 +1,9 @@
 // ─── Empresa ───────────────────────────────────────────────────────────────────
 export const EMPRESA = {
   nombre: 'F&J Systems S.A.C.',
+  nombreComercial: 'BYR TECHNOLOGIES',
   tagline: 'Tecnologia que mueve tu empresa',
-  ruc: '20XXXXXXXXX',
+  ruc: '20616923782',
   telefono: '+51 999 888 777',
   email: 'ventas@fjsolutions.pe',
   emailSoporte: 'soporte@fjsolutions.pe',

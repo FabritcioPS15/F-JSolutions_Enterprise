@@ -782,11 +782,12 @@ export function ServiceQuotePage({
                 ) : step === 2 ? (
                   <div>
                     <h2 className="font-heading text-xl font-bold tracking-[-0.03em] text-foreground sm:text-2xl">
-                      Define el alcance
+                      Define el alcance de cada servicio
                     </h2>
                     <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                      Ajusta el alcance de cada servicio marcado. Con estos datos calculamos un rango
-                      referencial; el diagnóstico afina el precio final.
+                      Ajusta el alcance de cada servicio que marcaste (no es un servicio extra, sino el
+                      detalle de lo que necesitas). Con estos datos calculamos un rango referencial; el
+                      diagnóstico afina el precio final.
                     </p>
 
                     <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -849,7 +850,7 @@ export function ServiceQuotePage({
                             </span>
                             <div className="min-w-0">
                               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-ink">
-                                Definiendo el alcance de
+                                Alcance de este servicio
                               </p>
                               <p className="mt-0.5 text-sm font-bold text-foreground">
                                 {active.service.title}

@@ -268,7 +268,7 @@ export default function ConfiguracionPage() {
                   value={draft.storeName}
                   onChange={(event) => update('storeName', event.target.value)}
                   className={inputClass}
-                  placeholder="SparkTree Store"
+                  placeholder="BYR TECHNOLOGIES"
                   aria-invalid={Boolean(errors.storeName)}
                 />
               </Field>
@@ -287,7 +287,7 @@ export default function ConfiguracionPage() {
                   value={draft.ruc}
                   onChange={(event) => update('ruc', event.target.value)}
                   className={cn(inputClass, 'font-mono')}
-                  placeholder="20601234567"
+                  placeholder="20616923782"
                   inputMode="numeric"
                   aria-invalid={Boolean(errors.ruc)}
                 />

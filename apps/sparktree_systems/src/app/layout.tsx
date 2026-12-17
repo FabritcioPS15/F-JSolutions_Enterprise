@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Fira_Sans } from 'next/font/google'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { CookieConsent } from '@/components/layout/cookie-consent'
+import { ClickSpark } from '@/components/layout/click-spark'
 import { EngagementPopup } from '@/components/layout/engagement-popup'
 import { RobotAssistant } from '@/components/robot-assistant/robot-assistant'
 import { NavigationSkeleton } from '@/components/layout/navigation-skeleton'
@@ -82,6 +83,7 @@ export default function RootLayout({
         <CookieConsent />
         <EngagementPopup />
         <RobotAssistant services={quoteCartServices} />
+        <ClickSpark />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

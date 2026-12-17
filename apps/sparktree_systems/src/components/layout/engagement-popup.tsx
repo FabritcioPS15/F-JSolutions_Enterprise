@@ -3,11 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ArrowRight, MessageCircleHeart, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 
 const STORAGE_KEY = 'sparktree:engagement-popup'
-const SCROLL_THRESHOLD = 0.6
-const TIME_THRESHOLD_MS = 30_000
+const SCROLL_THRESHOLD = 0.75
 
 function alreadyShown(): boolean {
   try {
@@ -15,6 +14,47 @@ function alreadyShown(): boolean {
   } catch {
     return false
   }
+}
+
+/** Robotcito del popup: hace un guiño, parpadea y mueve la antena. */
+function PopupRobot() {
+  return (
+    <svg
+      viewBox="0 0 96 96"
+      className="size-full text-white"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Antena con luz parpadeante */}
+      <g className="popup-robot-antenna" style={{ transformOrigin: '48px 24px' }}>
+        <path d="M48 24V13" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="48" cy="10" r="4" fill="currentColor" className="popup-robot-bulb" style={{ transformOrigin: '48px 10px' }} />
+      </g>
+
+      {/* Orejas laterales */}
+      <rect x="6" y="38" width="10" height="20" rx="5" fill="currentColor" opacity="0.85" className="popup-robot-ear-left" style={{ transformOrigin: '11px 48px' }} />
+      <rect x="80" y="38" width="10" height="20" rx="5" fill="currentColor" opacity="0.85" className="popup-robot-ear-right" style={{ transformOrigin: '85px 48px' }} />
+
+      {/* Cabeza */}
+      <rect x="18" y="22" width="60" height="54" rx="18" fill="currentColor" opacity="0.18" />
+      <rect x="18" y="22" width="60" height="54" rx="18" stroke="currentColor" strokeWidth="3" />
+
+      {/* Visor */}
+      <rect x="28" y="34" width="40" height="26" rx="12" fill="currentColor" opacity="0.16" />
+      <rect x="28" y="34" width="40" height="26" rx="12" stroke="currentColor" strokeWidth="2.5" />
+
+      {/* Ojos: el derecho guiña, el izquierdo parpadea */}
+      <ellipse cx="39" cy="47" rx="3.6" ry="4.6" fill="currentColor" className="popup-robot-eye-left" style={{ transformOrigin: '39px 47px' }} />
+      <g className="popup-robot-wink" style={{ transformOrigin: '57px 49px' }}>
+        <ellipse cx="57" cy="47" rx="3.6" ry="4.6" fill="currentColor" />
+      </g>
+      <path d="M53 49L57 51L61 49" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="popup-robot-smile" />
+
+      {/* Mejillas */}
+      <circle cx="30" cy="56" r="3" fill="currentColor" opacity="0.65" />
+      <circle cx="66" cy="56" r="3" fill="currentColor" opacity="0.65" />
+    </svg>
+  )
 }
 
 export function EngagementPopup() {
@@ -48,12 +88,9 @@ export function EngagementPopup() {
       }
     }
 
-    const timer = setTimeout(trigger, TIME_THRESHOLD_MS)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      clearTimeout(timer)
-      window.removeEventListener('scroll', onScroll)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [isExcluded])
 
   if (!open) return null
@@ -79,8 +116,8 @@ export function EngagementPopup() {
           <X className="size-4" />
         </button>
 
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-[#1769AA] to-[#00B8D9] text-white shadow-[0_16px_36px_-16px_rgba(0,184,217,0.9)]">
-          <MessageCircleHeart className="size-7" />
+        <span className="popup-robot-shell mx-auto grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-[#1769AA] to-[#00B8D9] p-2 text-white shadow-[0_16px_36px_-16px_rgba(0,184,217,0.9)]">
+          <PopupRobot />
         </span>
 
         <h2
