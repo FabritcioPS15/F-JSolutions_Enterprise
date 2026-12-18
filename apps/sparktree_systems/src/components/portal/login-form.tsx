@@ -17,6 +17,11 @@ const DEMO_CREDENTIALS = {
   password: 'Cliente123',
 }
 
+const ADMIN_DEMO_CREDENTIALS = {
+  email: 'admin@fjsolutions.com.pe',
+  password: 'Admin12345!',
+}
+
 export function LoginForm() {
   const router = useRouter()
   const [email, setEmail] = useState('')
@@ -85,6 +90,12 @@ export function LoginForm() {
     setEmail(DEMO_CREDENTIALS.email)
     setPassword(DEMO_CREDENTIALS.password)
     await loginWith(DEMO_CREDENTIALS.email, DEMO_CREDENTIALS.password)
+  }
+
+  async function onAdminDemoLogin() {
+    setEmail(ADMIN_DEMO_CREDENTIALS.email)
+    setPassword(ADMIN_DEMO_CREDENTIALS.password)
+    await loginWith(ADMIN_DEMO_CREDENTIALS.email, ADMIN_DEMO_CREDENTIALS.password)
   }
 
   if (checkingSession) {
@@ -169,6 +180,17 @@ export function LoginForm() {
             >
               {loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
               Probar con cuenta demo
+            </button>
+          ) : null}
+          {DEMO_LOGIN_ENABLED ? (
+            <button
+              type="button"
+              onClick={onAdminDemoLogin}
+              disabled={loading}
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#1769AA]/40 bg-[#1769AA]/5 text-sm font-semibold text-[#1769AA] transition hover:bg-[#1769AA]/10 disabled:opacity-50"
+            >
+              {loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+              Probar como administrador
             </button>
           ) : null}
           {DEMO_LOGIN_ENABLED ? (

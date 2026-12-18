@@ -6,12 +6,12 @@ import {
   FileQuestion,
   HelpCircle,
   Mail,
-  MessageSquare,
   Phone,
   Search,
   Sparkles,
   X,
 } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EditorialHero } from '@/components/heroes'
 import { HeroAction } from '@/components/heroes/hero-primitives'
@@ -216,7 +216,7 @@ export function FaqPage() {
                     rel="noopener noreferrer"
                     className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white transition hover:bg-[#12568C]"
                   >
-                    <MessageSquare className="size-4" />
+                    <FaWhatsapp aria-hidden="true" className="size-4" />
                     WhatsApp directo
                   </Link>
                   <Link

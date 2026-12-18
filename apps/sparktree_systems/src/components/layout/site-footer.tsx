@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { EMPRESA, EMPRESA_RUC } from '@/lib/constants'
 import { ACADEMY_APP_URL, STORE_APP_URL, STUDIO_URL } from '@/lib/ecosystem'
 import { cn } from '@/lib/utils'
@@ -98,12 +99,6 @@ const SOCIAL_NETWORKS = [
     id: 'whatsapp',
     label: 'WhatsApp',
     href: EMPRESA.redesSociales.whatsapp,
-    path: (
-      <>
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
-        <path d="M9.4 8.9c.2-.5.9-.5 1.1-.1l.9 1.6c.1.3 0 .5-.1.7l-.6.6c.4 1.2 1.4 2.2 2.6 2.6l.6-.6c.2-.1.5-.2.7-.1l1.6.9c.4.2.4.9-.1 1.1-1.4.7-3 .3-4.7-.8a7.6 7.6 0 0 1-2.8-2.8c-1.1-1.7-1.5-3.3-.8-4.7z" />
-      </>
-    ),
   },
 ].filter((item) => Boolean(item.href))
 
@@ -368,18 +363,22 @@ export function SiteFooter() {
                     aria-label={social.label}
                     className={`grid size-11 place-items-center rounded-full border border-[#17324A] bg-[#0B2236]/70 text-muted-foreground transition duration-200 hover:border-[#00B8D9]/50 hover:text-white motion-reduce:transition-none sm:size-10 ${FOCUS_STYLE}`}
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="size-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      {social.path}
-                    </svg>
+                    {social.id === 'whatsapp' ? (
+                      <FaWhatsapp aria-hidden="true" className="size-4" />
+                    ) : (
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="size-4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        {social.path}
+                      </svg>
+                    )}
                   </a>
                 ))}
               </div>

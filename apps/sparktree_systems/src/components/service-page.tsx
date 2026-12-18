@@ -302,7 +302,6 @@ export function ServicePage({
             description={item.description}
             primary={{ label: 'Diseñar mi infraestructura', href: '#solicitud' }}
             secondary={{ label: 'Ver soporte TI', href: '/soporte-ti' }}
-            proof={['Redes y cableado estructurado', 'Servidores y almacenamiento', 'Instalación en sitio']}
             visual={
               <HeroGifVisual
                 src="/redes.gif"

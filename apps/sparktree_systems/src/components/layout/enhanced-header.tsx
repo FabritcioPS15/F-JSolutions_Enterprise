@@ -1516,13 +1516,19 @@ export function EnhancedHeader() {
                       href={link.href}
                       aria-label="Portal de clientes"
                       aria-current={active ? 'page' : undefined}
-                      className={`group relative flex h-11 items-center whitespace-nowrap rounded-full border border-white/25 bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#14B8A6] py-0 pl-4 pr-5 text-[13px] font-bold text-white shadow-[0_14px_32px_-14px_rgba(20,184,166,0.9),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#115E59] hover:via-[#0F766E] hover:to-[#0D9488] hover:shadow-[0_20px_40px_-14px_rgba(20,184,166,1)] xl:pl-5 xl:pr-6 xl:text-sm ${
-                        active ? 'ring-2 ring-white/60' : ''
-                      }`}
+                      className={`group relative flex h-10 items-center whitespace-nowrap rounded-xl px-3.5 text-[13px] font-bold transition-colors duration-300 xl:px-4 xl:text-sm ${
+                        scrolled
+                          ? 'bg-white text-[#0F766E] hover:bg-[#CCFBF1]'
+                          : 'bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white shadow-[0_12px_26px_-16px_rgba(20,184,166,0.95)] hover:from-[#0D9488] hover:to-[#0F766E]'
+                      } ${active ? (scrolled ? 'ring-2 ring-[#14B8A6]/60' : 'ring-2 ring-white/60') : ''}`}
                     >
-                      <UserRound aria-hidden="true" className="mr-2 size-4 shrink-0" />
+                      <UserRound aria-hidden="true" className="mr-1.5 size-4 shrink-0" />
                       <span>{link.label}</span>
-                      <span className="inline-flex max-w-0 items-center overflow-hidden rounded-full bg-white/20 py-px text-[9px] font-bold uppercase leading-none tracking-wider opacity-0 transition-all duration-300 group-hover:ml-1.5 group-hover:max-w-[72px] group-hover:px-1.5 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[72px] group-focus-visible:px-1.5 group-focus-visible:opacity-100">
+                      <span
+                        className={`inline-flex h-4 max-w-0 items-center overflow-hidden rounded-full text-[9px] font-bold uppercase leading-none tracking-wider opacity-0 transition-[max-width,opacity,margin,padding] duration-300 group-hover:ml-1.5 group-hover:max-w-[72px] group-hover:px-1.5 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[72px] group-focus-visible:px-1.5 group-focus-visible:opacity-100 ${
+                          scrolled ? 'bg-[#0F766E]/12 text-[#0F766E]' : 'bg-white/20 text-white'
+                        }`}
+                      >
                         Clientes
                       </span>
                     </Link>
@@ -1878,7 +1884,7 @@ export function EnhancedHeader() {
               className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#12568C] px-4 py-3 text-[15px] font-bold text-white shadow-[0_10px_24px_-16px_rgba(23,105,170,0.9)] transition hover:from-[#12568C] hover:to-[#1769AA]"
             >
               <FaTeamspeak aria-hidden="true" className="size-4" />
-              <span>Solicitar asesoría</span>
+              <span>Asesoría</span>
             </Link>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-medium text-muted-foreground">
               <a

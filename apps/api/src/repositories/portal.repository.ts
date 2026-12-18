@@ -5,6 +5,7 @@ import {
   RequestStatus as PrismaRequestStatus,
 } from '@prisma/client'
 import { prisma } from '../config/database'
+import { hashPassword } from '../utils/password'
 import { prismaHelpdeskRepository } from './prisma-helpdesk.repository'
 
 // ─── Tipos del portal ─────────────────────────────────────────────────────────
@@ -18,6 +19,66 @@ export type PortalScope = {
   clientId: string | null
   clientName: string | null
   clientCompany: string | null
+  role: string
+}
+
+// Cuentas administrativas (admin/superadmin) ven la ficha de todos los
+// clientes del portal, no solo la propia.
+export type PortalAdminClient = {
+  id: string
+  name: string
+  company: string | null
+  email: string | null
+  phone: string | null
+  city: string | null
+  status: string
+  portalUsers: number
+  counts: {
+    requests: number
+    quotes: number
+    projects: number
+  }
+  createdAt: string
+}
+
+export type PortalAdminClientDetail = {
+  client: PortalAdminClient
+  requests: PortalRequest[]
+  quotes: PortalQuote[]
+  projects: PortalProject[]
+}
+
+export type PortalAdminUser = {
+  id: string
+  name: string
+  email: string
+  role: string
+  roleName: string
+  status: string
+  company: string | null
+  phone: string | null
+  clientId: string | null
+  clientName: string | null
+  lastLoginAt: string | null
+  createdAt: string
+}
+
+export type PortalAdminUserInput = {
+  name: string
+  email: string
+  password: string
+  roleKey: string
+  clientId?: string | null
+  phone?: string | null
+  company?: string | null
+}
+
+export type PortalAdminOverview = {
+  clients: number
+  users: number
+  requests: { total: number; open: number; attended: number; discarded: number }
+  quotes: { total: number; pending: number; approved: number }
+  projects: { total: number; active: number }
 }
 
 export type PortalMe = {
@@ -51,6 +112,7 @@ export type PortalRequest = {
   channel: string
   categoria: string
   quoteCode?: string
+  clientName?: string
   replies: PortalReply[]
   repliedAt?: string
   createdAt: string
@@ -153,12 +215,21 @@ export interface PortalRepository {
   listQuotes(scope: PortalScope): Promise<PortalQuote[]>
   findQuote(scope: PortalScope, id: string): Promise<PortalQuote | null>
   listNotifications(scope: PortalScope): Promise<PortalNotification[]>
+  listAdminClients(): Promise<PortalAdminClient[]>
+  getAdminClient(clientId: string): Promise<PortalAdminClientDetail | null>
+  adminOverview(): Promise<PortalAdminOverview>
+  listAdminUsers(): Promise<PortalAdminUser[]>
+  createAdminUser(input: PortalAdminUserInput): Promise<PortalAdminUser>
+  adminRequests(): Promise<PortalRequest[]>
+  adminQuotes(): Promise<PortalQuote[]>
+  adminProjects(): Promise<PortalProject[]>
 }
 
 // ─── Helpers de mapeo ─────────────────────────────────────────────────────────
 
 const requestInclude = {
   quote: { select: { code: true, clientId: true } },
+  client: { select: { name: true } },
   activities: {
     where: { type: 'REPLY' },
     orderBy: { createdAt: 'asc' as const },
@@ -195,6 +266,7 @@ function toPortalRequest(ticket: PrismaRequestRecord): PortalRequest {
     channel: ticket.channel,
     categoria: ticket.category ?? '',
     quoteCode: ticket.quote?.code,
+    clientName: ticket.client?.name ?? undefined,
     replies,
     repliedAt: ticket.repliedAt?.toISOString(),
     createdAt: ticket.createdAt.toISOString(),
@@ -314,7 +386,28 @@ class PrismaPortalRepository implements PortalRepository {
       },
     })
 
-    if (!user || user.role.key !== 'cliente') return null
+    if (!user) return null
+
+    const roleKey = user.role.key
+    const isClient = roleKey === 'cliente'
+    const isStaff = roleKey === 'admin' || roleKey === 'superadmin'
+    if (!isClient && !isStaff) return null
+
+    // Cuentas administrativas: acceso al portal sin ficha de cliente propia;
+    // los endpoints /admin/* resuelven la información por cliente.
+    if (isStaff) {
+      return {
+        userId: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        company: user.company,
+        clientId: null,
+        clientName: null,
+        clientCompany: null,
+        role: roleKey,
+      }
+    }
 
     let clientId = user.clientId
     let clientName = user.client?.name ?? null
@@ -343,6 +436,7 @@ class PrismaPortalRepository implements PortalRepository {
       clientId,
       clientName,
       clientCompany,
+      role: 'cliente',
     }
   }
 
@@ -397,7 +491,7 @@ class PrismaPortalRepository implements PortalRepository {
         name: scope.name,
         email: scope.email,
         company: scope.company,
-        role: 'cliente',
+        role: scope.role,
       },
       client: scope.clientId
         ? {
@@ -644,6 +738,221 @@ class PrismaPortalRepository implements PortalRepository {
     return notifications
       .sort((a, b) => b.at.localeCompare(a.at))
       .slice(0, 30)
+  }
+
+  // ─── Vista administrativa ──────────────────────────────────────────────────
+
+  async listAdminClients(): Promise<PortalAdminClient[]> {
+    const clients = await prisma.client.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        _count: {
+          select: { quotes: true, requests: true, projects: true, portalUsers: true },
+        },
+      },
+    })
+    return clients.map(toPortalAdminClient)
+  }
+
+  async getAdminClient(clientId: string): Promise<PortalAdminClientDetail | null> {
+    const client = await prisma.client.findUnique({
+      where: { id: clientId },
+      include: {
+        _count: {
+          select: { quotes: true, requests: true, projects: true, portalUsers: true },
+        },
+      },
+    })
+    if (!client) return null
+
+    // Se reutilizan los filtros del portal construyendo un scope con la ficha
+    // del cliente: así las solicitudes, cotizaciones y proyectos mostrados son
+    // exactamente los que ese cliente vería en su portal.
+    const scope: PortalScope = {
+      userId: '',
+      name: client.name,
+      email: client.email ?? '',
+      phone: client.phone,
+      company: client.company,
+      clientId: client.id,
+      clientName: client.name,
+      clientCompany: client.company,
+      role: 'cliente',
+    }
+
+    const [requests, quotes, projects] = await Promise.all([
+      this.listRequests(scope),
+      this.listQuotes(scope),
+      this.listProjects(scope),
+    ])
+
+    return { client: toPortalAdminClient(client), requests, quotes, projects }
+  }
+
+  async adminOverview(): Promise<PortalAdminOverview> {
+    const [clients, users, requestGroups, quoteGroups, projectGroups] =
+      await Promise.all([
+        prisma.client.count(),
+        prisma.user.count(),
+        prisma.serviceRequest.groupBy({ by: ['status'], _count: { _all: true } }),
+        prisma.quote.groupBy({ by: ['status'], _count: { _all: true } }),
+        prisma.project.groupBy({ by: ['status'], _count: { _all: true } }),
+      ])
+
+    const countOf = (
+      groups: { status: string; _count: { _all: number } }[],
+      statuses: string[]
+    ) =>
+      groups
+        .filter((group) => statuses.includes(group.status))
+        .reduce((acc, group) => acc + group._count._all, 0)
+
+    const totalOf = (groups: { _count: { _all: number } }[]) =>
+      groups.reduce((acc, group) => acc + group._count._all, 0)
+
+    return {
+      clients,
+      users,
+      requests: {
+        total: totalOf(requestGroups),
+        open: countOf(requestGroups, [
+          PrismaRequestStatus.NEW,
+          PrismaRequestStatus.REVIEW,
+        ]),
+        attended: countOf(requestGroups, [PrismaRequestStatus.ATTENDED]),
+        discarded: countOf(requestGroups, [PrismaRequestStatus.DISCARDED]),
+      },
+      quotes: {
+        total: totalOf(quoteGroups),
+        pending: countOf(quoteGroups, [
+          PrismaQuoteStatus.NEW,
+          PrismaQuoteStatus.REVIEW,
+          PrismaQuoteStatus.SENT,
+        ]),
+        approved: countOf(quoteGroups, [PrismaQuoteStatus.APPROVED]),
+      },
+      projects: {
+        total: totalOf(projectGroups),
+        active: totalOf(projectGroups) - countOf(projectGroups, [
+          PrismaProjectStatus.ARCHIVED,
+        ]),
+      },
+    }
+  }
+
+  async listAdminUsers(): Promise<PortalAdminUser[]> {
+    const users = await prisma.user.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        role: { select: { key: true, name: true } },
+        client: { select: { id: true, name: true } },
+      },
+    })
+    return users.map(toPortalAdminUser)
+  }
+
+  async createAdminUser(input: PortalAdminUserInput): Promise<PortalAdminUser> {
+    const role = await prisma.role.findUnique({ where: { key: input.roleKey } })
+    if (!role) throw new Error(`Rol no válido: ${input.roleKey}`)
+
+    if (input.clientId) {
+      const client = await prisma.client.findUnique({ where: { id: input.clientId } })
+      if (!client) throw new Error('El cliente seleccionado no existe.')
+    }
+
+    const user = await prisma.user.create({
+      data: {
+        name: input.name.trim(),
+        email: input.email.trim().toLowerCase(),
+        passwordHash: await hashPassword(input.password),
+        roleId: role.id,
+        clientId: input.clientId ?? null,
+        phone: input.phone?.trim() || null,
+        company: input.company?.trim() || null,
+        status: 'ACTIVE',
+      },
+      include: {
+        role: { select: { key: true, name: true } },
+        client: { select: { id: true, name: true } },
+      },
+    })
+
+    return toPortalAdminUser(user)
+  }
+
+  async adminRequests(): Promise<PortalRequest[]> {
+    const tickets = await prisma.serviceRequest.findMany({
+      include: requestInclude,
+      orderBy: { createdAt: 'desc' },
+    })
+    return tickets.map(toPortalRequest)
+  }
+
+  async adminQuotes(): Promise<PortalQuote[]> {
+    const quotes = await prisma.quote.findMany({
+      include: quoteInclude,
+      orderBy: { createdAt: 'desc' },
+    })
+    return quotes.map(toPortalQuote)
+  }
+
+  async adminProjects(): Promise<PortalProject[]> {
+    const projects = await prisma.project.findMany({
+      select: projectSelect,
+      orderBy: { createdAt: 'desc' },
+    })
+    return projects.map(toPortalProject)
+  }
+}
+
+const adminClientInclude = {
+  _count: {
+    select: { quotes: true, requests: true, projects: true, portalUsers: true },
+  },
+} satisfies Prisma.ClientInclude
+
+type PrismaAdminClientRecord = Prisma.ClientGetPayload<{ include: typeof adminClientInclude }>
+
+function toPortalAdminClient(client: PrismaAdminClientRecord): PortalAdminClient {
+  return {
+    id: client.id,
+    name: client.name,
+    company: client.company,
+    email: client.email,
+    phone: client.phone,
+    city: client.city,
+    status: client.status,
+    portalUsers: client._count.portalUsers,
+    counts: {
+      requests: client._count.requests,
+      quotes: client._count.quotes,
+      projects: client._count.projects,
+    },
+    createdAt: client.createdAt.toISOString(),
+  }
+}
+
+type PrismaAdminUserRecord = Prisma.UserGetPayload<{
+  include: {
+    role: { select: { key: true; name: true } }
+    client: { select: { id: true; name: true } }
+  }
+}>
+
+function toPortalAdminUser(user: PrismaAdminUserRecord): PortalAdminUser {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role.key,
+    roleName: user.role.name,
+    status: user.status,
+    company: user.company,
+    phone: user.phone,
+    clientId: user.clientId,
+    clientName: user.client?.name ?? null,
+    lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
+    createdAt: user.createdAt.toISOString(),
   }
 }
 

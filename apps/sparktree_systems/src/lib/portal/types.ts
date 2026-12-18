@@ -31,6 +31,7 @@ export type PortalRequest = {
   channel: string
   categoria: string
   quoteCode?: string
+  clientName?: string
   replies: PortalReply[]
   repliedAt?: string
   createdAt: string
@@ -115,4 +116,53 @@ export type PortalSummary = {
   }
   recentRequests: PortalRequest[]
   recentQuotes: PortalQuote[]
+}
+
+// ─── Vista administrativa ─────────────────────────────────────────────────────
+
+export type PortalAdminClient = {
+  id: string
+  name: string
+  company: string | null
+  email: string | null
+  phone: string | null
+  city: string | null
+  status: string
+  portalUsers: number
+  counts: {
+    requests: number
+    quotes: number
+    projects: number
+  }
+  createdAt: string
+}
+
+export type PortalAdminClientDetail = {
+  client: PortalAdminClient
+  requests: PortalRequest[]
+  quotes: PortalQuote[]
+  projects: PortalProject[]
+}
+
+export type PortalAdminUser = {
+  id: string
+  name: string
+  email: string
+  role: string
+  roleName: string
+  status: string
+  company: string | null
+  phone: string | null
+  clientId: string | null
+  clientName: string | null
+  lastLoginAt: string | null
+  createdAt: string
+}
+
+export type PortalAdminOverview = {
+  clients: number
+  users: number
+  requests: { total: number; open: number; attended: number; discarded: number }
+  quotes: { total: number; pending: number; approved: number }
+  projects: { total: number; active: number }
 }

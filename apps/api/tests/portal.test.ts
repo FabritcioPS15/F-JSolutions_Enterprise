@@ -18,6 +18,7 @@ const scope: PortalScope = {
   clientId: 'cliente-1',
   clientName: 'Empresa SAC',
   clientCompany: null,
+  role: 'cliente',
 }
 
 class FakePortalRepository implements PortalRepository {
@@ -97,6 +98,48 @@ class FakePortalRepository implements PortalRepository {
 
   async findQuote(_scope: PortalScope, id: string) {
     return this.quotes.find((quote) => quote.id === id) ?? null
+  }
+
+  async listNotifications() {
+    return []
+  }
+
+  async listAdminClients() {
+    return []
+  }
+
+  async getAdminClient() {
+    return null
+  }
+
+  async adminOverview() {
+    return {
+      clients: 0,
+      users: 0,
+      requests: { total: 0, open: 0, attended: 0, discarded: 0 },
+      quotes: { total: 0, pending: 0, approved: 0 },
+      projects: { total: 0, active: 0 },
+    }
+  }
+
+  async listAdminUsers() {
+    return []
+  }
+
+  async createAdminUser() {
+    throw new Error('not implemented')
+  }
+
+  async adminRequests() {
+    return []
+  }
+
+  async adminQuotes() {
+    return []
+  }
+
+  async adminProjects() {
+    return []
   }
 }
 

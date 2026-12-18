@@ -1,4 +1,12 @@
+import { inMemoryAuthRepository } from './in-memory-auth.repository'
+import { hashPassword } from '../utils/password'
+import type { AuthUserRecord } from './auth.repository'
 import type {
+  PortalAdminClient,
+  PortalAdminClientDetail,
+  PortalAdminOverview,
+  PortalAdminUser,
+  PortalAdminUserInput,
   PortalMe,
   PortalNotification,
   PortalProject,
@@ -19,6 +27,18 @@ const CLIENT = {
   company: 'Cliente Demo S.A.C.',
 }
 
+const CLIENT_2 = {
+  id: 'demo-client-2',
+  name: 'Andina Retail S.A.C.',
+  company: 'Andina Retail S.A.C.',
+}
+
+const CLIENT_3 = {
+  id: 'demo-client-3',
+  name: 'Consultora Nexus E.I.R.L.',
+  company: 'Consultora Nexus E.I.R.L.',
+}
+
 const now = Date.now()
 const daysAgo = (days: number) => new Date(now - days * 86_400_000).toISOString()
 
@@ -32,6 +52,7 @@ const seedRequests: PortalRequest[] = [
     status: 'ATTENDED',
     channel: 'WEB',
     categoria: 'Soporte técnico',
+    clientName: CLIENT.name,
     replies: [
       {
         subject: 'Re: Impresora de red no responde',
@@ -54,6 +75,7 @@ const seedRequests: PortalRequest[] = [
     status: 'REVIEW',
     channel: 'WEB',
     categoria: 'Otro',
+    clientName: CLIENT.name,
     replies: [],
     createdAt: daysAgo(1),
     updatedAt: daysAgo(1),
@@ -66,9 +88,24 @@ const seedRequests: PortalRequest[] = [
     status: 'NEW',
     channel: 'WEB',
     categoria: 'Mantenimiento',
+    clientName: CLIENT.name,
     replies: [],
     createdAt: daysAgo(0),
     updatedAt: daysAgo(0),
+  },
+  {
+    id: 'req-demo-4',
+    code: 'SOL-00004',
+    asunto: 'Error en el catálogo de productos',
+    mensaje:
+      'Algunos productos del catálogo muestran el precio en cero. ¿Podrían revisarlo?',
+    status: 'NEW',
+    channel: 'WEB',
+    categoria: 'Soporte técnico',
+    clientName: CLIENT_2.name,
+    replies: [],
+    createdAt: daysAgo(2),
+    updatedAt: daysAgo(2),
   },
 ]
 
@@ -101,6 +138,18 @@ const seedProjects: PortalProject[] = [
     launchedAt: daysAgo(60),
     createdAt: daysAgo(90),
     updatedAt: daysAgo(60),
+  },
+  {
+    id: 'proj-demo-3',
+    name: 'Tienda virtual Andina',
+    type: 'ECOMMERCE',
+    status: 'STAGING',
+    description: 'Tienda en línea con pasarela de pagos y gestión de envíos.',
+    scope: 'Desarrollo e integración con pasarela de pagos.',
+    clientName: CLIENT_2.name,
+    startDate: daysAgo(15),
+    createdAt: daysAgo(15),
+    updatedAt: daysAgo(1),
   },
 ]
 
@@ -166,6 +215,35 @@ const seedQuotes = [
     createdAt: daysAgo(35),
     updatedAt: daysAgo(28),
   },
+  {
+    id: 'quote-demo-3',
+    code: 'COT-00003',
+    status: 'REVIEW',
+    currency: 'PEN',
+    clientName: 'Andina Retail',
+    clientCompany: CLIENT_2.company,
+    notes: 'Incluye capacitación al equipo de tienda.',
+    subtotal: 6200,
+    discountTotal: 0,
+    taxAmount: 1116,
+    total: 7316,
+    validUntil: new Date(now + 15 * 86_400_000).toISOString(),
+    issuedAt: daysAgo(3),
+    items: [
+      {
+        id: 'qi-3',
+        name: 'Implementación de tienda virtual',
+        sku: 'SRV-TIENDA-01',
+        description: 'Desarrollo, pasarela de pagos y puesta en producción',
+        quantity: 1,
+        unitPrice: 6200,
+        discountPercent: 0,
+        subtotal: 6200,
+      },
+    ],
+    createdAt: daysAgo(3),
+    updatedAt: daysAgo(3),
+  },
 ] as PortalQuote[]
 
 const fixtureScope: PortalScope = {
@@ -177,6 +255,65 @@ const fixtureScope: PortalScope = {
   clientId: CLIENT.id,
   clientName: CLIENT.name,
   clientCompany: CLIENT.company,
+  role: 'cliente',
+}
+
+// Fichas de clientes que ve la cuenta administrativa del portal demo.
+const adminClientsFixture: Array<{
+  id: string
+  name: string
+  company: string | null
+  email: string | null
+  phone: string | null
+  city: string | null
+  status: string
+  portalUsers: number
+  createdAt: string
+}> = [
+  {
+    id: CLIENT.id,
+    name: CLIENT.name,
+    company: CLIENT.company,
+    email: 'cliente.demo@fjsolutions.pe',
+    phone: '+51 999 000 111',
+    city: 'Lima',
+    status: 'ACTIVE',
+    portalUsers: 1,
+    createdAt: daysAgo(120),
+  },
+  {
+    id: CLIENT_2.id,
+    name: CLIENT_2.name,
+    company: CLIENT_2.company,
+    email: 'contacto@andinaretail.pe',
+    phone: '+51 987 654 321',
+    city: 'Arequipa',
+    status: 'ACTIVE',
+    portalUsers: 0,
+    createdAt: daysAgo(20),
+  },
+  {
+    id: CLIENT_3.id,
+    name: CLIENT_3.name,
+    company: CLIENT_3.company,
+    email: 'hola@nexusconsultores.pe',
+    phone: null,
+    city: 'Lima',
+    status: 'ACTIVE',
+    portalUsers: 0,
+    createdAt: daysAgo(5),
+  },
+]
+
+function sameClientName(a: string | null | undefined, b: string | null | undefined) {
+  const left = a?.trim().toLowerCase()
+  const right = b?.trim().toLowerCase()
+  if (!left || !right) return false
+  return left === right || left.includes(right) || right.includes(left)
+}
+
+function clientNames(client: { name: string | null; company: string | null }) {
+  return [client.name, client.company]
 }
 
 export class InMemoryPortalRepository implements PortalRepository {
@@ -185,8 +322,90 @@ export class InMemoryPortalRepository implements PortalRepository {
   private projectList = [...seedProjects]
   private sequence = 4
 
-  async resolveScope(): Promise<PortalScope | null> {
-    return { ...fixtureScope }
+  // Los items del fixture se asocian a un cliente por nombre/company; los
+  // alcances sin ficha (cuentas admin) no ven datos de cliente en los
+  // endpoints personales.
+  private itemMatchesClient(
+    names: (string | null | undefined)[],
+    client: { name: string | null; company: string | null }
+  ) {
+    if (!client.name && !client.company) return false
+    return names.some((name) =>
+      clientNames(client).some((target) => sameClientName(name, target))
+    )
+  }
+
+  private requestsFor(scope: PortalScope) {
+    return this.requests.filter((request) =>
+      this.itemMatchesClient(
+        [request.clientName ?? CLIENT.name],
+        { name: scope.clientName, company: scope.clientCompany }
+      )
+    )
+  }
+
+  private projectsFor(scope: PortalScope) {
+    return this.projectList.filter((project) =>
+      this.itemMatchesClient(
+        [project.clientName],
+        { name: scope.clientName, company: scope.clientCompany }
+      )
+    )
+  }
+
+  private quotesFor(scope: PortalScope) {
+    return this.quoteList.filter((quote) =>
+      this.itemMatchesClient(
+        [quote.clientName, quote.clientCompany],
+        { name: scope.clientName, company: scope.clientCompany }
+      )
+    )
+  }
+
+  async resolveScope(userId: string): Promise<PortalScope | null> {
+    const user = await inMemoryAuthRepository.findById(userId)
+    const role = user?.role.key ?? 'cliente'
+
+    if (role === 'admin' || role === 'superadmin') {
+      return {
+        userId,
+        name: user?.name ?? 'Administrador',
+        email: user?.email ?? '',
+        phone: user?.phone ?? null,
+        company: user?.company ?? null,
+        clientId: null,
+        clientName: null,
+        clientCompany: null,
+        role,
+      }
+    }
+
+    // Si la cuenta está vinculada a una ficha de cliente del fixture, el
+    // portal le muestra los datos de ese cliente.
+    const linked = user?.clientId
+      ? adminClientsFixture.find((client) => client.id === user.clientId)
+      : undefined
+    if (linked) {
+      return {
+        userId,
+        name: user?.name ?? linked.name,
+        email: user?.email ?? '',
+        phone: user?.phone ?? null,
+        company: user?.company ?? linked.company,
+        clientId: linked.id,
+        clientName: linked.name,
+        clientCompany: linked.company,
+        role: 'cliente',
+      }
+    }
+
+    return {
+      ...fixtureScope,
+      userId,
+      name: user?.name ?? fixtureScope.name,
+      email: user?.email ?? fixtureScope.email,
+      role: 'cliente',
+    }
   }
 
   async me(scope: PortalScope): Promise<PortalMe> {
@@ -196,26 +415,31 @@ export class InMemoryPortalRepository implements PortalRepository {
         name: scope.name,
         email: scope.email,
         company: scope.company,
-        role: 'cliente',
+        role: scope.role,
       },
-      client: {
-        id: CLIENT.id,
-        name: CLIENT.name,
-        company: CLIENT.company,
-      },
+      client: scope.clientId
+        ? {
+            id: scope.clientId,
+            name: scope.clientName ?? scope.name,
+            company: scope.clientCompany,
+          }
+        : null,
     }
   }
 
   async summary(scope: PortalScope): Promise<PortalSummary> {
     const me = await this.me(scope)
-    const open = this.requests.filter((r) => r.status === 'NEW' || r.status === 'REVIEW').length
-    const attended = this.requests.filter((r) => r.status === 'ATTENDED').length
-    const discarded = this.requests.filter((r) => r.status === 'DISCARDED').length
-    const activeProjects = this.projectList.filter((p) => p.status !== 'ARCHIVED').length
-    const pendingQuotes = this.quoteList.filter((q) =>
+    const requests = this.requestsFor(scope)
+    const projects = this.projectsFor(scope)
+    const quotes = this.quotesFor(scope)
+    const open = requests.filter((r) => r.status === 'NEW' || r.status === 'REVIEW').length
+    const attended = requests.filter((r) => r.status === 'ATTENDED').length
+    const discarded = requests.filter((r) => r.status === 'DISCARDED').length
+    const activeProjects = projects.filter((p) => p.status !== 'ARCHIVED').length
+    const pendingQuotes = quotes.filter((q) =>
       ['NEW', 'REVIEW', 'SENT'].includes(q.status)
     ).length
-    const approvedQuotes = this.quoteList.filter((q) => q.status === 'APPROVED').length
+    const approvedQuotes = quotes.filter((q) => q.status === 'APPROVED').length
 
     return {
       client: me.client,
@@ -223,25 +447,27 @@ export class InMemoryPortalRepository implements PortalRepository {
         open,
         attended,
         discarded,
-        total: this.requests.length,
+        total: requests.length,
       },
-      projects: { active: activeProjects, total: this.projectList.length },
-      quotes: { pending: pendingQuotes, approved: approvedQuotes, total: this.quoteList.length },
-      recentRequests: [...this.requests]
+      projects: { active: activeProjects, total: projects.length },
+      quotes: { pending: pendingQuotes, approved: approvedQuotes, total: quotes.length },
+      recentRequests: [...requests]
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .slice(0, 5),
-      recentQuotes: [...this.quoteList]
+      recentQuotes: [...quotes]
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .slice(0, 5),
     }
   }
 
-  async listRequests() {
-    return [...this.requests].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  async listRequests(scope: PortalScope) {
+    return this.requestsFor(scope).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 
-  async findRequest(_scope: PortalScope, id: string) {
-    return this.requests.find((request) => request.id === id) ?? null
+  async findRequest(scope: PortalScope, id: string) {
+    return (
+      this.requestsFor(scope).find((request) => request.id === id) ?? null
+    )
   }
 
   async createRequest(
@@ -256,6 +482,7 @@ export class InMemoryPortalRepository implements PortalRepository {
       status: 'NEW',
       channel: 'WEB',
       categoria: input.categoria ?? '',
+      clientName: scope.clientName ?? undefined,
       replies: [],
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -265,22 +492,22 @@ export class InMemoryPortalRepository implements PortalRepository {
     return request
   }
 
-  async listProjects() {
-    return [...this.projectList].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  async listProjects(scope: PortalScope) {
+    return this.projectsFor(scope).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 
-  async listQuotes() {
-    return [...this.quoteList].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  async listQuotes(scope: PortalScope) {
+    return this.quotesFor(scope).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 
-  async findQuote(_scope: PortalScope, id: string) {
-    return this.quoteList.find((quote) => quote.id === id) ?? null
+  async findQuote(scope: PortalScope, id: string) {
+    return this.quotesFor(scope).find((quote) => quote.id === id) ?? null
   }
 
-  async listNotifications(): Promise<PortalNotification[]> {
+  async listNotifications(scope: PortalScope): Promise<PortalNotification[]> {
     const notifications: PortalNotification[] = []
 
-    for (const ticket of this.requests) {
+    for (const ticket of this.requestsFor(scope)) {
       for (const reply of ticket.replies ?? []) {
         notifications.push({
           id: `reply-${ticket.id}-${reply.at}`,
@@ -293,7 +520,7 @@ export class InMemoryPortalRepository implements PortalRepository {
       }
     }
 
-    for (const quote of this.quoteList) {
+    for (const quote of this.quotesFor(scope)) {
       if (quote.status !== 'APPROVED' && quote.status !== 'REJECTED') continue
       const at = quote.decidedAt ?? quote.updatedAt
       const approved = quote.status === 'APPROVED'
@@ -312,7 +539,7 @@ export class InMemoryPortalRepository implements PortalRepository {
     }
 
     const expiryLimit = Date.now() + 30 * 86_400_000
-    for (const project of this.projectList) {
+    for (const project of this.projectsFor(scope)) {
       if (!project.endDate || project.status === 'ARCHIVED') continue
       const end = new Date(project.endDate).getTime()
       if (end > expiryLimit) continue
@@ -331,6 +558,159 @@ export class InMemoryPortalRepository implements PortalRepository {
     }
 
     return notifications.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30)
+  }
+
+  // ─── Vista administrativa ──────────────────────────────────────────────────
+
+  private toAdminClient(
+    fixture: (typeof adminClientsFixture)[number]
+  ): PortalAdminClient {
+    const target = { name: fixture.name, company: fixture.company }
+    return {
+      id: fixture.id,
+      name: fixture.name,
+      company: fixture.company,
+      email: fixture.email,
+      phone: fixture.phone,
+      city: fixture.city,
+      status: fixture.status,
+      portalUsers: fixture.portalUsers,
+      counts: {
+        requests: this.requests.filter((request) =>
+          this.itemMatchesClient([request.clientName ?? CLIENT.name], target)
+        ).length,
+        quotes: this.quoteList.filter((quote) =>
+          this.itemMatchesClient([quote.clientName, quote.clientCompany], target)
+        ).length,
+        projects: this.projectList.filter((project) =>
+          this.itemMatchesClient([project.clientName], target)
+        ).length,
+      },
+      createdAt: fixture.createdAt,
+    }
+  }
+
+  async listAdminClients(): Promise<PortalAdminClient[]> {
+    return adminClientsFixture.map((client) => this.toAdminClient(client))
+  }
+
+  async getAdminClient(clientId: string): Promise<PortalAdminClientDetail | null> {
+    const fixture = adminClientsFixture.find((client) => client.id === clientId)
+    if (!fixture) return null
+
+    const scope: PortalScope = {
+      userId: '',
+      name: fixture.name,
+      email: fixture.email ?? '',
+      phone: fixture.phone,
+      company: fixture.company,
+      clientId: fixture.id,
+      clientName: fixture.name,
+      clientCompany: fixture.company,
+      role: 'cliente',
+    }
+
+    const [requests, quotes, projects] = await Promise.all([
+      this.listRequests(scope),
+      this.listQuotes(scope),
+      this.listProjects(scope),
+    ])
+
+    return {
+      client: this.toAdminClient(fixture),
+      requests,
+      quotes,
+      projects,
+    }
+  }
+
+  async adminOverview(): Promise<PortalAdminOverview> {
+    const users = await inMemoryAuthRepository.listUsers()
+    const countBy = <T extends { status: string }>(items: T[], statuses: string[]) =>
+      items.filter((item) => statuses.includes(item.status)).length
+
+    return {
+      clients: adminClientsFixture.length,
+      users: users.length,
+      requests: {
+        total: this.requests.length,
+        open: countBy(this.requests, ['NEW', 'REVIEW']),
+        attended: countBy(this.requests, ['ATTENDED']),
+        discarded: countBy(this.requests, ['DISCARDED']),
+      },
+      quotes: {
+        total: this.quoteList.length,
+        pending: countBy(this.quoteList, ['NEW', 'REVIEW', 'SENT']),
+        approved: countBy(this.quoteList, ['APPROVED']),
+      },
+      projects: {
+        total: this.projectList.length,
+        active: this.projectList.filter((p) => p.status !== 'ARCHIVED').length,
+      },
+    }
+  }
+
+  private toAdminUser(user: AuthUserRecord): PortalAdminUser {
+    const client = user.clientId
+      ? adminClientsFixture.find((item) => item.id === user.clientId)
+      : undefined
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role.key,
+      roleName: user.role.name,
+      status: user.status,
+      company: user.company,
+      phone: user.phone,
+      clientId: user.clientId ?? null,
+      clientName: client?.name ?? null,
+      lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
+      createdAt: user.createdAt.toISOString(),
+    }
+  }
+
+  async listAdminUsers(): Promise<PortalAdminUser[]> {
+    const users = await inMemoryAuthRepository.listUsers()
+    return users
+      .map((user) => this.toAdminUser(user))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }
+
+  async createAdminUser(input: PortalAdminUserInput): Promise<PortalAdminUser> {
+    const role = await inMemoryAuthRepository.findRoleByKey(input.roleKey)
+    if (!role) throw new Error(`Rol no válido: ${input.roleKey}`)
+
+    const client = input.clientId
+      ? adminClientsFixture.find((item) => item.id === input.clientId)
+      : undefined
+    if (input.clientId && !client) {
+      throw new Error('El cliente seleccionado no existe.')
+    }
+
+    const user = await inMemoryAuthRepository.createUser({
+      name: input.name.trim(),
+      email: input.email.trim(),
+      passwordHash: await hashPassword(input.password),
+      roleId: role.id,
+      phone: input.phone?.trim() || null,
+      company: input.company?.trim() || client?.company || null,
+      clientId: input.clientId ?? null,
+    })
+
+    return this.toAdminUser(user)
+  }
+
+  async adminRequests(): Promise<PortalRequest[]> {
+    return [...this.requests].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }
+
+  async adminQuotes(): Promise<PortalQuote[]> {
+    return [...this.quoteList].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }
+
+  async adminProjects(): Promise<PortalProject[]> {
+    return [...this.projectList].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 }
 

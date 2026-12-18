@@ -52,6 +52,7 @@ function demoUser(overrides: {
   permissions: string[]
   phone?: string | null
   company?: string | null
+  clientId?: string | null
 }): AuthUserRecord {
   const createdAt = new Date('2026-01-05T08:00:00.000Z')
   return {
@@ -61,6 +62,7 @@ function demoUser(overrides: {
     passwordHash: '',
     phone: overrides.phone ?? null,
     company: overrides.company ?? null,
+    clientId: overrides.clientId ?? null,
     status: 'ACTIVE',
     lastLoginAt: null,
     createdAt,
@@ -170,6 +172,11 @@ export class InMemoryAuthRepository implements AuthRepository {
     return this.roles.get(key) ?? null
   }
 
+  async listUsers(): Promise<AuthUserRecord[]> {
+    await this.ensureLoaded()
+    return [...this.users.values()]
+  }
+
   async createUser(input: CreateAuthUserInput): Promise<AuthUserRecord> {
     await this.ensureLoaded()
     const email = input.email.toLowerCase()
@@ -186,6 +193,7 @@ export class InMemoryAuthRepository implements AuthRepository {
       permissions: role?.key === 'superadmin' ? ALL_PERMISSION_KEYS : VIEW_ONLY_PERMISSION_KEYS,
       phone: input.phone ?? null,
       company: input.company ?? null,
+      clientId: input.clientId ?? null,
     })
     user.passwordHash = input.passwordHash
 
@@ -216,3 +224,7 @@ export class InMemoryAuthRepository implements AuthRepository {
     user.updatedAt = new Date()
   }
 }
+
+// Instancia compartida: el portal en modo demo la usa para resolver el rol de
+// cada cuenta (cliente vs. administración) al construir su alcance.
+export const inMemoryAuthRepository = new InMemoryAuthRepository()

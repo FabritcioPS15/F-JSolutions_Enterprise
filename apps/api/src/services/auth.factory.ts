@@ -1,5 +1,9 @@
 import { env } from '../config/env'
-import { InMemoryAuthRepository, DEMO_EMAIL, DEMO_PASSWORD } from '../repositories/in-memory-auth.repository'
+import {
+  DEMO_EMAIL,
+  DEMO_PASSWORD,
+  inMemoryAuthRepository,
+} from '../repositories/in-memory-auth.repository'
 import { InMemoryTwoFactorRepository } from '../repositories/in-memory-two-factor.repository'
 import { prismaAuthRepository } from '../repositories/prisma-auth.repository'
 import { prismaTwoFactorRepository } from '../repositories/prisma-two-factor.repository'
@@ -11,7 +15,7 @@ import { EmailService } from './email.service'
 // repositorios de Prisma, así que este modo no puede activarse fuera de local.
 export const usingInMemoryAuth = env.NODE_ENV === 'development' && env.DATABASE_URL.length === 0
 
-const authRepository = usingInMemoryAuth ? new InMemoryAuthRepository() : prismaAuthRepository
+const authRepository = usingInMemoryAuth ? inMemoryAuthRepository : prismaAuthRepository
 const twoFactorRepository = usingInMemoryAuth
   ? new InMemoryTwoFactorRepository()
   : prismaTwoFactorRepository

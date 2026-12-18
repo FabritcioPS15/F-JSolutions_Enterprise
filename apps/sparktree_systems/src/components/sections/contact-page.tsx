@@ -10,11 +10,11 @@ import {
   HelpCircle,
   Mail,
   MapPin,
-  MessageCircle,
   MonitorCog,
   Phone,
   Send,
 } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EditorialHero } from '@/components/heroes'
 import { HeroAction } from '@/components/heroes/hero-primitives'
@@ -149,7 +149,7 @@ export function ContactPage() {
                     className="group flex items-center gap-2.5 text-xs font-semibold text-foreground/85 transition hover:text-blue-ink"
                   >
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-card text-blue-ink shadow-sm">
-                      <MessageCircle aria-hidden="true" className="size-3.5" />
+                      <FaWhatsapp aria-hidden="true" className="size-3.5" />
                     </span>
                     WhatsApp comercial
                     <ArrowUpRight

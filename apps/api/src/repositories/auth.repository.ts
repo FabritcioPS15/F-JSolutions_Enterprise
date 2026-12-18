@@ -14,6 +14,7 @@ export type AuthUserRecord = {
   passwordHash: string
   phone: string | null
   company: string | null
+  clientId?: string | null
   status: AuthUserStatus
   lastLoginAt: Date | null
   createdAt: Date
@@ -43,6 +44,7 @@ export type CreateAuthUserInput = {
   passwordHash: string
   phone?: string | null
   company?: string | null
+  clientId?: string | null
   roleId: string
 }
 

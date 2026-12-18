@@ -55,7 +55,11 @@ export async function POST(request: NextRequest) {
     const payload = data?.data
 
     if (response.ok && payload?.tokens) {
-      if (payload.user?.role !== 'cliente') {
+      // El portal admite cuentas de cliente y de administración (admin /
+      // superadmin), que además pueden revisar la información de todos los
+      // clientes desde la sección /portal/admin.
+      const role = payload.user?.role
+      if (role !== 'cliente' && role !== 'admin' && role !== 'superadmin') {
         return NextResponse.json(
           {
             success: false,

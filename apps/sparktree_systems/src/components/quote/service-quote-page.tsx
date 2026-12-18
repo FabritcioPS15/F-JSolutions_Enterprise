@@ -18,7 +18,6 @@ import {
   LayoutGrid,
   ListChecks,
   Loader2,
-  MessageCircle,
   Minus,
   Network,
   PackageCheck,
@@ -34,6 +33,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { ServiceCategoryIcon } from '@/components/quote/service-category-icon'
@@ -616,7 +616,7 @@ export function ServiceQuotePage({
                         rel="noreferrer"
                         className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-[#0B2236] transition hover:bg-[#1FBE5B]"
                       >
-                        <MessageCircle aria-hidden="true" className="size-4" />
+                        <FaWhatsapp aria-hidden="true" className="size-4" />
                         Continuar por WhatsApp
                       </a>
                       <a href={`tel:${EMPRESA.telefono.replace(/\s/g, '')}`} className={secondaryButtonClass}>
@@ -1304,7 +1304,7 @@ export function ServiceQuotePage({
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-muted-foreground transition hover:text-blue-ink"
                     >
-                      <MessageCircle aria-hidden="true" className="size-3.5 text-blue-ink" />
+                      <FaWhatsapp aria-hidden="true" className="size-3.5 text-blue-ink" />
                       WhatsApp directo
                     </a>
                   </div>

@@ -1,4 +1,8 @@
 import type {
+  PortalAdminClient,
+  PortalAdminClientDetail,
+  PortalAdminOverview,
+  PortalAdminUser,
   PortalMe,
   PortalNotification,
   PortalProject,
@@ -78,6 +82,53 @@ export function getPortalQuote(id: string) {
 
 export function getPortalNotifications() {
   return request<PortalNotification[]>('/notifications')
+}
+
+// ─── Administración (roles admin/superadmin) ──────────────────────────────────
+
+export function getPortalAdminClients() {
+  return request<PortalAdminClient[]>('/admin/clients')
+}
+
+export function getPortalAdminClient(clientId: string) {
+  return request<PortalAdminClientDetail>(
+    `/admin/clients/${encodeURIComponent(clientId)}`
+  )
+}
+
+export function getPortalAdminOverview() {
+  return request<PortalAdminOverview>('/admin/overview')
+}
+
+export function getPortalAdminUsers() {
+  return request<PortalAdminUser[]>('/admin/users')
+}
+
+export function createPortalAdminUser(input: {
+  name: string
+  email: string
+  password: string
+  roleKey: 'cliente' | 'admin' | 'superadmin'
+  clientId?: string | null
+  phone?: string | null
+  company?: string | null
+}) {
+  return request<PortalAdminUser>('/admin/users', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  })
+}
+
+export function getPortalAdminRequests() {
+  return request<PortalRequest[]>('/admin/requests')
+}
+
+export function getPortalAdminQuotes() {
+  return request<PortalQuote[]>('/admin/quotes')
+}
+
+export function getPortalAdminProjects() {
+  return request<PortalProject[]>('/admin/projects')
 }
 
 // ─── Utilidades de presentación ───────────────────────────────────────────────

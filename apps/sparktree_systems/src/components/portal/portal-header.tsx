@@ -16,6 +16,7 @@ import {
   Menu,
   Phone,
   Server,
+  ShieldCheck,
   ShoppingCart,
   Ticket,
   UserRound,
@@ -76,16 +77,26 @@ const links = [
   },
 ]
 
+const adminLink = {
+  href: '/portal/admin',
+  label: 'Administración',
+  icon: ShieldCheck,
+  exact: false,
+  desc: 'Clientes y su información en el portal',
+}
+
 export function PortalHeader({
   userName,
   accountName,
   userEmail,
   isCompany = false,
+  isStaff = false,
 }: {
   userName: string
   accountName: string
   userEmail: string
   isCompany?: boolean
+  isStaff?: boolean
 }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -95,6 +106,7 @@ export function PortalHeader({
   const userMenuRef = useRef<HTMLDivElement>(null)
 
   const AccountIcon = isCompany ? Building2 : UserRound
+  const navLinks = isStaff ? [...links, adminLink] : links
 
   const initials = accountName
     .split(/\s+/)
@@ -157,7 +169,7 @@ export function PortalHeader({
           className="h-[3px] w-full bg-gradient-to-r from-[#1769AA] via-[#14B8A6] to-[#00B8D9]"
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-6">
+        <div className="relative mx-auto flex h-14 max-w-7xl items-center gap-3 px-3 sm:h-16 sm:gap-6 sm:px-6">
           <Link
             href="/portal"
             className="flex shrink-0 items-center gap-3 text-white"
@@ -174,32 +186,6 @@ export function PortalHeader({
               Portal de clientes
             </span>
           </Link>
-
-          {/* Navegación escritorio (centrada) */}
-          <nav
-            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 md:flex"
-            aria-label="Navegación del portal"
-          >
-            {links.map(({ href, label, icon: Icon, exact }) => {
-              const active = isActive(href, exact)
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    active
-                      ? 'bg-white/14 text-white ring-1 ring-white/15 shadow-xs'
-                      : 'text-white/75 hover:bg-white/[0.08] hover:text-white'
-                  )}
-                >
-                  <Icon className={cn('size-4 shrink-0', active && 'text-[#5EEAD4]')} />
-                  {label}
-                </Link>
-              )
-            })}
-          </nav>
 
           {/* Cuenta y menú desplegable (escritorio) */}
           <div ref={userMenuRef} className="relative ml-auto hidden items-center gap-2 md:flex">
@@ -237,7 +223,7 @@ export function PortalHeader({
                     <div className="flex items-center gap-1.5">
                       <p className="truncate text-xs font-bold text-foreground">{accountName}</p>
                       <span className="shrink-0 rounded-full bg-primary/10 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-primary">
-                        {isCompany ? 'Empresa' : 'Cliente'}
+                        {isStaff ? 'Admin' : isCompany ? 'Empresa' : 'Cliente'}
                       </span>
                     </div>
                     {userEmail && (
@@ -335,7 +321,7 @@ export function PortalHeader({
             </div>
 
             <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Navegación móvil">
-              {links.map(({ href, label, icon: Icon, exact, desc }) => {
+              {navLinks.map(({ href, label, icon: Icon, exact, desc }) => {
                 const active = isActive(href, exact)
                 return (
                   <Link
