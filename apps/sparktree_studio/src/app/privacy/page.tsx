@@ -1,10 +1,24 @@
-'use client';
+import type { Metadata } from 'next';
+import { StudioView } from '@/app/studio-view';
 
-import React from 'react';
-import Privacy from '@/views/privacy';
-import { useStudioNav } from '@/app/navigation-context';
+export const metadata: Metadata = {
+  title: "Política de Privacidad",
+  description: "Política de privacidad y tratamiento de datos personales de SparkTree Studio.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Política de Privacidad",
+    description: "Política de privacidad y tratamiento de datos personales de SparkTree Studio.",
+    url: "/privacy",
+    type: "website",
+    locale: 'es_PE',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Política de Privacidad",
+    description: "Política de privacidad y tratamiento de datos personales de SparkTree Studio.",
+  },
+};
 
 export default function Page() {
-  const { onNavigate } = useStudioNav();
-  return <Privacy onNavigate={onNavigate} />;
+  return <StudioView view="privacy" />;
 }

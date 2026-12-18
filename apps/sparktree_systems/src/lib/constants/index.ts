@@ -1,6 +1,6 @@
 // ─── Empresa ───────────────────────────────────────────────────────────────────
 export const EMPRESA = {
-  nombre: 'F&J Systems S.A.C.',
+  nombre: 'FJ SYSTEMS S.A.C.',
   nombreComercial: 'BYR TECHNOLOGIES',
   tagline: 'Tecnologia que mueve tu empresa',
   ruc: '20616923782',

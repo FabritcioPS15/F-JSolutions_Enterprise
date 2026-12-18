@@ -1,10 +1,12 @@
-'use client';
+import type { Metadata } from 'next';
+import { StudioView } from '@/app/studio-view';
 
-import React from 'react';
-import BlogPost from '@/views/blog/Post';
-import { useStudioNav } from '@/app/navigation-context';
+export const metadata: Metadata = {
+  title: "Artículo del Blog",
+  description: "Artículo sobre marketing digital, diseño web, SEO e IA en SparkTree Studio.",
+};
 
-export default function Page(props: { params: Promise<any> }) {
-  const { onNavigate } = useStudioNav();
-  const params = React.use(props.params); return <BlogPost slug={params.slug} onBack={() => onNavigate('/blog')} />;
+export default async function Page(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  return <StudioView view="blog-slug" slug={params.slug} />;
 }

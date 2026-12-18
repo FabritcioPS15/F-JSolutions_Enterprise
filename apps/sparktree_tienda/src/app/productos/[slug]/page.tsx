@@ -13,6 +13,7 @@ import { ProductCard } from '@/components/product-card'
 import { AddToQuoteButton } from '@/components/add-to-quote'
 import { findProductBySlug, products } from '@/lib/catalog'
 import { formatPrice } from '@/lib/catalog-query'
+import { productSchema, storeBreadcrumbSchema } from '@/lib/structured-data'
 
 const availabilityLabels = {
   available: 'Disponible',
@@ -31,11 +32,30 @@ type PageProps = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const product = findProductBySlug(slug)
-  if (!product) return { title: 'Producto no encontrado | SparkTree Store' }
+  if (!product) return { title: 'Producto no encontrado' }
 
+  const image = product.images?.[0] ?? product.image
   return {
-    title: `${product.name} | SparkTree Store`,
+    title: `${product.name} — ${product.brand}`,
     description: product.description,
+    keywords: [product.name, product.brand, product.category, product.sku ?? '', 'comprar en lima peru'].filter(Boolean),
+    alternates: {
+      canonical: `/productos/${product.slug}`,
+    },
+    openGraph: {
+      title: `${product.name} | SparkTree Store`,
+      description: product.description,
+      url: `/productos/${product.slug}`,
+      type: 'website',
+      locale: 'es_PE',
+      images: image ? [{ url: image, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} | SparkTree Store`,
+      description: product.description,
+      images: image ? [image] : undefined,
+    },
   }
 }
 
@@ -54,8 +74,21 @@ export default async function StoreProductPage({ params }: PageProps) {
     `Hola SparkTree Group, quiero cotizar: ${product.name}${product.sku ? ` (SKU ${product.sku})` : ''}.`
   )
 
+  const schema = [
+    productSchema(product),
+    storeBreadcrumbSchema([
+      { name: 'Inicio', path: '/' },
+      { name: 'Productos', path: '/productos' },
+      { name: product.name, path: `/productos/${product.slug}` },
+    ]),
+  ]
+
   return (
     <main className="mx-auto w-full max-w-[1280px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <nav
         aria-label="Ruta de navegación"
         className="flex items-center gap-2 text-[11px] font-semibold text-muted-foreground"

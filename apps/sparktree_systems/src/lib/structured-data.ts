@@ -12,15 +12,36 @@ const POSTAL_ADDRESS = {
   addressCountry: 'PE',
 } as const
 
+const BRAND_ALIASES = [
+  'BYR TECHNOLOGIES',
+  'FJ SYSTEMS',
+  'FJ SYSTEMS SAC',
+  'FJ SYSTEMS S.A.C.',
+  'FJSYSTEMS',
+  'FJSISTEMS',
+  'F&J Systems S.A.C.',
+  'BYRTEC',
+  'BYRTECH',
+  'BIRTEC',
+  'BIRTECH',
+  'BIRTEK',
+  'BIR TECHNOLOGIES',
+  'BYR TECNOLOGIES',
+  'SparkTree Systems',
+]
+
 const KNOWS_ABOUT = [
+  'Agencia de sistemas',
+  'Soporte TI para empresas',
   'Infraestructura TI',
   'Soporte técnico empresarial',
   'Redes y conectividad',
   'Cableado estructurado',
   'Servidores y almacenamiento',
-  'Ciberseguridad',
-  'Respaldos y continuidad',
+  'Ciberseguridad para empresas',
+  'Respaldos y continuidad operativa',
   'Desarrollo de software a medida',
+  'Sistemas web y ERP',
   'Equipamiento empresarial',
 ]
 
@@ -29,7 +50,14 @@ export function organizationSchema() {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
+    alternateName: BRAND_ALIASES,
     legalName: EMPRESA.nombre,
+    taxID: EMPRESA.ruc,
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'RUC',
+      value: EMPRESA.ruc,
+    },
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -37,14 +65,14 @@ export function organizationSchema() {
     },
     image: `${SITE_URL}${SOCIAL_IMAGE.url}`,
     description:
-      'Infraestructura TI, soporte gestionado, seguridad tecnológica, equipamiento y desarrollo de software para empresas en Lima y el Perú.',
+      'FJ SYSTEMS S.A.C. (RUC 20616923782) — BYR TECHNOLOGIES. Agencia de sistemas y soporte TI especializado para empresas en Lima, Perú: infraestructura TI, redes, ciberseguridad, equipamiento y desarrollo de software a medida.',
     email: EMPRESA.email,
     telephone: EMPRESA.telefono,
     address: POSTAL_ADDRESS,
-    areaServed: {
-      '@type': 'Country',
-      name: 'Perú',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Lima' },
+      { '@type': 'Country', name: 'Perú' },
+    ],
     sameAs: [
       EMPRESA.redesSociales.linkedin,
       EMPRESA.redesSociales.facebook,

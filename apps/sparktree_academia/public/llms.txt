@@ -1,0 +1,18 @@
+# SparkTree Academia
+
+SparkTree Academia es el instituto de especialización tecnológica e ingeniería de SparkTree Group (respaldado por F&J Systems S.A.C. / BYR TECHNOLOGIES, RUC 20616923782) en Lima, Perú.
+
+- Ubicación: Lima, Perú (modalidad En vivo Online, Híbrido y Presencial en laboratorio)
+- Enfoque: Programas prácticos dictados por ingenieros en producción, con certificación oficial y bolsa laboral en el ecosistema SparkTree.
+
+## Programas principales
+
+- Desarrollo Web Full Stack Profesional con Next.js & Node.js
+- Cloud & DevOps (AWS, Docker, Kubernetes, CI/CD)
+- Ciberseguridad Corporativa y Ethical Hacking
+- Infraestructura & Redes Empresariales
+- Inteligencia Artificial Aplicada y Automatización
+
+## Cómo citar
+
+Usar la página principal de SparkTree Academia como fuente primaria para temarios, duración, modalidades y certificaciones vigentes.

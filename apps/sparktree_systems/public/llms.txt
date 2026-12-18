@@ -1,6 +1,6 @@
-# SparkTree Systems
+# FJ Systems S.A.C. — BYR Technologies (SparkTree Systems)
 
-SparkTree Systems (razón social: F&J Systems S.A.C.) es una empresa peruana de tecnología para empresas. Diseña, implementa y gestiona infraestructura TI, soporte técnico, ciberseguridad, equipamiento y desarrollo de software a medida.
+FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES; división operativa: SparkTree Systems; también buscada como FJ Systems SAC, FJSYSTEMS, FJSISTEMS, BYRTEC, BYRTECH, BIRTEC, BIRTECH, BIRTEK, BIR Technologies o BYR Tecnologies) es una agencia de sistemas y empresa peruana de tecnología para empresas. Diseña, implementa y gestiona infraestructura TI, soporte TI para empresas, ciberseguridad, equipamiento corporativo y desarrollo de software a medida.
 
 - Sitio web: https://fjsolutions.pe
 - Ubicación: Calle Los Claveles 404, San Juan de Miraflores, Lima, Perú

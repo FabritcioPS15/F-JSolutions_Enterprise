@@ -1,10 +1,12 @@
-'use client';
+import type { Metadata } from 'next';
+import { StudioView } from '@/app/studio-view';
 
-import React from 'react';
-import ProjectDetail from '@/views/portfolio/ProjectDetail';
-import { useStudioNav } from '@/app/navigation-context';
+export const metadata: Metadata = {
+  title: "Detalle de Proyecto",
+  description: "Caso de éxito y resultados del proyecto desarrollado por SparkTree Studio.",
+};
 
-export default function Page(props: { params: Promise<any> }) {
-  const { onNavigate } = useStudioNav();
-  const params = React.use(props.params); return <ProjectDetail projectId={params.projectId} onNavigate={onNavigate} />;
+export default async function Page(props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params;
+  return <StudioView view="portfolio-detail" projectId={params.projectId} />;
 }

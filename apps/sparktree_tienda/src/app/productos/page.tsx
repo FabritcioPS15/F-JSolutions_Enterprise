@@ -3,9 +3,20 @@ import { Suspense } from 'react'
 import { CatalogPage } from '@/components/catalog-page'
 
 export const metadata: Metadata = {
-  title: 'SparkTree Store | Tienda de equipos TI',
+  title: 'Catálogo de Hardware y Equipos TI',
   description:
-    'Laptops, servidores, componentes, redes, impresoras y accesorios con garantía corporativa.',
+    'Laptops, servidores, componentes, redes Cisco/MikroTik, impresoras y accesorios con garantía corporativa en Lima y Perú.',
+  alternates: {
+    canonical: '/productos',
+  },
+  openGraph: {
+    title: 'Catálogo de Hardware y Equipos TI | SparkTree Store',
+    description:
+      'Explora laptops, servidores, almacenamiento, redes e infraestructura TI con cotización inmediata.',
+    url: '/productos',
+    type: 'website',
+    locale: 'es_PE',
+  },
 }
 
 function CatalogFallback() {
