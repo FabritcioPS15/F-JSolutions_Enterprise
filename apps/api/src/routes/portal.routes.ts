@@ -18,9 +18,34 @@ import {
   listQuotes,
   listRequests,
 } from '../controllers/portal.controller'
+import {
+  createAdminAsset,
+  createAdminAssetNote,
+  createAdminWifiNetwork,
+  deleteAdminAsset,
+  deleteAdminAssetNote,
+  deleteAdminWifiNetwork,
+  findAdminAsset,
+  findAsset,
+  listAdminClientAssets,
+  listAssets,
+  replaceAdminAssetPorts,
+  revealWifiPassword,
+  updateAdminAsset,
+  updateAdminWifiNetwork,
+} from '../controllers/portal-asset.controller'
 import { authenticate, requireRole } from '../middleware/auth'
 import { validate } from '../middleware/validate'
-import { portalAdminUserSchema, portalTicketSchema } from '../models/portal.model'
+import {
+  portalAdminUserSchema,
+  portalAssetCreateSchema,
+  portalAssetNoteCreateSchema,
+  portalAssetPortsSchema,
+  portalAssetUpdateSchema,
+  portalTicketSchema,
+  portalWifiCreateSchema,
+  portalWifiUpdateSchema,
+} from '../models/portal.model'
 
 const router = Router()
 
@@ -46,6 +71,44 @@ router.get('/admin/requests', staff, listAdminRequests)
 router.get('/admin/quotes', staff, listAdminQuotes)
 router.get('/admin/projects', staff, listAdminProjects)
 
+// Activos e infraestructura (admin)
+router.get('/admin/clients/:clientId/assets', staff, listAdminClientAssets)
+router.post(
+  '/admin/clients/:clientId/assets',
+  staff,
+  validate(portalAssetCreateSchema),
+  createAdminAsset
+)
+router.get('/admin/assets/:id', staff, findAdminAsset)
+router.patch('/admin/assets/:id', staff, validate(portalAssetUpdateSchema), updateAdminAsset)
+router.delete('/admin/assets/:id', staff, deleteAdminAsset)
+router.put(
+  '/admin/assets/:id/ports',
+  staff,
+  validate(portalAssetPortsSchema),
+  replaceAdminAssetPorts
+)
+router.post(
+  '/admin/assets/:id/wifi-networks',
+  staff,
+  validate(portalWifiCreateSchema),
+  createAdminWifiNetwork
+)
+router.patch(
+  '/admin/wifi-networks/:id',
+  staff,
+  validate(portalWifiUpdateSchema),
+  updateAdminWifiNetwork
+)
+router.delete('/admin/wifi-networks/:id', staff, deleteAdminWifiNetwork)
+router.post(
+  '/admin/assets/:id/notes',
+  staff,
+  validate(portalAssetNoteCreateSchema),
+  createAdminAssetNote
+)
+router.delete('/admin/asset-notes/:id', staff, deleteAdminAssetNote)
+
 router.get('/summary', cliente, getSummary)
 router.get('/requests', cliente, listRequests)
 router.post('/requests', cliente, validate(portalTicketSchema), createRequest)
@@ -54,5 +117,10 @@ router.get('/projects', cliente, listProjects)
 router.get('/quotes', cliente, listQuotes)
 router.get('/quotes/:id', cliente, findQuote)
 router.get('/notifications', cliente, listNotifications)
+
+// Activos e infraestructura (cliente)
+router.get('/assets', cliente, listAssets)
+router.get('/assets/:id', cliente, findAsset)
+router.post('/wifi-networks/:id/reveal', portalUser, revealWifiPassword)
 
 export default router

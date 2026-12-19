@@ -128,8 +128,8 @@ export function OpsConsoleVisual() {
                 </span>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[8px] font-bold ${row.tone === 'green'
-                      ? 'bg-tint-green text-success'
-                      : 'bg-tint-blue text-blue-ink'
+                    ? 'bg-tint-green text-success'
+                    : 'bg-tint-blue text-blue-ink'
                     }`}
                 >
                   {row.status}
@@ -352,10 +352,10 @@ export function SupportVisual() {
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[7.5px] font-bold ${ticket.state === 'Resuelto'
-                      ? 'bg-tint-green text-success'
-                      : ticket.state === 'En curso'
-                        ? 'bg-tint-blue text-blue-ink'
-                        : 'bg-tint-amber text-warning-ink'
+                    ? 'bg-tint-green text-success'
+                    : ticket.state === 'En curso'
+                      ? 'bg-tint-blue text-blue-ink'
+                      : 'bg-tint-amber text-warning-ink'
                     }`}
                 >
                   {ticket.state}
@@ -490,8 +490,8 @@ export function SoftwareVisual() {
                   <div key={step.label} className="flex min-w-0 flex-1 items-center gap-1">
                     <div
                       className={`flex min-w-0 flex-1 items-center gap-1 rounded-md border px-1.5 py-1 ${step.done
-                          ? 'border-blue-ink/25 bg-muted text-blue-ink'
-                          : 'border-border bg-muted text-muted-foreground'
+                        ? 'border-blue-ink/25 bg-muted text-blue-ink'
+                        : 'border-border bg-muted text-muted-foreground'
                         }`}
                     >
                       <span

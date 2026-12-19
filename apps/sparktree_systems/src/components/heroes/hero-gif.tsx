@@ -20,6 +20,7 @@ export function HeroGifVisual({ src, alt, label = 'En acción' }: HeroGifVisualP
         <img
           src={src}
           alt={alt}
+          decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
         <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#08192A]/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/90 backdrop-blur">

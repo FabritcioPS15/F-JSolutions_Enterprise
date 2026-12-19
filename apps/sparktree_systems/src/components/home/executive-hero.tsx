@@ -18,7 +18,6 @@ import {
   ShieldCheck,
   Store,
   Ticket,
-  Wifi,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -31,12 +30,6 @@ const TRUST_ITEMS = [
   'Implementación por fases validadas',
   'Documentación técnica completa',
   'Garantía y soporte continuo',
-]
-
-const operationRows = [
-  { icon: Server, label: 'Servidores', detail: 'Nodos y respaldos', state: 'Operativo' },
-  { icon: Wifi, label: 'Redes', detail: 'Wi-Fi y switches', state: 'Monitoreado' },
-  { icon: Headset, label: 'Soporte', detail: 'Mesa de ayuda', state: 'En línea' },
 ]
 
 type HeroSlide = {
@@ -167,44 +160,6 @@ function TypingText({ texts }: { texts: string[] }) {
   )
 }
 
-function RotatingStatus() {
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((current) => (current + 1) % operationRows.length)
-    }, 3200)
-    return () => clearInterval(timer)
-  }, [])
-
-  const row = operationRows[index]
-  const Icon = row.icon
-
-  return (
-    <div
-      key={index}
-      className="mx-auto flex w-full max-w-md animate-in fade-in slide-in-from-bottom-2 duration-500 items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#0A1C2E]/65 px-4 py-3 backdrop-blur-md"
-    >
-      <div className="flex min-w-0 items-center gap-2.5">
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#1769AA]/30 text-[#75D7E8]">
-          <Icon aria-hidden="true" className="size-4.5" />
-        </span>
-        <div className="min-w-0">
-          <p className="truncate text-xs font-semibold text-white">{row.label}</p>
-          <p className="truncate text-[11px] text-[#9FB3C8]">{row.detail}</p>
-        </div>
-      </div>
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
-        <span className="relative flex size-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
-        </span>
-        {row.state}
-      </span>
-    </div>
-  )
-}
-
 function BrowserMockup() {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0D2438]/95 shadow-[0_40px_90px_-40px_rgba(2,12,27,0.95)] backdrop-blur">
@@ -233,9 +188,8 @@ function BrowserMockup() {
               className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]"
             >
               <div
-                className={`h-10 ${
-                  ['bg-gradient-to-br from-[#1769AA]/60 to-[#00B8D9]/40', 'bg-gradient-to-br from-[#0E7490]/60 to-[#75D7E8]/40', 'bg-gradient-to-br from-[#14B8A6]/50 to-[#0F766E]/50', 'bg-gradient-to-br from-[#075985]/60 to-[#38BDF8]/40'][i]
-                }`}
+                className={`h-10 ${['bg-gradient-to-br from-[#1769AA]/60 to-[#00B8D9]/40', 'bg-gradient-to-br from-[#0E7490]/60 to-[#75D7E8]/40', 'bg-gradient-to-br from-[#14B8A6]/50 to-[#0F766E]/50', 'bg-gradient-to-br from-[#075985]/60 to-[#38BDF8]/40'][i]
+                  }`}
               />
               <div className="space-y-1.5 p-2">
                 <div className="h-1.5 w-4/5 rounded-full bg-white/20" />
@@ -321,8 +275,8 @@ function SystemMockup({ title, subtitle }: { title: string; subtitle: string }) 
 
 export function ExecutiveHero() {
   const [slideIndex, setSlideIndex] = useState(0)
-  const slide = slides[slideIndex]
-  const SlideIcon = slide.icon
+  const activeIndex = slideIndex % slides.length
+  const slide = slides[activeIndex]
 
   const goTo = useCallback((index: number) => {
     setSlideIndex((index + slides.length) % slides.length)
@@ -354,13 +308,8 @@ export function ExecutiveHero() {
       <div className={`${CONTAINER} flex flex-1 flex-col justify-center py-6 sm:py-8 lg:py-10`}>
         <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
           <div className="max-w-[660px]">
-            <div key={slideIndex} className="animate-in fade-in slide-in-from-bottom-3 duration-500">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#00B8D9]/30 bg-[#00B8D9]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#75D7E8]">
-                <SlideIcon className="size-3.5" />
-                {slide.category}
-              </p>
-
-              <h1 className="mt-4 max-w-[18ch] text-balance font-heading text-[clamp(1.85rem,1.2rem+3.1vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white">
+            <div key={activeIndex} className="animate-in fade-in slide-in-from-bottom-3 duration-500">
+              <h1 className="max-w-[18ch] text-balance font-heading text-[clamp(1.85rem,1.2rem+3.1vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white">
                 Impulsamos tu empresa con{' '}
                 <span className="bg-gradient-to-r from-[#75D7E8] via-[#38CBE4] to-[#00B8D9] bg-clip-text text-transparent">
                   {slide.phrase}
@@ -371,17 +320,17 @@ export function ExecutiveHero() {
                 {slide.description}
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/contacto"
-                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(0,184,217,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none sm:w-auto"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(0,184,217,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none"
                 >
                   Solicitar asesoría
                   <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href={slide.href}
-                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-6 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none sm:w-auto"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-6 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none"
                 >
                   {slide.cta}
                   <ArrowUpRight aria-hidden="true" className="size-4 text-[#75D7E8] transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -402,12 +351,12 @@ export function ExecutiveHero() {
                     key={item.category}
                     type="button"
                     role="tab"
-                    aria-selected={index === slideIndex}
+                    aria-selected={index === activeIndex}
                     aria-label={`Ver ${item.category}`}
                     onClick={() => goTo(index)}
                     className={cn(
                       'h-1.5 rounded-full transition-all duration-300',
-                      index === slideIndex ? 'w-7 bg-[#00B8D9]' : 'w-3 bg-white/25 hover:bg-white/45'
+                      index === activeIndex ? 'w-7 bg-[#00B8D9]' : 'w-3 bg-white/25 hover:bg-white/45'
                     )}
                   />
                 ))}
@@ -415,7 +364,7 @@ export function ExecutiveHero() {
               <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => goTo(slideIndex - 1)}
+                  onClick={() => goTo(activeIndex - 1)}
                   aria-label="Anterior"
                   className="grid size-8 place-items-center rounded-lg border border-white/15 text-white/70 transition-colors hover:border-white/35 hover:text-white"
                 >
@@ -423,7 +372,7 @@ export function ExecutiveHero() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => goTo(slideIndex + 1)}
+                  onClick={() => goTo(activeIndex + 1)}
                   aria-label="Siguiente"
                   className="grid size-8 place-items-center rounded-lg border border-white/15 text-white/70 transition-colors hover:border-white/35 hover:text-white"
                 >
@@ -431,7 +380,7 @@ export function ExecutiveHero() {
                 </button>
               </div>
               <span className="text-[11px] font-semibold tabular-nums text-[#8FA6BA]">
-                {String(slideIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                {String(activeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
             </div>
           </div>
@@ -444,15 +393,10 @@ export function ExecutiveHero() {
             <div className="hero-float-soft absolute -bottom-2 right-0 w-[64%]">
               <PortalMockup />
             </div>
-            <div key={slideIndex} className="hero-float absolute -top-3 right-6 w-[46%] animate-in fade-in duration-500">
+            <div key={activeIndex} className="hero-float absolute -top-3 right-6 w-[46%] animate-in fade-in duration-500">
               <SystemMockup title={slide.systemTitle} subtitle={slide.systemSubtitle} />
             </div>
           </div>
-        </div>
-
-        {/* Estado operativo rotativo */}
-        <div className="mt-8 sm:mt-10 lg:mt-12">
-          <RotatingStatus />
         </div>
       </div>
     </section>

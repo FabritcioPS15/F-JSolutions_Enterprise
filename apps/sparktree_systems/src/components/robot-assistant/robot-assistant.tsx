@@ -271,6 +271,11 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     let cleanup: (() => void) | undefined
 
     void (async () => {
+      // Espera ~1.5s tras cargar la página para no competir con el contenido inicial.
+      await new Promise<void>((resolve) => {
+        window.setTimeout(resolve, 1500)
+      })
+      if (disposed) return
       const THREE = await import('three')
       const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
       const { RoomEnvironment } = await import(
@@ -318,7 +323,8 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       window.addEventListener('pointermove', onPointerMove, { passive: true })
 
       const reloj = new THREE.Clock()
-      let saludoHasta = 1.2 // saluda apenas aparece
+      let saludoInicio = -10
+      let saludoHasta = -10 // saluda al terminar la entrada
       let miradaHasta = 0 // al hacer clic, los ojos miran hacia el panel
       let fiestaHasta = 0 // celebración al agregar un servicio
       let accionActual: BubbleAction | null = null
@@ -333,6 +339,10 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           robot.add(modelo)
           scene.add(robot)
           scene.updateMatrixWorld(true)
+          const entradaInicio = reloj.elapsedTime
+          // Saludo animado cuando termina la entrada (~1.5s) + un respiro.
+          saludoInicio = entradaInicio + 1.9
+          saludoHasta = entradaInicio + 4.4
 
           function grupo(
             padre: THREE.Object3D,
@@ -386,30 +396,41 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           aros.forEach((a) => scene.attach(a))
 
           waveRef.current = () => {
+            saludoInicio = reloj.elapsedTime
             saludoHasta = reloj.elapsedTime + 2.5
             miradaHasta = reloj.elapsedTime + 1.6
           }
           celebrateRef.current = () => {
             fiestaHasta = reloj.elapsedTime + 1.9
+            saludoInicio = reloj.elapsedTime
             saludoHasta = reloj.elapsedTime + 1.9
             miradaHasta = reloj.elapsedTime + 1.4
           }
           actionRef.current = (action: BubbleAction) => {
             accionActual = action
             accionInicio = reloj.elapsedTime
-            if (action === 'wave') saludoHasta = reloj.elapsedTime + 2.2
+            if (action === 'wave') {
+              saludoInicio = reloj.elapsedTime
+              saludoHasta = reloj.elapsedTime + 2.2
+            }
             if (action === 'point') miradaHasta = reloj.elapsedTime + 5
           }
 
           renderer.setAnimationLoop(() => {
             reloj.getDelta()
             const t = reloj.elapsedTime
-            const saluda = t < saludoHasta
+            const saluda = t >= saludoInicio && t < saludoHasta
             const fiesta = t < fiestaHasta
             const accion =
               accionActual && t - accionInicio < 5.5 ? accionActual : null
+            // Entrada: el robot sube desde abajo, crece y se endereza.
+            const entrada = Math.min(1, Math.max(0, (t - entradaInicio) / 1.5))
+            const ease = 1 - Math.pow(1 - entrada, 3)
+            robot.scale.setScalar(0.65 + 0.35 * ease)
+            robot.rotation.x = (1 - ease) * 0.5
             robot.position.y =
               Math.sin(t * 2) * 0.06 +
+              (1 - ease) * -1.6 +
               (fiesta ? Math.abs(Math.sin(t * 9)) * 0.22 : 0) +
               (accion === 'dance' ? Math.abs(Math.sin(t * 6)) * 0.08 : 0)
             const balanceo = fiesta
@@ -459,8 +480,10 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
               objetivo = -1.45
               objetivoOtra = Math.sin(t * 2 + 1) * 0.08
             } else {
-              objetivo = saluda ? Math.sin(t * 10) * 0.35 : Math.sin(t * 2) * 0.05
-              objetivoOtra = Math.sin(t * 2 + 1) * 0.08
+              objetivo = saluda ? Math.sin(t * 12) * 0.55 : Math.sin(t * 2) * 0.05
+              objetivoOtra = saluda
+                ? Math.sin(t * 12 + 0.7) * 0.45
+                : Math.sin(t * 2 + 1) * 0.08
             }
             mano.rotation.z += (objetivo - mano.rotation.z) * 0.2
             otra.rotation.z += (objetivoOtra - otra.rotation.z) * 0.2
@@ -796,7 +819,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           onClick={handleRobotClick}
           aria-label={open ? 'Cerrar asistente' : 'Abrir asistente SparkTree'}
           aria-expanded={open}
-          className="group relative block h-32 w-32 cursor-pointer sm:h-40 sm:w-40"
+          className="group relative block h-32 w-32 cursor-pointer animate-in fade-in slide-in-from-bottom-6 zoom-in-90 duration-700 sm:h-40 sm:w-40"
         >
           {/* Halo sutil */}
           <span className="absolute inset-3 rounded-full bg-gradient-to-br from-[#1769AA]/20 to-[#00B8D9]/15 blur-lg transition-opacity group-hover:opacity-100" />

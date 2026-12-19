@@ -239,6 +239,7 @@ export function ServiceDetail({
             <img
               src={service.heroImage.src}
               alt={service.heroImage.alt}
+              decoding="async"
               className="h-full w-full object-cover object-center lg:object-right"
               style={{ width: '100%', height: '100%' }}
             />

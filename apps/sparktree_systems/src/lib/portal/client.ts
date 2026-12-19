@@ -1,14 +1,24 @@
 import type {
+  AssetCategory,
+  AssetNoteKind,
   PortalAdminClient,
   PortalAdminClientDetail,
   PortalAdminOverview,
   PortalAdminUser,
+  PortalAsset,
+  PortalAssetDetail,
+  PortalAssetNote,
+  PortalAssetPayload,
+  PortalAssetPort,
   PortalMe,
   PortalNotification,
+  PortalPortPayload,
   PortalProject,
   PortalQuote,
   PortalRequest,
   PortalSummary,
+  PortalWifiNetwork,
+  PortalWifiPayload,
 } from './types'
 
 // Cliente del portal: consume las rutas BFF /api/portal/* que a su vez
@@ -129,6 +139,98 @@ export function getPortalAdminQuotes() {
 
 export function getPortalAdminProjects() {
   return request<PortalProject[]>('/admin/projects')
+}
+
+// ─── Activos e infraestructura (Fase 1) ───────────────────────────────────────
+
+export function getPortalAssets(category?: AssetCategory) {
+  const qs = category ? `?category=${encodeURIComponent(category)}` : ''
+  return request<PortalAsset[]>(`/assets${qs}`)
+}
+
+export function getPortalAsset(id: string) {
+  return request<PortalAssetDetail>(`/assets/${encodeURIComponent(id)}`)
+}
+
+export function revealPortalWifiPassword(wifiNetworkId: string) {
+  return request<{ id: string; ssid: string; password: string }>(
+    `/wifi-networks/${encodeURIComponent(wifiNetworkId)}/reveal`,
+    { method: 'POST' }
+  )
+}
+
+export function getPortalAdminClientAssets(clientId: string) {
+  return request<PortalAsset[]>(`/admin/clients/${encodeURIComponent(clientId)}/assets`)
+}
+
+export function getPortalAdminAsset(id: string) {
+  return request<PortalAssetDetail>(`/admin/assets/${encodeURIComponent(id)}`)
+}
+
+export function createPortalAdminAsset(clientId: string, payload: PortalAssetPayload) {
+  return request<PortalAssetDetail>(`/admin/clients/${encodeURIComponent(clientId)}/assets`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function updatePortalAdminAsset(id: string, payload: Partial<PortalAssetPayload>) {
+  return request<PortalAssetDetail>(`/admin/assets/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function deletePortalAdminAsset(id: string) {
+  return request<{ deleted: boolean }>(`/admin/assets/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+}
+
+export function replacePortalAdminAssetPorts(assetId: string, ports: PortalPortPayload[]) {
+  return request<PortalAssetPort[]>(`/admin/assets/${encodeURIComponent(assetId)}/ports`, {
+    method: 'PUT',
+    body: JSON.stringify({ ports }),
+  })
+}
+
+export function createPortalAdminWifiNetwork(assetId: string, payload: PortalWifiPayload) {
+  return request<PortalWifiNetwork>(
+    `/admin/assets/${encodeURIComponent(assetId)}/wifi-networks`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }
+  )
+}
+
+export function updatePortalAdminWifiNetwork(id: string, payload: Partial<PortalWifiPayload>) {
+  return request<PortalWifiNetwork>(`/admin/wifi-networks/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function deletePortalAdminWifiNetwork(id: string) {
+  return request<{ deleted: boolean }>(`/admin/wifi-networks/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+}
+
+export function createPortalAdminAssetNote(
+  assetId: string,
+  payload: { kind: AssetNoteKind; title: string; content: string }
+) {
+  return request<PortalAssetNote>(`/admin/assets/${encodeURIComponent(assetId)}/notes`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function deletePortalAdminAssetNote(id: string) {
+  return request<{ deleted: boolean }>(`/admin/asset-notes/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
 }
 
 // ─── Utilidades de presentación ───────────────────────────────────────────────

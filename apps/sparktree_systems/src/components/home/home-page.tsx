@@ -24,7 +24,6 @@ import {
   Sparkles,
   Store,
   TrendingUp,
-  Users,
   Wifi,
   Workflow,
 } from 'lucide-react'
@@ -32,6 +31,7 @@ import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EcosystemModalTrigger } from '@/components/home/ecosystem-modal'
 import { ExecutiveHero } from '@/components/home/executive-hero'
 import { ProductsSection } from '@/components/home/products-section'
+import { SolutionsCarousel } from '@/components/home/solutions-carousel'
 import { Reveal } from '@/components/home/reveal'
 import { MediaBand } from '@/components/sections/media-band'
 import { ProcessSequence } from '@/components/ui/process-sequence'
@@ -263,11 +263,15 @@ export function HomePage() {
               </p>
             </Reveal>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <SolutionsCarousel>
               {solutionCategories.map((category, index) => {
                 const Icon = category.icon
                 return (
-                  <Reveal key={category.title} delay={index * 70} className="h-full">
+                  <Reveal
+                    key={category.title}
+                    delay={index * 70}
+                    className="h-full w-full shrink-0 snap-center md:w-auto md:snap-none md:shrink"
+                  >
                     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#1769AA]/40 hover:shadow-[0_28px_60px_-38px_rgba(23,105,170,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
                       <span
                         aria-hidden="true"
@@ -324,7 +328,11 @@ export function HomePage() {
                   </Reveal>
                 )
               })}
-            </div>
+            </SolutionsCarousel>
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-muted-foreground md:hidden">
+              Desliza para ver más
+              <ArrowRight className="size-3.5" />
+            </p>
           </div>
         </section>
 
@@ -380,11 +388,22 @@ export function HomePage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04] p-5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.9)] backdrop-blur sm:p-6">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#08192A]/90 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.9)] backdrop-blur">
+                  {/* Brillos de fondo */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(117,215,232,0.07)_1px,transparent_1px)] bg-[size:20px_20px]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#00B8D9]/15 blur-[80px]"
+                  />
+
+                  <div className="relative flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
                     <div className="flex items-center gap-2.5">
-                      <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#1769AA] to-[#0F86B8]">
+                      <span className="relative grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#1769AA] to-[#0F86B8]">
                         <Sparkles className="size-4" />
+                        <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#2DD4BF] ring-2 ring-[#08192A]" />
                       </span>
                       <div>
                         <p className="text-xs font-bold text-white">Operación conectada</p>
@@ -392,42 +411,92 @@ export function HomePage() {
                       </div>
                     </div>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#5EEAD4]">
-                      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#2DD4BF]" />
+                      <span className="relative flex size-1.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2DD4BF] opacity-60" />
+                        <span className="relative inline-flex size-1.5 rounded-full bg-[#2DD4BF]" />
+                      </span>
                       Integrado
                     </span>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  {/* Nodos del sistema: el central actúa como hub */}
+                  <div className="relative grid grid-cols-3 gap-1.5 p-3 sm:gap-2 sm:p-5">
+                    {/* Líneas de conexión hacia el hub (solo desktop, decorativas) */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1/2 top-1/2 hidden size-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#00B8D9]/20 sm:block"
+                    />
                     {[
                       { icon: Server, label: 'Servidores' },
                       { icon: HardDrive, label: 'Almacenamiento' },
                       { icon: Wifi, label: 'Redes' },
                       { icon: ShieldCheck, label: 'Seguridad' },
+                      { icon: Network, label: 'Hub central', core: true },
                       { icon: Cloud, label: 'Nube' },
                       { icon: Cable, label: 'Cableado' },
                       { icon: Headset, label: 'Soporte' },
                       { icon: Lock, label: 'Accesos' },
-                      { icon: Users, label: 'Usuarios' },
-                    ].map((node) => (
-                      <div
-                        key={node.label}
-                        className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B2236]/70 px-2.5 py-2.5 transition hover:border-[#00B8D9]/35 hover:bg-[#0E2C46]"
-                      >
-                        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#00B8D9]/12 text-[#75D7E8]">
-                          <node.icon className="size-3.5" />
-                        </span>
-                        <span className="truncate text-[10.5px] font-semibold text-white">{node.label}</span>
-                      </div>
-                    ))}
+                    ].map((node) => {
+                      const isCore = Boolean(node.core)
+                      const Icon = node.icon
+                      return (
+                        <div
+                          key={node.label}
+                          className={
+                            isCore
+                              ? 'relative z-10 flex flex-col items-center gap-1 rounded-xl border border-[#00B8D9]/40 bg-gradient-to-br from-[#1769AA] to-[#0F86B8] px-1 py-2.5 text-center shadow-[0_0_30px_-6px_rgba(0,184,217,0.55)] sm:gap-1.5 sm:rounded-2xl sm:px-2 sm:py-3'
+                              : 'group relative flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-[#0B2236]/80 px-1 py-2.5 text-center transition duration-300 hover:-translate-y-0.5 hover:border-[#00B8D9]/35 hover:bg-[#0E2C46] sm:gap-1.5 sm:rounded-2xl sm:px-2 sm:py-3'
+                          }
+                        >
+                          <span
+                            className={
+                              isCore
+                                ? 'grid size-6 place-items-center rounded-md bg-white/15 text-white sm:size-8 sm:rounded-lg'
+                                : 'grid size-6 place-items-center rounded-md bg-[#00B8D9]/12 text-[#75D7E8] transition group-hover:bg-[#00B8D9]/20 sm:size-8 sm:rounded-lg'
+                            }
+                          >
+                            <Icon className="size-3.5 sm:size-4" />
+                          </span>
+                          <span
+                            className={
+                              isCore
+                                ? 'text-[9px] font-bold leading-tight text-white sm:text-[10.5px]'
+                                : 'text-[9px] font-semibold leading-tight text-white/85 sm:text-[10.5px]'
+                            }
+                          >
+                            {node.label}
+                          </span>
+                          {!isCore && (
+                            <span className="absolute right-1.5 top-1.5 size-1 rounded-full bg-[#2DD4BF]/70 sm:right-2 sm:top-2" />
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
 
-                  <div className="mt-4 rounded-xl border border-white/10 bg-[#0B2236]/70 px-3.5 py-3">
+                  {/* Estado de continuidad */}
+                  <div className="relative border-t border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
                     <div className="flex items-center justify-between gap-2 text-[10px]">
                       <span className="font-bold uppercase tracking-[0.12em] text-[#8FA6BA]">Continuidad</span>
                       <span className="text-[#5EEAD4]">Monitoreo · Respaldo · Soporte</span>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                      <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#1769AA] via-[#00B8D9] to-[#75D7E8]" />
+                    <div className="mt-2.5 space-y-1.5">
+                      {[
+                        { label: 'Monitoreo', pct: 'w-full' },
+                        { label: 'Respaldo', pct: 'w-[82%]' },
+                        { label: 'Soporte', pct: 'w-[64%]' },
+                      ].map((stage) => (
+                        <div key={stage.label} className="flex items-center gap-2">
+                          <span className="w-12 shrink-0 text-[8.5px] font-semibold uppercase tracking-wide text-[#8FA6BA] sm:w-16 sm:text-[9px]">
+                            {stage.label}
+                          </span>
+                          <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+                            <div
+                              className={`h-full rounded-full bg-gradient-to-r from-[#1769AA] via-[#00B8D9] to-[#75D7E8] ${stage.pct}`}
+                            />
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -513,6 +582,8 @@ export function HomePage() {
                 <img
                   src="/soluciones-empresas.gif"
                   alt="Animación de soluciones tecnológicas para empresas: infraestructura, soporte, seguridad y software trabajando en conjunto."
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 size-full object-cover"
                 />
               </div>

@@ -59,6 +59,8 @@ export function MediaBand({
               <img
                 src={media.src}
                 alt={media.alt}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 size-full object-cover object-[70%_50%] transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:object-center"
               />
             ) : (

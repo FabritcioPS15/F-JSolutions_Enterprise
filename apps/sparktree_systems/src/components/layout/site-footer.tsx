@@ -222,6 +222,8 @@ function PortalCompactFooter() {
           <img
             src="/Logotipo_SparkTree_Systems.svg"
             alt="SparkTree Systems"
+            loading="lazy"
+            decoding="async"
             className="h-16 w-auto object-contain brightness-0 invert"
           />
           <span className="h-9 w-px bg-white/20" aria-hidden="true" />
@@ -318,6 +320,8 @@ export function SiteFooter() {
               <img
                 src="/Logotipo_SparkTree_Systems.svg"
                 alt="SparkTree Systems"
+                loading="lazy"
+                decoding="async"
                 className="h-20 w-auto object-contain brightness-0 invert transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none"
               />
             </Link>

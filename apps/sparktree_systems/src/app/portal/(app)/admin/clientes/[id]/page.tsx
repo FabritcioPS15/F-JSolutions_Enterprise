@@ -14,6 +14,7 @@ import {
   requestStatusBadge,
 } from '@/components/portal/ui'
 import { PortalDetailSkeleton } from '@/components/portal/portal-skeleton'
+import { ClientAssetsManager } from '@/components/portal/client-assets-manager'
 import {
   formatPortalDate,
   formatPortalMoney,
@@ -124,6 +125,8 @@ export default function PortalAdminClientPage() {
           </div>
         </div>
       </PortalCard>
+
+      <ClientAssetsManager clientId={client.id} />
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-foreground">Solicitudes</h2>

@@ -78,6 +78,8 @@ export function CartPanel({
                   <img
                     src={product.image}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="size-20 shrink-0 rounded-lg object-cover"
                   />
                   <div className="min-w-0 flex-1">

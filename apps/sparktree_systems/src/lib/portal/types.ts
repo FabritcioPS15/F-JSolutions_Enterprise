@@ -166,3 +166,112 @@ export type PortalAdminOverview = {
   quotes: { total: number; pending: number; approved: number }
   projects: { total: number; active: number }
 }
+
+// ─── Activos e infraestructura (Fase 1) ───────────────────────────────────────
+
+export type AssetCategory = 'SERVER' | 'NETWORK' | 'SECURITY' | 'CLOUD' | 'CABLING'
+export type AssetStatus = 'OPERATIONAL' | 'WARNING' | 'CRITICAL' | 'MAINTENANCE' | 'RETIRED'
+export type AssetNoteKind = 'INFO' | 'POLICY' | 'ALERT' | 'BLOCKED_SUMMARY'
+
+export type PortalAssetPort = {
+  id: string
+  portLabel: string
+  connectedTo: string
+  vlan: string | null
+  speed: string | null
+  poe: boolean
+  status: string
+  notes: string | null
+}
+
+export type PortalWifiNetwork = {
+  id: string
+  assetId: string
+  ssid: string
+  band: string | null
+  vlan: string | null
+  securityType: string | null
+  hasPassword: boolean
+  passwordUpdatedAt: string | null
+  isGuest: boolean
+  notes: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export type PortalAssetNote = {
+  id: string
+  assetId: string
+  kind: AssetNoteKind | string
+  title: string
+  content: string
+  createdAt: string
+}
+
+export type PortalAsset = {
+  id: string
+  clientId: string
+  category: AssetCategory
+  kind: string
+  name: string
+  vendor: string | null
+  model: string | null
+  serialNumber: string | null
+  location: string | null
+  ipAddress: string | null
+  status: AssetStatus
+  licenseCount: number | null
+  expiresAt: string | null
+  summary: string | null
+  metadata: Record<string, unknown> | null
+  visibleToClient: boolean
+  counts: {
+    ports: number
+    wifiNetworks: number
+    notes: number
+  }
+  createdAt: string
+  updatedAt: string
+}
+
+export type PortalAssetDetail = PortalAsset & {
+  ports: PortalAssetPort[]
+  wifiNetworks: PortalWifiNetwork[]
+  notes: PortalAssetNote[]
+}
+
+export type PortalAssetPayload = {
+  category: AssetCategory
+  kind: string
+  name: string
+  vendor?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  location?: string | null
+  ipAddress?: string | null
+  status?: AssetStatus
+  licenseCount?: number | null
+  expiresAt?: string | null
+  summary?: string | null
+  visibleToClient?: boolean
+}
+
+export type PortalPortPayload = {
+  portLabel: string
+  connectedTo: string
+  vlan?: string | null
+  speed?: string | null
+  poe?: boolean
+  status?: 'UP' | 'DOWN' | 'RESERVED'
+  notes?: string | null
+}
+
+export type PortalWifiPayload = {
+  ssid: string
+  band?: string | null
+  vlan?: string | null
+  securityType?: string | null
+  password?: string | null
+  isGuest?: boolean
+  notes?: string | null
+}

@@ -437,6 +437,7 @@ model Client {
   quotes      Quote[]
   requests    ServiceRequest[]
   projects    Project[]
+  assets      ClientAsset[]
 
   @@unique([documentType, documentNumber])
   @@index([email])
@@ -820,4 +821,120 @@ model OrderItem {
   subtotal  Decimal @db.Decimal(10, 2)
 
   @@map("order_items")
+}
+
+// ─── Activos e infraestructura del cliente (Portal Fase 1) ────────────────────
+
+enum AssetCategory {
+  SERVER
+  NETWORK
+  SECURITY
+  CLOUD
+  CABLING
+}
+
+enum AssetStatus {
+  OPERATIONAL
+  WARNING
+  CRITICAL
+  MAINTENANCE
+  RETIRED
+}
+
+model ClientAsset {
+  id              String        @id @default(uuid())
+  clientId        String
+  category        AssetCategory
+  kind            String
+  name            String
+  vendor          String?
+  model           String?
+  serialNumber    String?
+  location        String?
+  ipAddress       String?
+  status          AssetStatus   @default(OPERATIONAL)
+  licenseCount    Int?
+  expiresAt       DateTime?
+  summary         String?       @db.Text
+  metadata        Json?
+  visibleToClient Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  client       Client                @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  ports        AssetPortConnection[]
+  wifiNetworks AssetWifiNetwork[]
+  notes        AssetNote[]
+
+  @@index([clientId, category])
+  @@index([clientId, status])
+  @@index([expiresAt])
+  @@map("client_assets")
+}
+
+model AssetPortConnection {
+  id          String  @id @default(uuid())
+  assetId     String
+  portLabel   String
+  connectedTo String
+  vlan        String?
+  speed       String?
+  poe         Boolean @default(false)
+  status      String  @default("UP")
+  notes       String?
+
+  asset ClientAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, portLabel])
+  @@index([assetId])
+  @@map("asset_port_connections")
+}
+
+model AssetWifiNetwork {
+  id                String    @id @default(uuid())
+  assetId           String
+  ssid              String
+  band              String?
+  vlan              String?
+  securityType      String?
+  passwordEncrypted String?
+  passwordUpdatedAt DateTime?
+  isGuest           Boolean   @default(false)
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  asset      ClientAsset            @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  accessLogs AssetSecretAccessLog[]
+
+  @@index([assetId])
+  @@map("asset_wifi_networks")
+}
+
+model AssetSecretAccessLog {
+  id            String   @id @default(uuid())
+  wifiNetworkId String
+  userId        String
+  action        String
+  createdAt     DateTime @default(now())
+
+  wifiNetwork AssetWifiNetwork @relation(fields: [wifiNetworkId], references: [id], onDelete: Cascade)
+
+  @@index([wifiNetworkId, createdAt])
+  @@index([userId])
+  @@map("asset_secret_access_logs")
+}
+
+model AssetNote {
+  id        String   @id @default(uuid())
+  assetId   String
+  kind      String   @default("INFO")
+  title     String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  asset ClientAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([assetId, createdAt])
+  @@map("asset_notes")
 }

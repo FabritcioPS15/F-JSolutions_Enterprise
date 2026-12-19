@@ -1,5 +1,6 @@
 import { AppError } from '../middleware/error-handler'
 import { usingInMemoryAuth } from './auth.factory'
+import { portalAssetService } from './portal-asset.service'
 import { inMemoryPortalRepository } from '../repositories/in-memory-portal.repository'
 import {
   prismaPortalRepository,
@@ -104,7 +105,17 @@ export class PortalService {
   }
 
   async listNotifications(userId: string) {
-    return this.repository.listNotifications(await this.scope(userId))
+    const scope = await this.scope(userId)
+    const base = await this.repository.listNotifications(scope)
+    if (!scope.clientId || usingInMemoryAuth) return base
+    try {
+      const expiries = await portalAssetService.expiryNotificationsForClient(scope.clientId)
+      return [...expiries, ...base].sort(
+        (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime()
+      )
+    } catch {
+      return base
+    }
   }
 
   // ─── Vista administrativa ──────────────────────────────────────────────────

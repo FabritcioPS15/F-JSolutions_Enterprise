@@ -52,7 +52,7 @@ export default async function PortalAppLayout({
   const accountName = companyName || me?.user.name || 'Mi cuenta'
 
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="portal-shell min-h-screen bg-background text-foreground transition-colors duration-200">
       <PortalHeader
         userName={userName}
         accountName={accountName}
