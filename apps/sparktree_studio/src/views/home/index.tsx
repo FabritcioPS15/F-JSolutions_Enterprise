@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Project } from '@/data/projects';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
-import { ChevronLeft, ChevronRight, Star, Rocket, Zap, Linkedin } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, GraduationCap, Linkedin, Megaphone, Network, Rocket, ShoppingBag, Star, Zap } from 'lucide-react';
 import CountUp from '@/components/common/CountUp';
 
 import { TextRevealButton } from '@/components/ui/shadcn-io/text-reveal-button';
@@ -14,6 +14,39 @@ import { ServiceHero } from '@/components/home/ServiceHero';
 interface HomeProps {
   onNavigate?: (page: string) => void;
 }
+
+// Enlaces oficiales del ecosistema SparkTree. Group es el hub empresarial que
+// conecta todas las unidades, por eso se muestra como el último destino.
+const HUB_LINKS = [
+  {
+    name: 'SparkTree Tienda',
+    description: 'Equipos, componentes y licencias con asesoría corporativa.',
+    href: 'https://sparktreetienda.vercel.app',
+    Icon: ShoppingBag,
+    entrance: 'slide-left scroll-stagger-3',
+  },
+  {
+    name: 'SparkTree Studio',
+    description: 'Marca, diseño web, SEO y campañas para crecer.',
+    href: 'https://sparktreestudio.vercel.app',
+    Icon: Megaphone,
+    entrance: 'scale-up scroll-stagger-4',
+  },
+  {
+    name: 'SparkTree Academia',
+    description: 'Cursos y certificaciones para equipos tecnológicos.',
+    href: 'https://sparktreeacademia.vercel.app',
+    Icon: GraduationCap,
+    entrance: 'slide-right scroll-stagger-5',
+  },
+  {
+    name: 'SparkTree Group',
+    description: 'El hub empresarial que conecta todas las unidades.',
+    href: 'https://sparktreegroup.vercel.app',
+    Icon: Network,
+    entrance: 'scale-up scroll-stagger-6',
+  },
+];
 
 export default function Home({ onNavigate }: HomeProps) {
   const servicesRef = useRef<HTMLElement>(null);
@@ -201,17 +234,28 @@ export default function Home({ onNavigate }: HomeProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-6 mb-8 sm:mb-10 md:mb-12">
-            <div className="bg-gray-100 rounded-2xl aspect-[4/3] sm:aspect-[3/2] flex items-center justify-center scroll-entrance slide-left scroll-stagger-3 hover:bg-gray-200 hover:scale-105 hover:shadow-lg transition-all duration-500 cursor-default group smooth-exit p-4">
-              <p className="text-gray-500 group-hover:text-gray-700 transition-colors duration-500 text-xs sm:text-sm text-center">
-                Imagen referencial del resultado del proyecto
-              </p>
-            </div>
-            <div className="bg-gray-100 rounded-2xl aspect-[4/3] sm:aspect-[3/2] flex items-center justify-center scroll-entrance slide-right scroll-stagger-4 hover:bg-gray-200 hover:scale-105 hover:shadow-lg transition-all duration-500 cursor-default group smooth-exit p-4">
-              <p className="text-gray-500 group-hover:text-gray-700 transition-colors duration-500 text-xs sm:text-sm text-center">
-                Imagen referencial del resultado del proyecto
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+            {HUB_LINKS.map(({ name, description, href, Icon, entrance }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex flex-col rounded-2xl border border-gray-100 bg-gray-50 p-5 scroll-entrance ${entrance} hover:border-emerald-200 hover:bg-white hover:shadow-lg transition-all duration-500 smooth-exit`}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-500 group-hover:text-white">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <ArrowUpRight className="size-4 text-gray-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-600" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 text-base font-bold text-gray-900">{name}</h3>
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-gray-600">{description}</p>
+                <span className="mt-4 text-[11px] font-bold uppercase tracking-widest text-emerald-600">
+                  Visitar sitio
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
