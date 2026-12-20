@@ -5,9 +5,8 @@ const CLIPBOARD_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 2
 
 export function flyToAssistant(fromRect: DOMRect) {
   if (typeof window === 'undefined') return
-  const target = document.querySelector<HTMLElement>(
-    'button[aria-label*="asistente" i]'
-  )
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return
+  const target = document.querySelector<HTMLElement>('[data-quote-robot]')
   if (!target) return
 
   const to = target.getBoundingClientRect()

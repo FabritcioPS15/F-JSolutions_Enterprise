@@ -4,7 +4,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    minimumCacheTTL: 86400,
   },
   experimental: {
     agentUpgrade: 'security',
@@ -25,6 +25,12 @@ const nextConfig = {
     ]
   },
   output: 'standalone',
+  async headers() {
+    return [{
+      source: '/:name.animated.webp',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+    }]
+  },
   turbopack: {},
 }
 

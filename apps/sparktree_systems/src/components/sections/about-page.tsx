@@ -404,7 +404,7 @@ export function AboutPage() {
         title="Tecnología con trabajo en sitio y entregables documentados."
         media={{
           type: 'gif',
-          src: '/nosotros.gif',
+          src: '/nosotros.animated.webp',
           alt: 'Animación del equipo técnico de SparkTree Systems trabajando en infraestructura y soporte.',
         }}
         chips={['Diagnóstico', 'Implementación', 'Acta de entrega']}
@@ -419,7 +419,7 @@ export function AboutPage() {
             alt="Proyectos y experiencia"
             fill
             className="object-cover opacity-30"
-            priority
+            sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-muted/80 via-muted/90 to-muted" />
         </div>

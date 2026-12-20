@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -88,55 +89,55 @@ const categoryMedia: Record<
 
 const serviceGifMedia: Record<string, { src: string; alt: string }> = {
   'soporte-tecnico': {
-    src: '/soporte-ti.gif',
+    src: '/soporte-ti.animated.webp',
     alt: 'Animación de un equipo de soporte técnico resolviendo incidencias de forma remota y en sitio.',
   },
   'soporte-empresarial': {
-    src: '/soporte-ti.gif',
+    src: '/soporte-ti.animated.webp',
     alt: 'Animación de soporte TI empresarial con mesa de ayuda, visitas en sitio y seguimiento.',
   },
   'mantenimiento-de-equipos': {
-    src: '/mantenimiento.gif',
+    src: '/mantenimiento.animated.webp',
     alt: 'Animación de mantenimiento preventivo y correctivo de equipos de cómputo.',
   },
   'instalacion-de-software': {
-    src: '/instalacion-software.gif',
+    src: '/instalacion-software.animated.webp',
     alt: 'Animación de instalación y configuración de software en equipos de trabajo.',
   },
   'configuracion-de-impresoras': {
-    src: '/configuracion-impresoras.gif',
+    src: '/configuracion-impresoras.animated.webp',
     alt: 'Animación de configuración e instalación de impresoras y periféricos de oficina.',
   },
   'redes-y-conectividad': {
-    src: '/redes.gif',
+    src: '/redes.animated.webp',
     alt: 'Animación de una red corporativa con Wi-Fi, switches y equipos conectados.',
   },
   'cableado-estructurado': {
-    src: '/redes.gif',
+    src: '/redes.animated.webp',
     alt: 'Animación de cableado estructurado y conectividad de red en una oficina.',
   },
   'implementacion-de-infraestructura': {
-    src: '/redes.gif',
+    src: '/redes.animated.webp',
     alt: 'Animación de implementación de infraestructura de red y servidores.',
   },
   'equipamiento-tecnologico-empresarial': {
-    src: '/soluciones-empresas.gif',
+    src: '/soluciones-empresas.animated.webp',
     alt: 'Animación de equipamiento tecnológico empresarial: laptops, PCs y periféricos listos para trabajar.',
   },
   'automatizacion-de-procesos': {
-    src: '/automatizacion.gif',
+    src: '/automatizacion.animated.webp',
     alt: 'Animación de automatización de procesos conectando aplicaciones y datos.',
   },
   'integraciones-y-api': {
-    src: '/apis.gif',
+    src: '/apis.animated.webp',
     alt: 'Animación de integraciones y APIs conectando sistemas y servicios.',
   },
   'sistemas-de-gestion-empresarial': {
-    src: '/automatizacion.gif',
+    src: '/automatizacion.animated.webp',
     alt: 'Animación de un sistema de gestión empresarial ordenando operaciones y datos.',
   },
   'consultoria-y-proyectos-personalizados': {
-    src: '/consultoria-proyectos.gif',
+    src: '/consultoria-proyectos.animated.webp',
     alt: 'Animación de consultoría y gestión de proyectos tecnológicos a medida.',
   },
 }
@@ -236,12 +237,13 @@ export function ServiceDetail({
       {service.heroImage ? (
         <section className="hero-viewport-detail relative flex items-center overflow-hidden bg-[#08192A]">
           <div className="absolute inset-0">
-            <img
+            <Image
               src={service.heroImage.src}
               alt={service.heroImage.alt}
-              decoding="async"
+              fill
+              sizes="100vw"
+              preload
               className="h-full w-full object-cover object-center lg:object-right"
-              style={{ width: '100%', height: '100%' }}
             />
           </div>
           <div aria-hidden="true" className="absolute inset-0 bg-[#08192A]/10" />

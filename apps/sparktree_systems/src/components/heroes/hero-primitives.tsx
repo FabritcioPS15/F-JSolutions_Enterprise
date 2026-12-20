@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
@@ -49,8 +50,10 @@ export function HeroSection({ id, children, className, overlay = true, fill = fa
         viewport && 'hero-viewport',
         className,
       )}
-      style={backgroundImage ? { backgroundImage: `url("${backgroundImage}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
     >
+      {backgroundImage && (
+        <Image src={backgroundImage} alt="" fill sizes="100vw" preload className="pointer-events-none -z-20 object-cover" />
+      )}
       {overlay && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           {backgroundImage ? (

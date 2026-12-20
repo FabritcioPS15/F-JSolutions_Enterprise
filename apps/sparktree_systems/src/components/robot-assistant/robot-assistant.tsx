@@ -21,11 +21,11 @@ import {
 import { FaWhatsapp } from 'react-icons/fa'
 import { cn } from '@/lib/utils'
 import { EMPRESA } from '@/lib/constants'
-import { getService } from '@/lib/services'
 import { ServiceCategoryIcon } from '@/components/quote/service-category-icon'
 import {
   QUOTE_CART_EVENT,
   readQuoteCart,
+  takeQuoteAddition,
   writeQuoteCart,
 } from '@/lib/quote-cart'
 
@@ -80,7 +80,7 @@ function getContextComment(
 ): { text: string; action: BubbleAction } | null {
   const serviceMatch = pathname.match(/^\/(servicios|sistemas)\/([^/]+)/)
   if (serviceMatch) {
-    const service = getService(serviceMatch[2])
+    const service = services.find((item) => item.slug === serviceMatch[2])
     return {
       text: service
         ? `¿Te interesa ${service.title.toLowerCase()}? ¡Puedo ayudarte a cotizarlo!`
@@ -184,9 +184,10 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
   const mountRef = useRef<HTMLDivElement>(null)
   const btnRef = useRef<HTMLButtonElement>(null)
   const [tapId, setTapId] = useState(0)
-  const waveRef = useRef<() => void>(() => {})
-  const celebrateRef = useRef<() => void>(() => {})
-  const actionRef = useRef<(action: BubbleAction) => void>(() => {})
+  const waveRef = useRef<() => void>(() => { })
+  const celebrateRef = useRef<(() => void) | null>(null)
+  const pendingCelebration = useRef(0)
+  const actionRef = useRef<(action: BubbleAction) => void>(() => { })
   const suppressUntil = useRef(0)
   const lastContextPath = useRef<string | null>(null)
   const [open, setOpen] = useState(false)
@@ -194,7 +195,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
   const [bubble, setBubble] = useState<{ text: string; action: BubbleAction } | null>(null)
   const [cartSlugs, setCartSlugs] = useState<string[]>([])
   const [comment, setComment] = useState<string | null>(null)
-  const prevCartCount = useRef(0)
+  const [confirmationId, setConfirmationId] = useState(0)
   const commentTimer = useRef<number | null>(null)
 
   const isExcluded =
@@ -219,32 +220,33 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
   useEffect(() => {
     const sync = () => {
       const next = readQuoteCart()
-      // Si el carrito creció, el robot celebra el agregado.
-      if (prevCartCount.current > 0 && next.length > prevCartCount.current) {
+      if (takeQuoteAddition(next)) {
         const onQuoter = pathname === '/cotizador-servicios'
         const missing = services.filter((s) => !next.includes(s.slug))
         // En el cotizador sugiere una combinación; fuera, celebra el agregado.
         const phrase =
           onQuoter && missing.length > 0 && next.length < 8
             ? (() => {
-                const pick = missing[Math.floor(Math.random() * missing.length)]
-                const ideas = [
-                  `¡Listo! ¿Y si agregamos ${pick.title.toLowerCase()}?`,
-                  `¡Sumado! ${pick.title} podría combinar muy bien`,
-                  `¡Anotado! ¿Te animas a sumar ${pick.title.toLowerCase()}?`,
-                  `¡Va! ¿Y si también cotizamos ${pick.title.toLowerCase()}?`,
-                ]
-                return ideas[Math.floor(Math.random() * ideas.length)]
-              })()
+              const pick = missing[Math.floor(Math.random() * missing.length)]
+              const ideas = [
+                `¡Listo! ¿Y si agregamos ${pick.title.toLowerCase()}?`,
+                `¡Sumado! ${pick.title} podría combinar muy bien`,
+                `¡Anotado! ¿Te animas a sumar ${pick.title.toLowerCase()}?`,
+                `¡Va! ¿Y si también cotizamos ${pick.title.toLowerCase()}?`,
+              ]
+              return ideas[Math.floor(Math.random() * ideas.length)]
+            })()
             : onQuoter && next.length >= 8
               ? '¡Listo! Ya tienes 8 servicios, el máximo para cotizar'
               : CART_COMMENTS[Math.floor(Math.random() * CART_COMMENTS.length)]
         setComment(phrase)
-        celebrateRef.current()
+        setConfirmationId((id) => id + 1)
+        setTapId((id) => id + 1)
+        if (celebrateRef.current) celebrateRef.current()
+        else pendingCelebration.current = Date.now() + 5500
         if (commentTimer.current) window.clearTimeout(commentTimer.current)
         commentTimer.current = window.setTimeout(() => setComment(null), 5500)
       }
-      prevCartCount.current = next.length
       setCartSlugs(next)
     }
     sync()
@@ -253,9 +255,12 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     return () => {
       window.removeEventListener(QUOTE_CART_EVENT, sync)
       window.removeEventListener('storage', sync)
-      if (commentTimer.current) window.clearTimeout(commentTimer.current)
     }
   }, [pathname, services])
+
+  useEffect(() => () => {
+    if (commentTimer.current) window.clearTimeout(commentTimer.current)
+  }, [])
 
   const removeFromCart = (slug: string) => {
     writeQuoteCart(cartSlugs.filter((item) => item !== slug))
@@ -276,11 +281,11 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
         window.setTimeout(resolve, 1500)
       })
       if (disposed) return
-      const THREE = await import('three')
-      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
-      const { RoomEnvironment } = await import(
-        'three/addons/environments/RoomEnvironment.js'
-      )
+      const [THREE, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([
+        import('three'),
+        import('three/addons/loaders/GLTFLoader.js'),
+        import('three/addons/environments/RoomEnvironment.js'),
+      ])
       if (disposed || !mountRef.current) return
 
       const caja = mountRef.current
@@ -406,6 +411,8 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
             saludoHasta = reloj.elapsedTime + 1.9
             miradaHasta = reloj.elapsedTime + 1.4
           }
+          if (pendingCelebration.current > Date.now()) celebrateRef.current()
+          pendingCelebration.current = 0
           actionRef.current = (action: BubbleAction) => {
             accionActual = action
             accionInicio = reloj.elapsedTime
@@ -516,6 +523,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
 
     return () => {
       disposed = true
+      celebrateRef.current = null
       cleanup?.()
     }
   }, [isExcluded])
@@ -603,7 +611,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     <div className="fixed bottom-4 right-4 z-[75] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {/* Tarjeta de ayuda */}
       {open && (
-        <div className="w-[min(19rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[0_36px_80px_-30px_rgba(10,28,46,0.65)] animate-in fade-in slide-in-from-bottom-3 zoom-in-95 duration-200">
+        <div className="flex max-h-[calc(100dvh-11rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[0_36px_80px_-30px_rgba(10,28,46,0.65)] animate-in fade-in slide-in-from-bottom-3 zoom-in-95 duration-200 sm:max-h-[calc(100dvh-14rem)]">
           <div className="relative overflow-hidden border-b border-white/10 bg-gradient-to-r from-[#0B3B4A] via-[#0F766E] to-[#14B8A6] px-4 py-3.5 text-white">
             <div
               aria-hidden="true"
@@ -629,7 +637,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-70" />
                     <span className="relative inline-flex size-1.5 rounded-full bg-emerald-300" />
                   </span>
-                  En línea · Respuesta inmediata
+                  En línea
                 </p>
               </div>
               <button
@@ -643,7 +651,16 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
             </div>
           </div>
 
-          <div className="max-h-[70vh] overflow-y-auto p-3">
+          {comment && (
+            <p
+              key={confirmationId}
+              role="status"
+              className="shrink-0 bg-[#1769AA] px-4 py-2.5 text-xs font-semibold leading-5 text-white motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1"
+            >
+              {comment}
+            </p>
+          )}
+          <div className="min-h-0 max-h-[70vh] overflow-y-auto p-3">
             {/* Pestañas */}
             <div
               role="tablist"
@@ -795,8 +812,10 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       <div className="relative">
         {!open && (comment ?? bubble) && (
           <div
+            key={confirmationId}
+            role="status"
             className={cn(
-              'absolute bottom-full right-0 z-10 mb-2 max-w-[13rem] rounded-2xl rounded-br-md border px-3.5 py-2.5 text-xs font-semibold shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-300',
+              'absolute bottom-full right-0 z-10 mb-2 w-max max-w-[min(15rem,calc(100vw-2rem))] rounded-2xl rounded-br-md border px-3.5 py-2.5 text-xs font-semibold shadow-lg motion-safe:animate-in fade-in slide-in-from-bottom-2 duration-300',
               comment
                 ? 'border-[#1769AA]/30 bg-[#1769AA] text-white'
                 : 'border-border bg-card text-foreground'
@@ -815,6 +834,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
         <button
           type="button"
           ref={btnRef}
+          data-quote-robot=""
           onPointerDown={handleRobotPress}
           onClick={handleRobotClick}
           aria-label={open ? 'Cerrar asistente' : 'Abrir asistente SparkTree'}

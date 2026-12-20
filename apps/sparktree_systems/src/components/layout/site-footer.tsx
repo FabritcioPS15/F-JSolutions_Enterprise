@@ -294,7 +294,7 @@ export function SiteFooter() {
   const pathname = usePathname()
   const isPortal = pathname.startsWith('/portal')
 
-  if (pathname === '/login' || pathname === '/registro') return null
+  if (pathname === '/login' || pathname === '/registro' || pathname === '/portal/login') return null
 
   return (
     <>

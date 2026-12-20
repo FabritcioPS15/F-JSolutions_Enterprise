@@ -387,7 +387,7 @@ export function ServicesPage() {
         title="Remoto cuando alcanza, en sitio cuando la operación lo exige."
         media={{
           type: 'gif',
-          src: '/soporte-ti.gif',
+          src: '/soporte-ti.animated.webp',
           alt: 'Animación de un equipo de soporte técnico atendiendo empresas de forma remota y en sitio.',
         }}
         chips={['Mesa de ayuda', 'Visitas programadas', 'Mantenimiento']}

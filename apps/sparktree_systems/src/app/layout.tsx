@@ -2,10 +2,8 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Fira_Sans } from 'next/font/google'
 import { SiteFooter } from '@/components/layout/site-footer'
-import { CookieConsent } from '@/components/layout/cookie-consent'
+import { PublicWidgets } from '@/components/layout/public-widgets'
 import { ClickSpark } from '@/components/layout/click-spark'
-import { EngagementPopup } from '@/components/layout/engagement-popup'
-import { RobotAssistant } from '@/components/robot-assistant/robot-assistant'
 import { NavigationSkeleton } from '@/components/layout/navigation-skeleton'
 import { ScrollManager } from '@/components/layout/scroll-manager'
 import { ThemeScript } from '@/components/theme-script'
@@ -130,9 +128,7 @@ export default function RootLayout({
         <NavigationSkeleton />
         {children}
         <SiteFooter />
-        <CookieConsent />
-        <EngagementPopup />
-        <RobotAssistant services={quoteCartServices} />
+        <PublicWidgets services={quoteCartServices} />
         <ClickSpark />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

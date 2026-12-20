@@ -1,0 +1,37 @@
+.ambient {
+  position: absolute;
+  z-index: 1;
+  inset: -25%;
+  background: radial-gradient(ellipse at 25% 30%, #1a9bb833, transparent 42%), radial-gradient(ellipse at 80% 70%, #1769aa44, transparent 45%);
+  animation: portalDrift 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  pointer-events: none;
+}
+
+.surface {
+  position: relative;
+}
+
+.surface::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #6cddeb, transparent);
+  opacity: 0.6;
+  animation: portalLight 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes portalDrift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.12); }
+}
+
+@keyframes portalLight {
+  from { transform: translateX(-45%) scaleX(0.5); opacity: 0.25; }
+  to { transform: translateX(45%) scaleX(0.8); opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient, .surface::before { animation: none; }
+}

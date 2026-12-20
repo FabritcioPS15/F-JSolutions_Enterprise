@@ -142,7 +142,7 @@ export function FaqPage() {
           title="Detrás de cada respuesta hay un proceso técnico y un responsable identificado."
           media={{
             type: 'gif',
-            src: '/soporte-ti.gif',
+            src: '/soporte-ti.animated.webp',
             alt: 'Animación de un equipo de soporte técnico brindando atención continua a empresas.',
           }}
           chips={['SLA definidos', 'Atención remota', 'Visitas en sitio']}

@@ -154,7 +154,7 @@ export function ProjectsPage() {
           title="Cada caso se sustenta con alcance, entregables y resultados verificables."
           media={{
             type: 'gif',
-            src: '/consultoria-proyectos.gif',
+            src: '/consultoria-proyectos.animated.webp',
             alt: 'Animación de consultoría y gestión de proyectos tecnológicos con tableros y cronogramas.',
           }}
           chips={['Contexto', 'Reto', 'Solución', 'Resultados']}

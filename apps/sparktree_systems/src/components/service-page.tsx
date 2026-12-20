@@ -179,7 +179,7 @@ export function ServicePage({
           title="Sistemas que ordenan la operación, no que la complican."
           media={{
             type: 'gif',
-            src: '/automatizacion.gif',
+            src: '/automatizacion.animated.webp',
             alt: 'Animación de flujos de trabajo y automatización de procesos conectando aplicaciones y datos.',
           }}
           chips={['Diseño funcional', 'Desarrollo', 'Soporte evolutivo']}
@@ -208,7 +208,7 @@ export function ServicePage({
           ]}
           visual={
             <HeroGifVisual
-              src="/soporte-ti.gif"
+              src="/soporte-ti.animated.webp"
               alt="Animación de un equipo de soporte técnico atendiendo incidencias."
             />
           }
@@ -282,7 +282,7 @@ export function ServicePage({
           title="Resolvemos la incidencia hoy y dejamos registro para que no vuelva a repetirse."
           media={{
             type: 'gif',
-            src: '/soporte-ti.gif',
+            src: '/soporte-ti.animated.webp',
             alt: 'Animación de un equipo de soporte técnico atendiendo incidencias de forma remota y en sitio.',
           }}
           chips={['Mesa de ayuda', 'Visitas programadas', 'SLA por escrito']}
@@ -304,7 +304,7 @@ export function ServicePage({
             secondary={{ label: 'Ver soporte TI', href: '/soporte-ti' }}
             visual={
               <HeroGifVisual
-                src="/redes.gif"
+                src="/redes.animated.webp"
                 alt="Animación de una red corporativa con servidores y equipos conectados."
               />
             }
@@ -350,7 +350,7 @@ export function ServicePage({
             title="Redes y servidores instalados, probados y documentados."
             media={{
               type: 'gif',
-              src: '/redes.gif',
+              src: '/redes.animated.webp',
               alt: 'Animación de una red corporativa con servidores, switches y cableado estructurado en operación.',
             }}
             chips={['Cableado estructurado', 'Racks y switches', 'Pruebas de estabilidad']}

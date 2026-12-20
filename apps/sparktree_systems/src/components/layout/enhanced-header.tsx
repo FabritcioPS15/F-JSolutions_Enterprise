@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -277,14 +278,30 @@ function MobileAccordion({
 
 // ─── Componente: Mega menú con vista previa ──────────────────────────────────────────────
 
-const previewPalettes = [
-  'from-[#0B3A63] via-[#12568C] to-[#1769AA]',
-  'from-[#0A3C52] via-[#0F6E8C] to-[#00B8D9]',
-  'from-[#102A43] via-[#1769AA] to-[#00B8D9]',
-  'from-[#0E2A52] via-[#12568C] to-[#1769AA]',
-  'from-[#0A3350] via-[#177A9B] to-[#00B8D9]',
-  'from-[#111C3F] via-[#1B4F82] to-[#1769AA]',
-]
+const menuPhotos: Record<string, string> = {
+  '/nosotros': 'nosotros-equipo.webp',
+  '/proyectos': 'home-operacion.webp',
+  '/como-trabajamos': 'como-trabajamos-proceso.webp',
+  '/preguntas-frecuentes': 'soporte-remoto.webp',
+  '/#ecosistema': 'sistemas-software.webp',
+  '/contacto': 'contacto-oficina.webp',
+  '/servicios/soporte-tecnico': 'servicios-soporte.webp',
+  '/servicios/mantenimiento-de-equipos': 'mantenimiento-equipos.webp',
+  '/servicios/instalacion-de-software': 'sistemas-software.webp',
+  '/servicios/configuracion-de-impresoras': 'contacto-oficina.webp',
+  '/servicios/soporte-empresarial': 'soporte-remoto.webp',
+  '/servicios#alquiler': 'alquiler-equipos.webp',
+  '/servicios/redes-y-conectividad': 'infraestructura-red.webp',
+  '/servicios/cableado-estructurado': 'mantenimiento-equipos.webp',
+  '/servicios/implementacion-de-infraestructura': 'home-operacion.webp',
+  '/servicios/equipamiento-tecnologico-empresarial': 'alquiler-equipos.webp',
+  '/sistemas/creacion-de-paginas-web': 'sistemas-software.webp',
+  '/sistemas/sistemas-web-a-medida': 'home-operacion.webp',
+  '/sistemas/sistemas-de-gestion-empresarial': 'proyectos-documentacion.webp',
+  '/sistemas/automatizacion-de-procesos': 'como-trabajamos-proceso.webp',
+  '/sistemas/integraciones-y-api': 'infraestructura-red.webp',
+  '/sistemas/consultoria-y-proyectos-personalizados': 'nosotros-equipo.webp',
+}
 
 function MegaDropdown({
   items,
@@ -354,29 +371,25 @@ function MegaDropdown({
   const total = options.length
   const gridColumns = total === 4 ? 'grid-cols-2' : 'grid-cols-3'
   const preview = options[Math.min(activeIndex, total - 1)]
-  const palette = previewPalettes[activeIndex % previewPalettes.length]
   const goTo = (index: number) => setActiveIndex(((index % total) + total) % total)
 
   const renderPreviewContent = (index: number) => {
     const item = options[Math.min(index, total - 1)]
-    const Icon = item.icon ? getIcon(item.icon) : MousePointer2
+    const photo = menuPhotos[item.href] ?? 'home-operacion.webp'
     return (
       <>
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/85">
-            {sectionLabel}
-          </span>
-          <span className="text-[10px] font-semibold tabular-nums text-white/70">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
+        <Image
+          src={`/images/secciones/${photo}`}
+          alt=""
+          fill
+          sizes="300px"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,23,40,0.12),rgba(5,23,40,0.4)_32%,#061b30_80%)]" />
+        <div className="absolute inset-x-5 bottom-14">
+          <p className="text-balance text-[19px] font-semibold leading-[1.15] tracking-tight">{item.label}</p>
+          {item.desc && <p className="mt-2 text-[13px] leading-[1.4] text-slate-200">{item.desc}</p>}
         </div>
-
-        <span className="mt-3.5 grid size-12 place-items-center rounded-2xl border border-white/25 bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-sm">
-          <Icon aria-hidden="true" className="size-[22px]" />
-        </span>
-
-        <p className="mt-3 text-[15px] font-bold leading-snug">{item.label}</p>
-        {item.desc && <p className="mt-1 text-[11.5px] leading-relaxed text-white/80">{item.desc}</p>}
       </>
     )
   }
@@ -394,7 +407,7 @@ function MegaDropdown({
         top: placement?.top ?? 0,
         visibility: placement ? 'visible' : 'hidden',
       }}
-      className="fixed z-[60] w-[720px] origin-top max-w-[calc(100vw-2rem)] rounded-2xl border border-border/80 bg-card p-3.5 shadow-[0_30px_70px_-30px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/5 animate-in fade-in slide-in-from-top-2 zoom-in-[98%] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none xl:w-[880px]"
+      className="fixed z-[60] w-[896px] origin-top max-w-[calc(100vw-2rem)] rounded-2xl border border-border/80 bg-card p-3.5 shadow-[0_30px_70px_-30px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/5 animate-in fade-in slide-in-from-top-2 zoom-in-[98%] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
     >
       <span
         aria-hidden="true"
@@ -402,149 +415,131 @@ function MegaDropdown({
         style={{ left: (placement?.caret ?? 22) - 8 }}
       />
 
-      <div className="flex items-stretch gap-3">
-        {/* Opciones en dos filas de tres */}
-        <div className={`grid flex-1 auto-rows-fr gap-2 ${gridColumns}`}>
-          {options.map((item, index) => {
-            const active = isItemActive(item.href)
-            const selected = index === activeIndex
-            const Icon = item.icon ? getIcon(item.icon) : MousePointer2
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={onClose}
-                onMouseEnter={() => setActiveIndex(index)}
-                onFocus={() => setActiveIndex(index)}
-                aria-current={active ? 'page' : undefined}
-                style={{ animationDelay: `${50 + Math.min(index, 6) * 18}ms` }}
-                className={`group relative flex h-full animate-in fade-in slide-in-from-top-1 fill-mode-both flex-col gap-1.5 rounded-xl border p-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none ${
-                  selected
-                    ? 'border-[#1769AA]/30 bg-tint-blue/45 shadow-[0_10px_24px_-20px_rgba(23,105,170,0.6)]'
-                    : 'border-transparent hover:border-border hover:bg-muted/60'
-                }`}
-              >
-                <span
-                  className={`grid size-9 place-items-center rounded-xl border transition-colors duration-150 ${
+      <div
+        className="overflow-y-auto overscroll-contain"
+        style={{ maxHeight: `calc(100dvh - ${placement?.top ?? 0}px - 3rem)` }}
+      >
+        <div className="flex h-[21rem] items-stretch gap-3">
+          <div className={`grid min-w-0 flex-1 grid-rows-2 gap-2 ${gridColumns}`}>
+            {options.map((item, index) => {
+              const active = isItemActive(item.href)
+              const selected = index === activeIndex
+              const Icon = item.icon ? getIcon(item.icon) : MousePointer2
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onClose}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
+                  aria-current={active ? 'page' : undefined}
+                  style={{ animationDelay: `${50 + Math.min(index, 6) * 18}ms` }}
+                  className={`group relative flex h-full min-w-0 justify-center animate-in fade-in slide-in-from-top-1 fill-mode-both flex-col gap-1.5 rounded-xl border p-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none ${
                     selected
-                      ? 'border-[#1769AA]/25 bg-card text-[#1769AA]'
-                      : 'border-border bg-muted text-muted-foreground group-hover:border-[#1769AA]/20 group-hover:text-blue-ink'
+                      ? 'border-[#1769AA]/30 bg-tint-blue/45 shadow-[0_10px_24px_-20px_rgba(23,105,170,0.6)]'
+                      : 'border-transparent hover:border-border hover:bg-muted/60'
                   }`}
                 >
-                  <Icon aria-hidden="true" className="size-4" />
-                </span>
-                <span
-                  className={`text-[12.5px] font-semibold leading-snug ${
-                    selected ? 'text-blue-ink' : 'text-foreground'
-                  }`}
-                >
-                  {item.label}
-                </span>
-                {item.desc && (
-                  <span className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">
-                    {item.desc}
-                  </span>
-                )}
-                {active && (
                   <span
-                    aria-hidden="true"
-                    className="absolute right-3 top-3 size-1.5 rounded-full bg-[#1769AA]"
-                  />
-                )}
-              </Link>
-            )
-          })}
-        </div>
+                    className={`grid size-9 shrink-0 place-items-center rounded-xl border transition-colors duration-150 ${
+                      selected
+                        ? 'border-[#1769AA]/25 bg-card text-[#1769AA]'
+                        : 'border-border bg-muted text-muted-foreground group-hover:border-[#1769AA]/20 group-hover:text-blue-ink'
+                    }`}
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <span
+                    className={`text-[12.5px] font-semibold leading-snug ${
+                      selected ? 'text-blue-ink' : 'text-foreground'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                  {item.desc && (
+                    <span className="text-[11px] leading-snug text-muted-foreground">
+                      {item.desc}
+                    </span>
+                  )}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-3 top-3 size-1.5 rounded-full bg-[#1769AA]"
+                    />
+                  )}
+                </Link>
+              )
+            })}
+          </div>
 
-        {/* Minicarrusel de vista previa + enlace general */}
-        <div className="flex w-[272px] shrink-0 flex-col gap-2.5 xl:w-[304px]">
-          <div className="relative flex min-h-[224px] flex-1 flex-col justify-between overflow-hidden rounded-2xl p-4 text-white ring-1 ring-inset ring-white/10">
-            <div
-              aria-hidden="true"
-              className={`absolute inset-0 bg-gradient-to-br ${palette}`}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-[0.09] bg-[radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] bg-[length:14px_14px]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -right-8 -top-10 size-36 rounded-full bg-white/10 blur-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-12 -left-6 size-32 rounded-full bg-black/25 blur-2xl"
-            />
-
-            <div className="relative flex flex-1 flex-col">
+          {/* Minicarrusel de vista previa + enlace general */}
+          <div className="flex w-[296px] shrink-0 flex-col gap-2.5">
+            <div className="relative isolate flex flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-[#061b30] text-white ring-1 ring-inset ring-white/10">
               {leavingIndex !== null && leavingIndex !== activeIndex && (
-                <div
-                  key={`leaving-${leavingIndex}`}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 flex flex-col animate-out fade-out duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] fill-mode-forwards motion-reduce:hidden"
-                >
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden">
                   {renderPreviewContent(leavingIndex)}
                 </div>
               )}
-              <div
+              <Link
                 key={preview.href}
-                className="relative flex flex-1 animate-in flex-col fade-in duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+                href={preview.href}
+                onClick={onClose}
+                className="group absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan-200 motion-safe:animate-in motion-safe:fade-in duration-200"
               >
                 {renderPreviewContent(activeIndex)}
-              </div>
-            </div>
+                <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#061b30]/65 ring-1 ring-white/30 transition-transform group-hover:scale-110">
+                  <ArrowUpRight aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                </span>
+              </Link>
 
-            <div className="relative mt-3 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                {options.map((item, index) => (
+              <div className="relative mx-5 flex h-12 items-center justify-between gap-2 border-t border-white/15">
+                <div className="flex items-center">
+                  {options.map((item, index) => (
+                    <button
+                      key={item.href}
+                      type="button"
+                      onClick={() => goTo(index)}
+                      aria-label={`Ver ${item.label}`}
+                      aria-pressed={index === activeIndex}
+                      className="group grid size-6 place-items-center rounded-full"
+                    >
+                      <span className={`h-1 w-4 rounded-full transition-colors ${index === activeIndex ? 'bg-cyan-300' : 'bg-white/30 group-hover:bg-white/70'}`} />
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-1.5">
                   <button
-                    key={item.href}
                     type="button"
-                    onClick={() => goTo(index)}
-                    aria-label={`Ver ${item.label}`}
-                    aria-pressed={index === activeIndex}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${
-                      index === activeIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'
-                    }`}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex - 1)}
-                  aria-label="Opción anterior"
-                  className="grid size-7 place-items-center rounded-full border border-white/25 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
-                >
-                  <ChevronLeft aria-hidden="true" className="size-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex + 1)}
-                  aria-label="Opción siguiente"
-                  className="grid size-7 place-items-center rounded-full border border-white/25 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
-                >
-                  <ChevronRight aria-hidden="true" className="size-4" />
-                </button>
+                    onClick={() => goTo(activeIndex - 1)}
+                    aria-label="Opción anterior"
+                    className="grid size-8 place-items-center rounded-full border border-white/25 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
+                  >
+                    <ChevronLeft aria-hidden="true" className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goTo(activeIndex + 1)}
+                    aria-label="Opción siguiente"
+                    className="grid size-8 place-items-center rounded-full border border-white/25 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
+                  >
+                    <ChevronRight aria-hidden="true" className="size-4" />
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
 
-          {general && (
-            <Link
-              href={general.href}
-              onClick={onClose}
-              aria-current={isItemActive(general.href) ? 'page' : undefined}
-              className={`flex h-11 items-center justify-center gap-2 rounded-xl px-3 text-xs font-bold text-white transition-all ${
-                isItemActive(general.href)
-                  ? 'bg-[#12568C] ring-2 ring-[#1769AA]/30'
-                  : 'bg-gradient-to-r from-[#1769AA] to-[#12568C] shadow-[0_10px_22px_-14px_rgba(23,105,170,0.9)] hover:from-[#12568C] hover:to-[#1769AA]'
-              }`}
-            >
-              {general.label}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          )}
+            {general && (
+              <Link
+                href={general.href}
+                onClick={onClose}
+                aria-current={isItemActive(general.href) ? 'page' : undefined}
+                className="flex h-11 items-center justify-between rounded-xl bg-[#eaf4fb] px-4 text-[13px] font-semibold text-[#12568C] transition-colors hover:bg-[#d9edf9] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1769AA]"
+              >
+                {general.label}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -1196,11 +1191,12 @@ export function EnhancedHeader() {
 
   // Carrusel de media del menú móvil: rota cada 5 segundos
   useEffect(() => {
+    if (!menuOpen) return
     const interval = setInterval(() => {
       setMobileMediaIndex((prev) => (prev + 1) % mobileMenuMediaItems.length)
     }, 5000)
     return () => clearInterval(interval)
-  }, [])
+  }, [menuOpen])
 
   const companyRef = useRef<HTMLDivElement>(null)
   const servicesRef = useRef<HTMLDivElement>(null)
@@ -1833,8 +1829,10 @@ export function EnhancedHeader() {
                     playsInline
                   />
                 ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
+                    width={640}
+                    height={360}
+                    sizes="(max-width: 640px) 90vw, 480px"
                     src={mobileMenuMediaItems[mobileMediaIndex].image}
                     alt=""
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"

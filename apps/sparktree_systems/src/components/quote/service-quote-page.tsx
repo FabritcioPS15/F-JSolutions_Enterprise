@@ -48,6 +48,7 @@ import {
   HeroTitle,
 } from '@/components/heroes/hero-primitives'
 import { EMPRESA } from '@/lib/constants'
+import { flyToAssistant } from '@/lib/fly-to-assistant'
 import { MAX_QUOTE_SERVICES, readQuoteCart, writeQuoteCart } from '@/lib/quote-cart'
 import type { ServiceCategory } from '@/lib/services'
 import {
@@ -307,7 +308,7 @@ export function ServiceQuotePage({
     setCategory(next)
   }
 
-  const toggleService = (service: QuoteServiceOption) => {
+  const toggleService = (service: QuoteServiceOption, button: HTMLButtonElement) => {
     if (selections.some((selection) => selection.slug === service.slug)) {
       removeSelection(service.slug)
       return
@@ -323,13 +324,14 @@ export function ServiceQuotePage({
     setSelections(next)
     setActiveSlug(service.slug)
     writeQuoteCart(next.map((selection) => selection.slug))
+    flyToAssistant(button.getBoundingClientRect())
   }
 
   const removeSelection = (slug: string) => {
     const remaining = selections.filter((selection) => selection.slug !== slug)
     setSelections(remaining)
     if (slug === activeSlug) setActiveSlug(remaining[0]?.slug ?? null)
-    writeQuoteCart(remaining.map((selection) => selection.slug))
+    writeQuoteCart(remaining.map((selection) => selection.slug), { notifyAddition: false })
   }
 
   const updateScope = (slug: string, patch: Partial<QuoteScope>) => {
@@ -697,7 +699,7 @@ export function ServiceQuotePage({
                               <button
                                 key={service.slug}
                                 type="button"
-                                onClick={() => toggleService(service)}
+                                onClick={(event) => toggleService(service, event.currentTarget)}
                                 aria-pressed={active}
                                 className={cn(
                                   'flex h-full flex-col rounded-xl border p-4 text-left transition',

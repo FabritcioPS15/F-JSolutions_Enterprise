@@ -580,7 +580,7 @@ export function HomePage() {
               <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/soluciones-empresas.gif"
+                  src="/soluciones-empresas.animated.webp"
                   alt="Animación de soluciones tecnológicas para empresas: infraestructura, soporte, seguridad y software trabajando en conjunto."
                   loading="lazy"
                   decoding="async"

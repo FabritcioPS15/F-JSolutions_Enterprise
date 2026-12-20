@@ -107,59 +107,6 @@ const slides: HeroSlide[] = [
   },
 ]
 
-function TypingText({ texts }: { texts: string[] }) {
-  const [textIndex, setTextIndex] = useState(0)
-  const [displayText, setDisplayText] = useState('')
-  const [isDeleting, setIsDeleting] = useState(false)
-  const [isPaused, setIsPaused] = useState(false)
-
-  useEffect(() => {
-    const currentText = texts[textIndex]
-    const typingSpeed = 50
-    const deletingSpeed = 30
-    const pauseDuration = 2000
-
-    if (isPaused) {
-      const pauseTimer = setTimeout(() => {
-        setIsPaused(false)
-        setIsDeleting(true)
-      }, pauseDuration)
-      return () => clearTimeout(pauseTimer)
-    }
-
-    if (isDeleting) {
-      if (displayText.length > 0) {
-        const deleteTimer = setTimeout(() => {
-          setDisplayText(displayText.slice(0, -1))
-        }, deletingSpeed)
-        return () => clearTimeout(deleteTimer)
-      } else {
-        setIsDeleting(false)
-        setTextIndex((prev) => (prev + 1) % texts.length)
-      }
-    } else {
-      if (displayText.length < currentText.length) {
-        const typeTimer = setTimeout(() => {
-          setDisplayText(currentText.slice(0, displayText.length + 1))
-        }, typingSpeed)
-        return () => clearTimeout(typeTimer)
-      } else {
-        setIsPaused(true)
-      }
-    }
-  }, [displayText, isDeleting, isPaused, textIndex, texts])
-
-  return (
-    <span className="inline-flex min-h-5 items-center gap-2">
-      <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#00B8D9]/20 text-[#75D7E8]">
-        <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
-      </span>
-      <span className="leading-snug">{displayText}</span>
-      <span className="inline-block h-4 w-0.5 shrink-0 animate-pulse bg-[#75D7E8]" />
-    </span>
-  )
-}
-
 function BrowserMockup() {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0D2438]/95 shadow-[0_40px_90px_-40px_rgba(2,12,27,0.95)] backdrop-blur">
@@ -273,8 +220,28 @@ function SystemMockup({ title, subtitle }: { title: string; subtitle: string }) 
   )
 }
 
+function CompactHeroVisual({ slide }: { slide: HeroSlide }) {
+  const Icon = slide.icon
+  return (
+    <div aria-hidden="true" className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-1.5 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.8)] lg:hidden">
+      <div className="relative overflow-hidden rounded-[1.35rem] border border-white/[0.06] bg-[#0B2032]/90 px-4 py-4 sm:px-5">
+        <div className="absolute -right-12 -top-16 size-44 rounded-full opacity-30 blur-[55px]" style={{ backgroundColor: slide.glow }} />
+        <div className="relative flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div className="flex min-w-0 items-center gap-2.5"><span className="grid size-8 shrink-0 place-items-center rounded-xl border border-[#75D7E8]/15 bg-[#00B8D9]/10 text-[#75D7E8]"><Icon className="size-4" strokeWidth={1.7} /></span><div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8099AD]">Panel de soluciones</p><p className="truncate text-xs font-bold text-white">{slide.systemTitle}</p></div></div>
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-300/15 bg-emerald-300/[0.07] px-2.5 py-1 text-[9px] font-semibold text-emerald-200"><span className="size-1.5 rounded-full bg-emerald-300" />Activo</span>
+        </div>
+        <div className="relative grid grid-cols-[1fr_auto] items-end gap-4 pt-4">
+          <div><p className="text-[10px] text-[#91A8BA]">{slide.systemSubtitle}</p><div className="mt-3 flex h-11 items-end gap-1.5" aria-hidden="true">{[36, 55, 42, 72, 49, 86, 61, 95, 70, 100, 77, 91, 57, 78, 48, 69, 88, 62].map((height, index) => <span key={index} className="min-w-1 flex-1 rounded-t-sm bg-gradient-to-t from-[#1769AA]/40 to-[#54D7E8]/90" style={{ height: `${height}%`, opacity: 0.45 + (index % 4) * 0.12 }} />)}</div></div>
+          <div className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.035] px-3 py-2"><span className="grid size-6 place-items-center rounded-lg bg-[#00B8D9]/10 text-[#75D7E8]"><Check className="size-3" strokeWidth={2.5} /></span><div><p className="text-[9px] text-[#8FA6BA]">Operación</p><p className="text-[10px] font-bold text-white">Protegida</p></div></div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function ExecutiveHero() {
   const [slideIndex, setSlideIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   const activeIndex = slideIndex % slides.length
   const slide = slides[activeIndex]
 
@@ -283,17 +250,18 @@ export function ExecutiveHero() {
   }, [])
 
   useEffect(() => {
+    if (isPaused) return
     const timer = setInterval(() => {
       setSlideIndex((current) => (current + 1) % slides.length)
     }, 7000)
     return () => clearInterval(timer)
-  }, [])
+  }, [isPaused])
 
   return (
-    <section id="inicio" className="hero-viewport relative isolate overflow-hidden bg-[#0A1C2E] text-white">
+    <section id="inicio" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)} onFocus={() => setIsPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsPaused(false) }} className="hero-viewport relative isolate overflow-hidden bg-[#071827] text-white">
       {/* Fondo: gradientes y retícula */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_75%_10%,#12466F_0%,#0A1C2E_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_80%_45%,#12466F_0%,#0A1C2E_55%,#071827_100%)]" />
         <div className="hero-grid absolute inset-x-0 top-0 h-[520px] opacity-25" />
         <div className="hero-float-soft absolute -right-40 -top-40 size-[620px] rounded-full bg-[#1769AA]/20 blur-[130px]" />
         <div className="hero-float absolute -left-32 top-1/3 size-[360px] rounded-full bg-[#00B8D9]/10 blur-[110px]" />
@@ -305,46 +273,48 @@ export function ExecutiveHero() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A1C2E] to-transparent" />
       </div>
 
-      <div className={`${CONTAINER} flex flex-1 flex-col justify-center py-6 sm:py-8 lg:py-10`}>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+      <div className={`${CONTAINER} flex flex-1 flex-col justify-center py-8 sm:py-12 lg:py-16`}>
+        <div className="grid items-center gap-2 sm:gap-4 lg:grid-cols-[1fr_0.96fr] lg:gap-14">
           <div className="max-w-[660px]">
             <div key={activeIndex} className="animate-in fade-in slide-in-from-bottom-3 duration-500">
-              <h1 className="max-w-[18ch] text-balance font-heading text-[clamp(1.85rem,1.2rem+3.1vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white">
+              <h1 className="max-w-[18ch] text-balance font-heading text-[clamp(2.25rem,1.4rem+4vw,4.65rem)] font-bold leading-[0.99] tracking-[-0.055em] text-white">
                 Impulsamos tu empresa con{' '}
                 <span className="bg-gradient-to-r from-[#75D7E8] via-[#38CBE4] to-[#00B8D9] bg-clip-text text-transparent">
                   {slide.phrase}
                 </span>
               </h1>
 
-              <p className="mt-4 max-w-[54ch] text-[0.95rem] leading-[1.65] text-[#C8D8E6] sm:text-base lg:text-[1.08rem]">
+              <p className="mt-5 max-w-[48ch] text-[0.94rem] leading-[1.7] text-[#B8CAD8] sm:mt-6 sm:text-base lg:text-[1.08rem]">
                 {slide.description}
               </p>
 
-              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-7 flex flex-col items-stretch gap-3 min-[440px]:flex-row min-[440px]:flex-wrap min-[440px]:items-center sm:mt-8">
                 <Link
                   href="/contacto"
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(0,184,217,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none"
+                  className="group inline-flex h-12 items-center justify-between gap-5 rounded-full border border-white/10 bg-gradient-to-r from-[#1769AA] to-[#0F86B8] py-1 pl-5 pr-1 text-sm font-bold text-white shadow-[0_18px_42px_-25px_rgba(0,184,217,0.8),inset_0_1px_0_rgba(255,255,255,0.24)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] min-[440px]:justify-center min-[440px]:gap-2 min-[440px]:px-5 motion-reduce:transition-none"
                 >
                   Solicitar asesoría
-                  <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15"><ArrowRight aria-hidden="true" className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5" /></span>
                 </Link>
                 <Link
                   href={slide.href}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-6 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] motion-reduce:transition-none"
+                  className="group inline-flex h-12 items-center justify-between gap-5 rounded-full border border-white/15 bg-white/[0.045] py-1 pl-5 pr-1 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.08] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E] min-[440px]:justify-center min-[440px]:gap-2 min-[440px]:px-5 motion-reduce:transition-none"
                 >
                   {slide.cta}
-                  <ArrowUpRight aria-hidden="true" className="size-4 text-[#75D7E8] transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.07]"><ArrowUpRight aria-hidden="true" className="size-4 text-[#75D7E8] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-px" /></span>
                 </Link>
               </div>
 
             </div>
 
-            <div className="mt-5 flex items-center text-[12px] font-medium text-[#B2C7DA]">
-              <TypingText texts={TRUST_ITEMS} />
+            <CompactHeroVisual slide={slide} />
+
+            <div className="mt-6 grid max-w-xl grid-cols-1 gap-x-4 gap-y-2.5 text-[11px] font-medium text-[#B2C7DA] min-[420px]:grid-cols-2 sm:mt-8 sm:grid-cols-3">
+              {TRUST_ITEMS.slice(0, 3).map((item) => <span key={item} className="flex items-center gap-2"><span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#00B8D9]/15 text-[#75D7E8]"><Check className="size-2.5" strokeWidth={3} /></span>{item}</span>)}
             </div>
 
             {/* Controles del carrusel */}
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-3 sm:mt-7">
               <div className="flex items-center gap-1.5" role="tablist" aria-label="Categorías de servicio">
                 {slides.map((item, index) => (
                   <button
@@ -355,8 +325,8 @@ export function ExecutiveHero() {
                     aria-label={`Ver ${item.category}`}
                     onClick={() => goTo(index)}
                     className={cn(
-                      'h-1.5 rounded-full transition-all duration-300',
-                      index === activeIndex ? 'w-7 bg-[#00B8D9]' : 'w-3 bg-white/25 hover:bg-white/45'
+                      'relative h-11 min-w-3 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] after:absolute after:left-0 after:top-1/2 after:h-1.5 after:-translate-y-1/2 after:rounded-full after:transition-all after:duration-500 after:content-[""]',
+                      index === activeIndex ? 'w-8 after:w-8 after:bg-[#53DBEA]' : 'w-4 after:w-3 after:bg-white/25 hover:after:bg-white/45'
                     )}
                   />
                 ))}
@@ -366,7 +336,7 @@ export function ExecutiveHero() {
                   type="button"
                   onClick={() => goTo(activeIndex - 1)}
                   aria-label="Anterior"
-                  className="grid size-8 place-items-center rounded-lg border border-white/15 text-white/70 transition-colors hover:border-white/35 hover:text-white"
+                  className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.035] text-white/70 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:scale-95"
                 >
                   <ChevronLeft className="size-4" />
                 </button>
@@ -374,7 +344,7 @@ export function ExecutiveHero() {
                   type="button"
                   onClick={() => goTo(activeIndex + 1)}
                   aria-label="Siguiente"
-                  className="grid size-8 place-items-center rounded-lg border border-white/15 text-white/70 transition-colors hover:border-white/35 hover:text-white"
+                  className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.035] text-white/70 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:scale-95"
                 >
                   <ChevronRight className="size-4" />
                 </button>
@@ -387,14 +357,16 @@ export function ExecutiveHero() {
 
           {/* Composición de productos digitales (desktop) */}
           <div className="relative hidden min-h-[520px] lg:block" aria-hidden="true">
-            <div className="hero-float absolute left-0 top-6 w-[86%]">
-              <BrowserMockup />
-            </div>
-            <div className="hero-float-soft absolute -bottom-2 right-0 w-[64%]">
-              <PortalMockup />
-            </div>
-            <div key={activeIndex} className="hero-float absolute -top-3 right-6 w-[46%] animate-in fade-in duration-500">
-              <SystemMockup title={slide.systemTitle} subtitle={slide.systemSubtitle} />
+            <div className="absolute inset-4 rounded-[2.5rem] border border-white/[0.07] bg-gradient-to-br from-white/[0.08] to-white/[0.015] shadow-[0_40px_100px_-45px_rgba(0,0,0,0.9)]" />
+            <div className="absolute right-[8%] top-[8%] size-[360px] rounded-full blur-[100px] transition-colors duration-700" style={{ backgroundColor: slide.glow, opacity: 0.45 }} />
+            <div key={activeIndex} className="relative z-10 flex min-h-[520px] flex-col justify-center px-8 py-12 animate-in fade-in slide-in-from-right-3 duration-500">
+              <div className="mb-4 flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8FA6BA]">Soluciones para empresas</span><span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-bold text-emerald-200">DISPONIBLE</span></div>
+              <div className="relative mx-auto w-full max-w-[500px]">
+                <div className="absolute -left-5 top-10 z-20 w-[52%] -rotate-3 drop-shadow-2xl"><BrowserMockup /></div>
+                <div className="ml-auto w-[78%] rotate-2 drop-shadow-2xl"><PortalMockup /></div>
+                <div className="relative z-30 mt-[-4px] ml-auto w-[70%] -rotate-1"><SystemMockup title={slide.systemTitle} subtitle={slide.systemSubtitle} /></div>
+              </div>
+              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5"><p className="text-xs text-[#AFC1D0]">Tecnología que impulsa tu operación</p><span className="text-xs font-bold tracking-widest text-[#75D7E8]">{String(activeIndex + 1).padStart(2, '0')} <span className="text-white/30">/</span> 0{slides.length}</span></div>
             </div>
           </div>
         </div>
@@ -402,3 +374,4 @@ export function ExecutiveHero() {
     </section>
   )
 }
+
