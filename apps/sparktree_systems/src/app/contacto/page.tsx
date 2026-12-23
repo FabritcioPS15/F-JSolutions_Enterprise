@@ -1,30 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { ContactPage } from '@/components/sections/contact-page'
 import { breadcrumbSchema, organizationSchema } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 const title = 'Contacto y ventas | SparkTree Systems'
 const description =
   'Hablemos de tu proyecto. Contacta a SparkTree Systems para cotizaciones de equipos, soporte TI, redes, infraestructura o desarrollo de software. Respuesta en menos de 24 horas hábiles.'
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/contacto' },
-  openGraph: {
-    title,
-    description,
-    url: '/contacto',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+export const metadata: Metadata = pageMetadata({
+  title: title,
+  description: description,
+  path: '/contacto',
+  image: '/contacto/opengraph-image',
+})
 
 const contactJsonLd = {
   '@context': 'https://schema.org',

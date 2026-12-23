@@ -1,30 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { ServicePage } from '@/components/service-page'
 import { breadcrumbSchema, ORGANIZATION_ID } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 const title = 'Soporte TI para empresas | Mesa de ayuda y visitas en sitio'
 const description =
   'Soporte técnico remoto y presencial, mantenimiento preventivo, configuración de software e impresoras y planes mensuales con SLA por escrito para empresas en Lima y todo el Perú.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Soporte TI para empresas | SparkTree Systems',
-  description,
-  alternates: { canonical: '/soporte-ti' },
-  openGraph: {
-    title,
-    description,
-    url: '/soporte-ti',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+  description: description,
+  path: '/soporte-ti',
+  image: '/soporte-ti/opengraph-image',
+})
 
 const supportServiceJsonLd = {
   '@context': 'https://schema.org',

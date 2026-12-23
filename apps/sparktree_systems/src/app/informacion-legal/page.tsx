@@ -1,33 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { Building2 } from 'lucide-react'
 import { LegalPage, type LegalSection } from '@/components/legal-page'
 import { EMPRESA, EMPRESA_RUC } from '@/lib/constants'
-import { SITE_NAME, SOCIAL_IMAGE } from '@/lib/site'
 
 const TITLE = 'Información legal | SparkTree Systems'
 const DESCRIPTION =
   'Datos de la empresa, canales de atención, facturación electrónica, libro de reclamaciones y demás información legal de SparkTree Systems.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/informacion-legal' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: '/informacion-legal',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-    images: [SOCIAL_IMAGE],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [SOCIAL_IMAGE.url],
-  },
-}
+  path: '/informacion-legal',
+  image: '/informacion-legal/opengraph-image',
+})
 
 const sections: LegalSection[] = [
   {

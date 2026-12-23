@@ -5,10 +5,12 @@ import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { HERO_BODY, HeroLead, HeroTitle } from '@/components/heroes/hero-primitives'
 
 export const metadata: Metadata = {
-  title: 'Articulo | SparkTree Systems',
+  title: 'Artículo próximamente | SparkTree Systems',
+  robots: { index: false, follow: true },
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   return (
     <main className="min-h-screen bg-card text-foreground">
       <EnhancedHeader />
@@ -21,7 +23,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           Volver al blog
         </Link>
         <HeroTitle size="lg" className="max-w-none">
-          Blog: {params.slug}
+          Blog: {slug}
         </HeroTitle>
         <HeroLead>Este artículo estará disponible próximamente.</HeroLead>
       </article>

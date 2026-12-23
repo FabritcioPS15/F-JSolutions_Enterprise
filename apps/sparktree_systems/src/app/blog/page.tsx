@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, BookOpen } from 'lucide-react'
@@ -5,19 +6,12 @@ import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EditorialHero } from '@/components/heroes'
 import { HERO_CONTAINER } from '@/components/heroes/hero-primitives'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog | SparkTree Systems',
   description: 'Artículos y noticias sobre tecnología, soporte TI, ciberseguridad y más.',
-  alternates: { canonical: '/blog' },
-  openGraph: {
-    title: 'Blog | SparkTree Systems',
-    description: 'Artículos y noticias sobre tecnología, soporte TI, ciberseguridad y más.',
-    url: '/blog',
-    siteName: 'SparkTree Systems',
-    locale: 'es_PE',
-    type: 'website',
-  },
-}
+  path: '/blog',
+  image: '/blog/opengraph-image',
+})
 
 export default function BlogPage() {
   return (

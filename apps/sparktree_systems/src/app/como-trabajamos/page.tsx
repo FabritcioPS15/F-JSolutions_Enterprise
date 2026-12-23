@@ -1,30 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { HowWeWorkPage } from '@/components/sections/how-we-work-page'
 import { breadcrumbSchema } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 const title = 'Cómo trabajamos | Metodología y garantías'
 const description =
   'Conoce la metodología de SparkTree Systems: diagnóstico sin costo, propuestas claras con alcance cerrado, implementación por fases, actas de entrega y acompañamiento continuo.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Cómo Trabajamos | Metodología y Garantías | SparkTree Systems',
-  description,
-  alternates: { canonical: '/como-trabajamos' },
-  openGraph: {
-    title,
-    description,
-    url: '/como-trabajamos',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+  description: description,
+  path: '/como-trabajamos',
+  image: '/como-trabajamos/opengraph-image',
+})
 
 const pageJsonLd = {
   '@context': 'https://schema.org',

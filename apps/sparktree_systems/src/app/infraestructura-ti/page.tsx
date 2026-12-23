@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { ServicePage } from '@/components/service-page'
 import { getStoreServicesByCategory } from '@/lib/service-offerings'
 import { breadcrumbSchema, ORGANIZATION_ID } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 60
 
@@ -10,24 +11,12 @@ const title = 'Infraestructura TI para empresas | Redes, servidores y cableado'
 const description =
   'Redes, Wi-Fi, cableado estructurado, servidores y equipamiento tecnológico para empresas. Diseñamos e implementamos una infraestructura estable, segura y escalable.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Infraestructura TI para empresas | SparkTree Systems',
-  description,
-  alternates: { canonical: '/infraestructura-ti' },
-  openGraph: {
-    title,
-    description,
-    url: '/infraestructura-ti',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+  description: description,
+  path: '/infraestructura-ti',
+  image: '/infraestructura-ti/opengraph-image',
+})
 
 const infrastructureJsonLd = {
   '@context': 'https://schema.org',

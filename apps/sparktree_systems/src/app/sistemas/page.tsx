@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { ServicePage } from '@/components/service-page'
 import { getStoreServicesByCategory } from '@/lib/service-offerings'
 import { breadcrumbSchema, ORGANIZATION_ID } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 60
 
@@ -10,24 +11,12 @@ const title = 'Desarrollo de software a medida | SparkTree Systems'
 const description =
   'Páginas web, sistemas a medida, ERP, automatización de procesos e integraciones para empresas. Desarrollo por etapas, con alcance claro y soporte posterior.'
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/sistemas' },
-  openGraph: {
-    title,
-    description,
-    url: '/sistemas',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+export const metadata: Metadata = pageMetadata({
+  title: title,
+  description: description,
+  path: '/sistemas',
+  image: '/sistemas/opengraph-image',
+})
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',

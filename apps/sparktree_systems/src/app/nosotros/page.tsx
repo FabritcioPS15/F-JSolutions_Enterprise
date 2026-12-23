@@ -1,30 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { AboutPage } from '@/components/sections/about-page'
 import { breadcrumbSchema, organizationSchema } from '@/lib/structured-data'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 
 const title = 'Sobre nosotros, proyectos y experiencia | SparkTree Systems'
 const description =
   'Conoce a SparkTree Systems: nuestro equipo, proyectos y experiencia en infraestructura TI, soporte y desarrollo de software. Cómo trabajamos, preguntas frecuentes y contacto.'
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/nosotros' },
-  openGraph: {
-    title,
-    description,
-    url: '/nosotros',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+export const metadata: Metadata = pageMetadata({
+  title: title,
+  description: description,
+  path: '/nosotros',
+  image: '/nosotros/opengraph-image',
+})
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',

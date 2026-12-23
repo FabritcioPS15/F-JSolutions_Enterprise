@@ -1,29 +1,17 @@
 import type { Metadata } from 'next'
 import { getServicePathFor, type ServiceDefinition } from './services'
 import { SITE_NAME } from './site'
+import { pageMetadata } from './page-metadata'
 
 export function getServiceMetadata(service: ServiceDefinition): Metadata {
   const path = getServicePathFor(service)
-  const title = `${service.title} | SparkTree Systems`
-
-  return {
-    title,
+  return pageMetadata({
+    title: `${service.title} | SparkTree Systems`,
     description: service.summary,
-    alternates: { canonical: path },
-    openGraph: {
-      title,
-      description: service.summary,
-      url: path,
-      siteName: SITE_NAME,
-      locale: 'es_PE',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description: service.summary,
-    },
-  }
+    path,
+    image: `${path}/opengraph-image`,
+    imageAlt: `${SITE_NAME} — ${service.title}`,
+  })
 }
 
 export function getServiceNotFoundMetadata(): Metadata {

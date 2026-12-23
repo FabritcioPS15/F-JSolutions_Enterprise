@@ -283,6 +283,7 @@ export function HomePage() {
                           alt={category.imageAlt}
                           fill
                           sizes="(min-width: 768px) 45vw, calc(100vw - 48px)"
+                          loading="lazy"
                           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                         />
                       </div>

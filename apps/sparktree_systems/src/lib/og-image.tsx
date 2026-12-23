@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import { SITE_NAME, SITE_URL } from './site'
+import { OG_SIZE } from './social-image'
 
-export const OG_SIZE = { width: 1200, height: 630 } as const
+export { OG_SIZE } from './social-image'
 
 const DOMAIN = SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
@@ -12,7 +13,12 @@ let logoDataUrl: string | null = null
 function getLogoDataUrl(): string | null {
   if (logoDataUrl !== null) return logoDataUrl || null
   try {
-    const file = path.join(process.cwd(), 'public', 'brand', 'sparktree-systems-on-dark.png')
+    const logoPath = path.join('public', 'brand', 'sparktree-systems-on-dark.png')
+    const file = [
+      path.join(process.cwd(), logoPath),
+      path.join(process.cwd(), 'apps', 'sparktree_systems', logoPath),
+    ].find(existsSync)
+    if (!file) return null
     logoDataUrl = `data:image/png;base64,${readFileSync(file).toString('base64')}`
   } catch {
     logoDataUrl = ''
@@ -70,7 +76,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
           {logo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} width={190} height={52} alt={SITE_NAME} />
+            <img src={logo} width={228} height={52} alt={SITE_NAME} />
           ) : (
             <div
               style={{

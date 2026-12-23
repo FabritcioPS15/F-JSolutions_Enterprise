@@ -418,6 +418,7 @@ export function AboutPage() {
             src="/images/heros/Proyectosyexperiencia.jpg"
             alt="Proyectos y experiencia"
             fill
+            loading="lazy"
             className="object-cover opacity-30"
             sizes="100vw"
           />

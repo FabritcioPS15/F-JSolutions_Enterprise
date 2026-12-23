@@ -1,31 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { ServicesPage } from '@/components/sections/services-page'
 import { servicesFaqs } from '@/lib/faqs'
 import { breadcrumbSchema, faqSchema } from '@/lib/structured-data'
-import { SITE_NAME } from '@/lib/site'
 
 const title = 'Servicios TI para empresas | SparkTree Systems'
 const description =
   'Soporte TI, redes, servidores, ciberseguridad, respaldos y desarrollo de software. Planes para empresas con diagnóstico sin costo.'
 
-export const metadata: Metadata = {
-  title: 'Servicios TI para empresas',
-  description,
-  alternates: { canonical: '/servicios' },
-  openGraph: {
-    title,
-    description,
-    url: '/servicios',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-}
+export const metadata: Metadata = pageMetadata({
+  title,
+  description: description,
+  path: '/servicios',
+  image: '/servicios/opengraph-image',
+})
 
 const breadcrumbs = breadcrumbSchema([
   { name: 'Inicio', path: '/' },

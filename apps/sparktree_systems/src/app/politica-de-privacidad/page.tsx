@@ -1,33 +1,19 @@
+import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { ShieldCheck } from 'lucide-react'
 import { LegalPage, type LegalSection } from '@/components/legal-page'
 import { EMPRESA } from '@/lib/constants'
-import { SITE_NAME, SOCIAL_IMAGE } from '@/lib/site'
 
 const TITLE = 'Política de privacidad | SparkTree Systems'
 const DESCRIPTION =
   'Conoce qué datos personales recopila SparkTree Systems, con qué finalidad los usa, cuánto tiempo los conserva y cómo puedes ejercer tus derechos.'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/politica-de-privacidad' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: '/politica-de-privacidad',
-    siteName: SITE_NAME,
-    locale: 'es_PE',
-    type: 'website',
-    images: [SOCIAL_IMAGE],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [SOCIAL_IMAGE.url],
-  },
-}
+  path: '/politica-de-privacidad',
+  image: '/politica-de-privacidad/opengraph-image',
+})
 
 const sections: LegalSection[] = [
   {
