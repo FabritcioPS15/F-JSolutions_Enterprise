@@ -21,36 +21,60 @@ const items = [
     icon: LayoutDashboard,
     exact: true,
     desc: 'Estado general de tu cuenta',
+    color: 'from-slate-700 to-slate-800',
+    activeBg: 'bg-slate-700/12',
+    activeText: 'text-slate-700',
+    iconBg: 'from-slate-700 to-slate-800',
   },
   {
     href: '/portal/solicitudes',
     label: 'Solicitudes',
     icon: Ticket,
     desc: 'Historial de solicitudes',
+    color: 'from-amber-700 to-amber-800',
+    activeBg: 'bg-amber-700/12',
+    activeText: 'text-amber-700',
+    iconBg: 'from-amber-700 to-amber-800',
   },
   {
     href: '/portal/cotizaciones',
     label: 'Cotizaciones',
     icon: FileText,
     desc: 'Presupuestos recibidos',
+    color: 'from-teal-700 to-teal-800',
+    activeBg: 'bg-teal-700/12',
+    activeText: 'text-teal-700',
+    iconBg: 'from-teal-700 to-teal-800',
   },
   {
     href: '/portal/proyectos',
     label: 'Proyectos',
     icon: FolderKanban,
     desc: 'Proyectos y servicios activos',
+    color: 'from-rose-800 to-rose-900',
+    activeBg: 'bg-rose-800/12',
+    activeText: 'text-rose-800',
+    iconBg: 'from-rose-800 to-rose-900',
   },
   {
     href: '/portal/infraestructura',
     label: 'Infraestructura',
     icon: Server,
     desc: 'Equipos, redes y seguridad',
+    color: 'from-emerald-700 to-emerald-800',
+    activeBg: 'bg-emerald-700/12',
+    activeText: 'text-emerald-700',
+    iconBg: 'from-emerald-700 to-emerald-800',
   },
   {
     href: '/portal/servicios',
     label: 'Servicios',
     icon: Wrench,
     desc: 'Servicios contratados',
+    color: 'from-violet-700 to-violet-800',
+    activeBg: 'bg-violet-700/12',
+    activeText: 'text-violet-700',
+    iconBg: 'from-violet-700 to-violet-800',
   },
 ]
 
@@ -79,7 +103,7 @@ export function ClientSidebar({ isStaff = false }: { isStaff?: boolean }) {
               <p className="text-[10px] font-medium text-white/80">Clientes SparkTree</p>
             </div>
           </div>
-          {items.map(({ href, label, icon: Icon, exact, desc }) => {
+          {items.map(({ href, label, icon: Icon, exact, desc, color, activeBg, activeText, iconBg }) => {
             const active = isActive(href, exact)
             return (
               <Link
@@ -89,7 +113,7 @@ export function ClientSidebar({ isStaff = false }: { isStaff?: boolean }) {
                 className={cn(
                   'group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-200',
                   active
-                    ? 'bg-[var(--portal-accent,#1769AA)]/12 text-[var(--portal-accent,#1769AA)] shadow-sm'
+                    ? `${activeBg} ${activeText} shadow-sm`
                     : 'text-foreground/80 hover:bg-muted/60 hover:text-foreground'
                 )}
               >
@@ -98,13 +122,12 @@ export function ClientSidebar({ isStaff = false }: { isStaff?: boolean }) {
                     'grid size-9 shrink-0 place-items-center rounded-lg transition-all duration-200',
                     active
                       ? 'text-white shadow-md'
-                      : 'bg-[var(--portal-accent,#1769AA)]/10 text-[var(--portal-accent,#1769AA)] group-hover:bg-[var(--portal-accent,#1769AA)]/15'
+                      : `bg-gradient-to-br ${color} text-white group-hover:scale-105`
                   )}
                   style={
                     active
                       ? {
-                          background:
-                            'linear-gradient(135deg, var(--portal-accent, #1769AA), var(--portal-accent-dark, #12568C))',
+                          background: `linear-gradient(135deg, var(--tw-gradient-from), var(--tw-gradient-to))`,
                         }
                       : undefined
                   }
@@ -116,14 +139,14 @@ export function ClientSidebar({ isStaff = false }: { isStaff?: boolean }) {
                   <span
                     className={cn(
                       'block truncate text-[10px] font-normal',
-                      active ? 'text-[var(--portal-accent,#1769AA)]/75' : 'text-muted-foreground'
+                      active ? `${activeText}/75` : 'text-muted-foreground'
                     )}
                   >
                     {desc}
                   </span>
                 </span>
                 {active && (
-                  <span className="size-2 rounded-full bg-[var(--portal-accent,#1769AA)]" />
+                  <span className={cn('size-2 rounded-full', activeText.replace('/12', ''))} />
                 )}
               </Link>
             )
