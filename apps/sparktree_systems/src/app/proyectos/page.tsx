@@ -4,9 +4,9 @@ import { ProjectsPage } from '@/components/sections/projects-page'
 import { breadcrumbSchema } from '@/lib/structured-data'
 import { SITE_URL } from '@/lib/site'
 
-const title = 'Proyectos y experiencia | SparkTree Systems'
+const title = 'Proyectos y productos | SparkTree Systems'
 const description =
-  'Cómo documentamos los proyectos de SparkTree Systems: alcance real, resultados verificables y autorización del cliente antes de publicar cada caso.'
+  'Conoce SparkBots, EDSUMI y nuestros sistemas para restaurantes, colegios e inventarios, con ejemplos de aplicación.'
 
 export const metadata: Metadata = pageMetadata({
   title: title,
@@ -25,7 +25,7 @@ const projectsJsonLd = {
 
 const breadcrumbs = breadcrumbSchema([
   { name: 'Inicio', path: '/' },
-  { name: 'Proyectos', path: '/proyectos' },
+  { name: 'Proyectos y productos', path: '/proyectos' },
 ])
 
 export default function ProyectosRoute() {

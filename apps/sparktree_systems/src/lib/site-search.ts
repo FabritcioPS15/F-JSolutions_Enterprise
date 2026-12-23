@@ -1,6 +1,7 @@
 import { categories as catalogCategories } from './catalog'
 import { getServicePathFor, serviceDefinitions, type ServiceCategory } from './services'
 import { storeUrl } from './store-url'
+import { showcaseProducts } from './showcase'
 
 export type SiteSearchType = 'system' | 'service' | 'category' | 'page' | 'legal'
 
@@ -181,10 +182,10 @@ const staticPages: StaticPage[] = [
     keywords: ['empresa', 'nosotros', 'quienes somos', 'equipo', 'historia', 'fj'],
   },
   {
-    title: 'Proyectos y experiencia',
+    title: 'Proyectos y productos',
     href: '/proyectos',
-    description: 'Casos de éxito y sectores atendidos.',
-    keywords: ['proyectos', 'casos', 'experiencia', 'portafolio', 'clientes', 'exito'],
+    description: 'Productos digitales y ejemplos de aplicación empresarial.',
+    keywords: ['proyectos', 'productos', 'casos', 'portafolio', 'software'],
   },
   {
     title: 'Cómo trabajamos',
@@ -291,6 +292,15 @@ function buildIndex(): SiteSearchEntry[] {
   return [
     ...serviceEntries,
     ...categoryEntries,
+    ...showcaseProducts.map((product): SiteSearchEntry => ({
+      id: `product-${product.slug}`,
+      type: 'page',
+      title: product.name,
+      description: product.description,
+      href: `/proyectos#${product.slug}`,
+      keywords: [product.category, ...product.features],
+      image: `/images/productos/${product.slug}.svg`,
+    })),
     ...pageEntries,
     ...legalEntries,
   ]

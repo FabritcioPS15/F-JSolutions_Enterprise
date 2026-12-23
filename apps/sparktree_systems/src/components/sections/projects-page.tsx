@@ -5,7 +5,6 @@ import {
   FileCheck2,
   Layers,
   Lock,
-  ShieldCheck,
   Target,
 } from 'lucide-react'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
@@ -13,6 +12,8 @@ import { EditorialHero } from '@/components/heroes'
 import { HeroAction } from '@/components/heroes/hero-primitives'
 import { Reveal } from '@/components/home/reveal'
 import { MediaBand } from '@/components/sections/media-band'
+import { ProjectCards } from '@/components/sections/showcase-cards'
+import { ProductsSection } from '@/components/home/products-section'
 import { ProcessSequence } from '@/components/ui/process-sequence'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
@@ -40,21 +41,6 @@ const caseFields = [
   },
 ]
 
-const caseSlots = [
-  {
-    sector: 'Caso 01',
-    title: 'Espacio reservado para el primer proyecto publicado',
-  },
-  {
-    sector: 'Caso 02',
-    title: 'Espacio reservado para el siguiente proyecto',
-  },
-  {
-    sector: 'Caso 03',
-    title: 'Espacio reservado para el siguiente proyecto',
-  },
-]
-
 export function ProjectsPage() {
   return (
     <div className="min-h-screen bg-card text-foreground selection:bg-[#1769AA]/15 selection:text-blue-ink">
@@ -65,16 +51,16 @@ export function ProjectsPage() {
           id="hero-proyectos"
           title={
             <>
-              Proyectos y experiencia, <span className="text-blue-ink">documentados con rigor</span>
+              Proyectos y <span className="text-blue-ink">productos</span>
             </>
           }
-          description="Publicamos un proyecto solo cuando el alcance es real, los resultados se pueden sustentar y el cliente autoriza su difusión. Mientras preparamos los primeros casos, aquí está el estándar con el que documentamos cada implementación."
+          description="Conoce nuestros productos digitales y explora ejemplos de cómo pueden resolver retos empresariales."
           backgroundImage="/images/heros/Consultoriayproyectos.jpg"
           meta={[
-            'Casos publicados con autorización',
-            'Resultados verificables, sin estimaciones',
+            'Casos ilustrativos',
+            'Soluciones para empresas',
             'Documentación técnica por proyecto',
-            'Nombres y logos según consentimiento',
+            'Productos y funcionalidades',
           ]}
           actions={
             <div className="flex flex-wrap items-center gap-3">
@@ -151,65 +137,25 @@ export function ProjectsPage() {
 
         <MediaBand
           eyebrow="Documentación de proyecto"
-          title="Cada caso se sustenta con alcance, entregables y resultados verificables."
+          title="Explora soluciones para ventas, educación y operaciones."
           media={{
             type: 'gif',
-            src: '/consultoria-proyectos.animated.webp',
+            src: '/images/secciones/proyectos-documentacion.webp',
             alt: 'Animación de consultoría y gestión de proyectos tecnológicos con tableros y cronogramas.',
           }}
           chips={['Contexto', 'Reto', 'Solución', 'Resultados']}
           action={{ label: 'Cuéntanos tu proyecto', href: '/contacto' }}
         />
 
-        {/* Casos en preparación */}
         <section className="bg-card py-16 sm:py-20" aria-labelledby="casos-title">
           <div className={CONTAINER}>
-            <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">Publicación progresiva</p>
-                <h2 id="casos-title" className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  Casos en preparación
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Estos espacios se completarán con proyectos reales a medida que sus fichas sean validadas por el
-                  cliente. No anticipamos contenido para llenar la página.
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-border bg-muted px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/70">
-                <ShieldCheck className="size-3.5 text-[#0E7490]" />
-                Contenido verificado
-              </span>
-            </Reveal>
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {caseSlots.map((slot, index) => (
-                <Reveal key={index} delay={index * 70} className="h-full">
-                  <div className="flex h-full min-h-[220px] flex-col justify-between rounded-2xl border border-dashed border-[#1769AA]/30 bg-muted/60 p-5">
-                    <div>
-                      <span className="inline-flex rounded-full bg-tint-blue px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-blue-ink">
-                        {slot.sector}
-                      </span>
-                      <p className="mt-4 font-heading text-sm font-bold leading-snug text-foreground/80">
-                        {slot.title}
-                      </p>
-                    </div>
-                    <div className="space-y-2" aria-hidden="true">
-                      {['Contexto', 'Reto', 'Solución', 'Resultados'].map((field) => (
-                        <div key={field} className="flex items-center gap-2">
-                          <span className="h-1 w-1 rounded-full bg-[#1769AA]/40" />
-                          <span className="h-1.5 flex-1 rounded-full bg-[#1769AA]/10" />
-                          <span className="w-14 text-[8px] font-semibold uppercase tracking-wide text-muted-foreground/70">
-                            {field}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">Aplicaciones posibles</p>
+            <h2 id="casos-title" className="mt-2 font-heading text-2xl font-bold text-foreground sm:text-3xl">Proyectos de ejemplo</h2>
+            <p className="mb-10 mt-3 text-sm text-muted-foreground">Escenarios ilustrativos que muestran cómo se utilizaría cada solución.</p>
+            <ProjectCards />
           </div>
         </section>
+        <ProductsSection />
 
         {/* CTA */}
         <section className="bg-[#0B2236] py-16 text-white sm:py-20" aria-labelledby="proyectos-cta-title">

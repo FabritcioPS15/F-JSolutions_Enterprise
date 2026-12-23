@@ -104,7 +104,7 @@ export function LandingPage() {
               <Feature icon={<Code2 />} title="Desarrollo de sistemas" copy="Software a la medida" onClick={() => { window.location.href = '/sistemas' }} />
             </Reveal>
             <Reveal className="h-full" delay={210}>
-              <Feature icon={<FolderKanban />} title="Proyectos y experiencia" copy="Casos de éxito y sectores" onClick={() => { window.location.href = '/proyectos' }} />
+              <Feature icon={<FolderKanban />} title="Proyectos y productos" copy="Proyectos y soluciones digitales" onClick={() => { window.location.href = '/proyectos' }} />
             </Reveal>
           </div>
         </div>

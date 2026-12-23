@@ -300,7 +300,7 @@ export function AboutPage() {
           <>
             <HeroAction href="/contacto">Hablemos de tu proyecto</HeroAction>
             <HeroAction href="/proyectos" variant="secondary">
-              Ver proyectos y experiencia
+              Ver proyectos y productos
             </HeroAction>
           </>
         }
@@ -411,12 +411,12 @@ export function AboutPage() {
         action={{ label: 'Conocer cómo trabajamos', href: '/como-trabajamos' }}
       />
 
-      {/* Proyectos y experiencia */}
+      {/* Proyectos y productos */}
       <section id="proyectos" className="scroll-mt-32 border-y border-border bg-muted relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
             src="/images/heros/Proyectosyexperiencia.jpg"
-            alt="Proyectos y experiencia"
+            alt="Proyectos y productos"
             fill
             loading="lazy"
             className="object-cover opacity-30"
@@ -428,7 +428,7 @@ export function AboutPage() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-ink">
-                Proyectos y experiencia
+                Proyectos y productos
               </p>
               <h2 className="mt-3 font-heading text-[clamp(1.8rem,1.1rem+2.2vw,2.85rem)] font-bold leading-[1.08] tracking-[-0.045em] text-foreground">
                 Casos donde la tecnología tenía que funcionar.

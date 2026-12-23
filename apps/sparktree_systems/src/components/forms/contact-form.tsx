@@ -17,6 +17,7 @@ import {
   Send,
 } from 'lucide-react'
 import { isEmail } from '@fj-solutions/contracts/domain'
+import { showcaseProducts } from '@/lib/showcase'
 
 type ContactFormData = {
   name: string
@@ -84,6 +85,17 @@ export function ContactForm() {
   const topicButtonRef = useRef<HTMLButtonElement>(null)
   const topicLabelId = useId()
   const topicListboxId = useId()
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('producto')
+    const product = showcaseProducts.find((item) => item.slug === slug)
+    if (!product) return
+    setForm((current) => ({
+      ...current,
+      topic: 'software',
+      message: `Me interesa recibir información sobre ${product.name}.`,
+    }))
+  }, [])
 
   const selectedTopic = topics.find((topic) => topic.value === form.topic) ?? topics[0]
   const SelectedTopicIcon = selectedTopic.icon

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11263c"/><stop offset="1" stop-color="#287b70"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern>
+    <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/><rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="610" cy="18" r="110" fill="#b8f1dd" opacity=".16"/>
+  <circle cx="30" cy="347" r="85" fill="#b8f1dd" opacity=".12"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="55" y="48" width="540" height="276" rx="17" fill="#061726" opacity=".35" filter="url(#shadow)"/>
+    <rect x="45" y="37" width="550" height="281" rx="15" fill="#f1f6fa" />
+    <rect x="45" y="37" width="550" height="31" rx="15" fill="#ffffff" /><rect x="45" y="53" width="550" height="15" rx="0" fill="#ffffff" />
+    <circle cx="61" cy="52" r="4" fill="#fa8072"/><circle cx="74" cy="52" r="4" fill="#e9b94c"/><circle cx="87" cy="52" r="4" fill="#53bc92"/>
+    <rect x="114" y="46" width="185" height="12" rx="6" fill="#edf2f6" />
+    <rect x="45" y="68" width="138" height="250" rx="0" fill="#18344c" /><rect x="45" y="298" width="138" height="20" rx="12" fill="#18344c" />
+    <rect x="58" y="82" width="23" height="23" rx="6" fill="#287b70" /><path d="M64 94l5 -7 6 7 -6 6Z" fill="#fff" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="98" font-size="12" fill="#ffffff" font-weight="750">Colegios</text>
+    <rect x="55" y="119" width="118" height="24" rx="6" fill="#287b70" /><text x="66" y="135" font-size="10" fill="#ffffff" font-weight="600">Panel general</text>
+    <circle cx="65" cy="159" r="3" fill="#b8f1dd"/><text x="75" y="162" font-size="10" fill="#c6d7e5" font-weight="600">Resumen</text><circle cx="65" cy="183" r="3" fill="#b8f1dd"/><text x="75" y="186" font-size="10" fill="#c6d7e5" font-weight="600">Gestión</text><circle cx="65" cy="207" r="3" fill="#b8f1dd"/><text x="75" y="210" font-size="10" fill="#c6d7e5" font-weight="600">Reportes</text>
+    <text x="199" y="92" font-size="16" fill="#18344c" font-weight="750">Gestión académica</text>
+    <rect x="199" y="105" width="111" height="53" rx="8" fill="#ffffff" stroke="#dce6ee"/><text x="209" y="122" font-size="9" fill="#526b80" font-weight="600">Estudiantes</text><text x="209" y="145" font-size="19" fill="#287b70" font-weight="750">320</text><rect x="320" y="105" width="111" height="53" rx="8" fill="#ffffff" stroke="#dce6ee"/><text x="330" y="122" font-size="9" fill="#526b80" font-weight="600">Asistencia</text><text x="330" y="145" font-size="19" fill="#287b70" font-weight="750">96%</text><rect x="199" y="169" width="374" height="120" rx="9" fill="#fff" stroke="#dce6ee"/><text x="211" y="188" font-size="12" fill="#29435b" font-weight="600">Asistencia semanal</text><rect x="225" y="223" width="28" height="43" rx="5" fill="#287b70" opacity="0.6"/><text x="231" y="280" font-size="9" fill="#526b80" font-weight="600">L</text><rect x="290" y="208" width="28" height="58" rx="5" fill="#287b70" opacity="0.7"/><text x="296" y="280" font-size="9" fill="#526b80" font-weight="600">M</text><rect x="355" y="217" width="28" height="49" rx="5" fill="#287b70" opacity="0.8"/><text x="361" y="280" font-size="9" fill="#526b80" font-weight="600">X</text><rect x="420" y="196" width="28" height="70" rx="5" fill="#287b70" opacity="0.9"/><text x="426" y="280" font-size="9" fill="#526b80" font-weight="600">J</text><rect x="485" y="205" width="28" height="61" rx="5" fill="#287b70" opacity="1"/><text x="491" y="280" font-size="9" fill="#526b80" font-weight="600">V</text>
+  </g></svg>

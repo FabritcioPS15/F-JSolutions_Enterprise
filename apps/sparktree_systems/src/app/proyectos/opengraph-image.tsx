@@ -6,9 +6,9 @@ export const contentType = 'image/png'
 
 export default function Image() {
   return ogImage({
-    eyebrow: 'Proyectos y experiencia',
-    title: 'Proyectos documentados con rigor',
+    eyebrow: 'Proyectos y productos',
+    title: 'Soluciones digitales para empresas',
     subtitle:
-      'Alcance real, resultados verificables y autorización del cliente antes de publicar cada caso.',
+      'SparkBots, EDSUMI y sistemas para restaurantes, colegios e inventarios.',
   })
 }

@@ -35,7 +35,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Soluciones', href: '/#soluciones' },
       { label: 'Servicios', href: '/servicios' },
       { label: 'Nosotros', href: '/nosotros' },
-      { label: 'Proyectos', href: '/proyectos' },
+      { label: 'Proyectos y productos', href: '/proyectos' },
       { label: 'Ecosistema', href: '/#ecosistema' },
       { label: 'Contacto', href: '/contacto' },
     ],

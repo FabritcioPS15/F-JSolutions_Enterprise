@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11263c"/><stop offset="1" stop-color="#1576c5"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern>
+    <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/><rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="610" cy="18" r="110" fill="#bce9ff" opacity=".16"/>
+  <circle cx="30" cy="347" r="85" fill="#bce9ff" opacity=".12"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="55" y="48" width="540" height="276" rx="17" fill="#061726" opacity=".35" filter="url(#shadow)"/>
+    <rect x="45" y="37" width="550" height="281" rx="15" fill="#f1f6fa" />
+    <rect x="45" y="37" width="550" height="31" rx="15" fill="#ffffff" /><rect x="45" y="53" width="550" height="15" rx="0" fill="#ffffff" />
+    <circle cx="61" cy="52" r="4" fill="#fa8072"/><circle cx="74" cy="52" r="4" fill="#e9b94c"/><circle cx="87" cy="52" r="4" fill="#53bc92"/>
+    <rect x="114" y="46" width="185" height="12" rx="6" fill="#edf2f6" />
+    <rect x="45" y="68" width="138" height="250" rx="0" fill="#18344c" /><rect x="45" y="298" width="138" height="20" rx="12" fill="#18344c" />
+    <rect x="58" y="82" width="23" height="23" rx="6" fill="#1576c5" /><path d="M64 94l5 -7 6 7 -6 6Z" fill="#fff" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="98" font-size="12" fill="#ffffff" font-weight="750">EDSUMI</text>
+    <rect x="55" y="119" width="118" height="24" rx="6" fill="#1576c5" /><text x="66" y="135" font-size="10" fill="#ffffff" font-weight="600">Panel general</text>
+    <circle cx="65" cy="159" r="3" fill="#bce9ff"/><text x="75" y="162" font-size="10" fill="#c6d7e5" font-weight="600">Resumen</text><circle cx="65" cy="183" r="3" fill="#bce9ff"/><text x="75" y="186" font-size="10" fill="#c6d7e5" font-weight="600">Gestión</text><circle cx="65" cy="207" r="3" fill="#bce9ff"/><text x="75" y="210" font-size="10" fill="#c6d7e5" font-weight="600">Reportes</text>
+    <text x="199" y="92" font-size="16" fill="#18344c" font-weight="750">Academia online</text>
+    <rect x="199" y="105" width="374" height="52" rx="8" fill="#fff" stroke="#dce6ee"/><circle cx="222" cy="131" r="14" fill="#1576c5"/><path d="M217 124L228 131L217 138Z" fill="#fff" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="245" y="126" font-size="13" fill="#29435b" font-weight="600">Aula virtual</text><text x="245" y="141" font-size="10" fill="#526b80" font-weight="600">Cursos y aprendizaje</text><rect x="199" y="168" width="374" height="35" rx="7" fill="#fff" stroke="#dce6ee"/><rect x="208" y="174" width="26" height="23" rx="5" fill="#1576c5" /><path d="M215 181l6 -3 6 3 -6 3Z" fill="#fff" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="243" y="183" font-size="10" fill="#29435b" font-weight="600">Diseño de cursos</text><rect x="243" y="189" width="160" height="5" rx="3" fill="#e0e9f0" /><rect x="243" y="189" width="120" height="5" rx="3" fill="#1576c5" /><text x="526" y="189" font-size="11" fill="#1576c5" font-weight="600">75%</text><rect x="199" y="209" width="374" height="35" rx="7" fill="#fff" stroke="#dce6ee"/><rect x="208" y="215" width="26" height="23" rx="5" fill="#1576c5" /><path d="M215 222l6 -3 6 3 -6 3Z" fill="#fff" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="243" y="224" font-size="10" fill="#29435b" font-weight="600">Gestión digital</text><rect x="243" y="230" width="160" height="5" rx="3" fill="#e0e9f0" /><rect x="243" y="230" width="72" height="5" rx="3" fill="#1576c5" /><text x="526" y="230" font-size="11" fill="#1576c5" font-weight="600">45%</text><rect x="199" y="250" width="374" height="35" rx="7" fill="#fff" stroke="#dce6ee"/><rect x="208" y="256" width="26" height="23" rx="5" fill="#1576c5" /><path d="M215 263l6 -3 6 3 -6 3Z" fill="#fff" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><text x="243" y="265" font-size="10" fill="#29435b" font-weight="600">Introducción TI</text><rect x="243" y="271" width="160" height="5" rx="3" fill="#e0e9f0" /><rect x="243" y="271" width="144" height="5" rx="3" fill="#1576c5" /><text x="526" y="271" font-size="11" fill="#1576c5" font-weight="600">90%</text>
+  </g></svg>

@@ -171,9 +171,9 @@ const mobileMenuMediaItems: {
   {
     href: '/proyectos',
     image: '/images/heros/Consultoriayproyectos.jpg',
-    eyebrow: 'Experiencia',
-    title: 'Consultoría técnica',
-    description: 'Diagnóstico y hoja de ruta para tus proyectos tecnológicos.',
+    eyebrow: 'Soluciones',
+    title: 'Proyectos y productos',
+    description: 'Explora productos digitales y ejemplos de aplicación empresarial.',
   },
 ]
 

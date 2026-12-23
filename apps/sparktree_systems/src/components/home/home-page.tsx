@@ -30,6 +30,7 @@ import {
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
 import { EcosystemModalTrigger } from '@/components/home/ecosystem-modal'
 import { ExecutiveHero } from '@/components/home/executive-hero'
+import { ProjectCards } from '@/components/sections/showcase-cards'
 import { ProductsSection } from '@/components/home/products-section'
 import { SolutionsCarousel } from '@/components/home/solutions-carousel'
 import { Reveal } from '@/components/home/reveal'
@@ -39,10 +40,6 @@ import { ECOSYSTEM_UNITS, GROUP_APP_URL } from '@/lib/ecosystem'
 import { storeUrl } from '@/lib/store-url'
 
 const CONTAINER = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8'
-
-// Sección "Nuestros productos": oculta hasta que el catálogo esté listo.
-// Para publicarla, cambia este valor a true.
-const SHOW_PRODUCTS_SECTION = false
 
 const capabilities = [
   {
@@ -173,12 +170,6 @@ const companyProfiles = [
     copy: 'Optimizamos, aseguramos y administramos lo que ya existe, con documentación y SLA por escrito.',
     focus: ['Monitoreo y respaldos', 'Mantenimiento preventivo', 'Administración de TI'],
   },
-]
-
-const projectSlots = [
-  { sector: 'Sector por confirmar', title: 'Caso en preparación' },
-  { sector: 'Sector por confirmar', title: 'Caso en preparación' },
-  { sector: 'Sector por confirmar', title: 'Caso en preparación' },
 ]
 
 const ecosystemIcons = {
@@ -337,8 +328,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 3b. Nuestros productos (oculta hasta definir el catálogo) */}
-        {SHOW_PRODUCTS_SECTION && <ProductsSection />}
+        <ProductsSection />
 
         {/* 4. Infraestructura tecnológica */}
         <section className="relative isolate overflow-hidden bg-[#0A1C2E] py-16 text-white sm:py-24" aria-labelledby="infraestructura-title">
@@ -627,18 +617,17 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 7. Proyectos y experiencia */}
+        {/* 7. Proyectos y productos */}
         <section className="border-b border-border bg-card py-16 sm:py-20" aria-labelledby="proyectos-title">
           <div className={CONTAINER}>
             <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
               <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">Proyectos y experiencia</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">Proyectos y productos</p>
                 <h2 id="proyectos-title" className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  Experiencia documentada, con autorización del cliente
+                  Soluciones para retos empresariales
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  Publicamos un caso solo cuando el cliente lo autoriza y los resultados se pueden sustentar. Mientras
-                  tanto, esta sección queda preparada para incorporar proyectos reales con su contexto completo.
+                  Explora escenarios ilustrativos de cómo nuestros productos pueden resolver necesidades de distintos equipos.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
@@ -658,51 +647,20 @@ export function HomePage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {projectSlots.map((slot, index) => (
-                    <div
-                      key={index}
-                      className="flex min-h-[168px] flex-col justify-between rounded-2xl border border-dashed border-[#1769AA]/30 bg-muted/70 p-4"
-                    >
-                      <div>
-                        <span className="inline-flex rounded-full bg-tint-blue px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-blue-ink">
-                          Espacio reservado
-                        </span>
-                        <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                          {slot.sector}
-                        </p>
-                        <p className="mt-1 font-heading text-sm font-bold text-foreground/80">{slot.title}</p>
-                      </div>
-                      <div className="space-y-1.5" aria-hidden="true">
-                        {['Reto', 'Solución', 'Resultados'].map((field) => (
-                          <div key={field} className="flex items-center gap-2">
-                            <span className="h-1 w-1 rounded-full bg-[#1769AA]/40" />
-                            <span className="h-1.5 flex-1 rounded-full bg-[#1769AA]/10" />
-                            <span className="w-8 text-[8px] font-semibold uppercase tracking-wide text-muted-foreground/70">
-                              {field}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-3 text-center text-[10px] text-muted-foreground sm:text-left">
-                  Sin nombres, cifras ni resultados hasta contar con respaldo y autorización.
-                </p>
+                <ProjectCards />
               </Reveal>
             </div>
           </div>
         </section>
 
         <MediaBand
-          eyebrow="Proyectos documentados"
-          title="La experiencia se publica cuando se puede sustentar, no antes."
+          eyebrow="Proyectos y productos"
+          title="De la necesidad al producto adecuado."
           media={{
             src: '/images/secciones/proyectos-documentacion.webp',
             alt: 'Ilustración de un equipo revisando documentación técnica, un cronograma y un panel de indicadores sobre una mesa de reuniones.',
           }}
-          chips={['Alcance', 'Entregables', 'Resultados']}
+          chips={['SparkBots', 'EDSUMI', 'Gestión empresarial']}
           action={{ label: 'Ver proyectos', href: '/proyectos' }}
         />
 
