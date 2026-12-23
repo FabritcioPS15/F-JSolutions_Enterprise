@@ -19,6 +19,11 @@ Las rutas privadas siguen requiriendo la autenticación existente.
 
 Configura `NEXT_PUBLIC_SITE_URL` con el origen HTTPS público de esta aplicación
 antes de compilar. El valor predeterminado existente es `https://fjsolutions.pe`.
+En Vercel, si la variable está vacía o ausente, se usa
+`VERCEL_PROJECT_PRODUCTION_URL` y luego `VERCEL_URL`. Activa el acceso a las
+variables de sistema en el proyecto. Elimina cualquier valor explícito incorrecto
+de `NEXT_PUBLIC_SITE_URL` o configúralo con el dominio público definitivo.
+Vuelve a desplegar después de cambiar las variables.
 Comprueba que corresponde al dominio desplegado. Next.js necesita un servidor
 compatible o su salida standalone. Permite GET públicos sin cookies para las
 rutas y sus endpoints `/opengraph-image`. El proxy debe conservar estas rutas
@@ -41,7 +46,7 @@ Tras compilar y arrancar el servidor, ejecuta desde esta carpeta
 servidor. En pruebas locales con un dominio canónico distinto, establece
 `TEST_LOCAL_IMAGES=1` para consultar las imágenes en el servidor local.
 El script comprueba HTML inicial con agente WhatsApp, etiquetas únicas,
-canonical, respuestas PNG y dimensiones. Para producción, omite esa opción y
+canonical, respuestas PNG/JPEG y dimensiones. Para producción, omite esa opción y
 comprueba las URLs públicas con el
 [depurador de Facebook](https://developers.facebook.com/tools/debug/) y
 [OpenGraph.xyz](https://www.opengraph.xyz/). La caché de cada plataforma puede

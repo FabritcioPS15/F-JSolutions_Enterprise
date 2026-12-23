@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { OG_SIZE } from './social-image'
-import { SITE_NAME, SITE_URL } from './site'
+import { SITE_NAME, SITE_URL, SOCIAL_IMAGE } from './site'
 
 const BRAND_NAME = 'FJ Systems S.A.C. · BYR Technologies'
 
@@ -21,7 +21,7 @@ export function pageMetadata(page: PageMetadata): Metadata {
   const title = page.title.replace(/SparkTree Systems/g, BRAND_NAME)
   const socialTitle = (page.ogTitle ?? page.title).replace(/SparkTree Systems/g, BRAND_NAME)
   const canonical = new URL(page.path, SITE_URL).href
-  const image = new URL(page.image ?? '/opengraph-image', SITE_URL).href
+  const image = new URL(page.image ?? SOCIAL_IMAGE.url, SITE_URL).href
   const alt = page.imageAlt ?? `${SITE_NAME} — ${page.ogTitle ?? page.title}`
   return {
     title: { absolute: title },

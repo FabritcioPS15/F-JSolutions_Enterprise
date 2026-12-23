@@ -34,6 +34,26 @@ function tags(head, attribute, name) {
   ).map(([tag]) => decode(tag.match(/content="([^"]*)"/i)?.[1] ?? ''))
 }
 
+function imageSize(bytes) {
+  if (bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
+    return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)]
+  }
+  assert.equal(bytes.readUInt16BE(0), 0xffd8, 'Expected PNG or JPEG')
+  let offset = 2
+  while (offset + 4 < bytes.length) {
+    assert.equal(bytes[offset++], 0xff, 'Invalid JPEG marker')
+    while (bytes[offset] === 0xff) offset++
+    const marker = bytes[offset++]
+    const length = bytes.readUInt16BE(offset)
+    if ([0xc0, 0xc1, 0xc2, 0xc3].includes(marker)) {
+      return [bytes.readUInt16BE(offset + 5), bytes.readUInt16BE(offset + 3)]
+    }
+    assert.ok(length >= 2, 'Invalid JPEG segment')
+    offset += length
+  }
+  throw new Error('JPEG dimensions not found')
+}
+
 for (const path of paths) {
   const response = await fetch(new URL(path, base), {
     headers: { 'user-agent': 'WhatsApp/2.24' },
@@ -61,10 +81,9 @@ for (const path of paths) {
   }
   const imageResponse = await fetch(image)
   assert.equal(imageResponse.status, 200, image.href)
-  assert.match(imageResponse.headers.get('content-type') ?? '', /image\/png/i, image.href)
+  assert.match(imageResponse.headers.get('content-type') ?? '', /image\/(png|jpeg)/i, image.href)
   const bytes = Buffer.from(await imageResponse.arrayBuffer())
-  assert.equal(bytes.readUInt32BE(16), 1200, image.href)
-  assert.equal(bytes.readUInt32BE(20), 630, image.href)
+  assert.deepEqual(imageSize(bytes), [1200, 630], image.href)
   console.log(`OK ${path}`)
 }
 
