@@ -22,6 +22,9 @@ export function pageMetadata(page: PageMetadata): Metadata {
   const socialTitle = (page.ogTitle ?? page.title).replace(/SparkTree Systems/g, BRAND_NAME)
   const canonical = new URL(page.path, SITE_URL).href
   const image = new URL(page.image ?? SOCIAL_IMAGE.url, SITE_URL).href
+  const imageSize = page.image
+    ? OG_SIZE
+    : { width: SOCIAL_IMAGE.width, height: SOCIAL_IMAGE.height }
   const alt = page.imageAlt ?? `${SITE_NAME} — ${page.ogTitle ?? page.title}`
   return {
     title: { absolute: title },
@@ -35,7 +38,7 @@ export function pageMetadata(page: PageMetadata): Metadata {
       siteName: BRAND_NAME,
       locale: 'es_PE',
       type: page.type ?? 'website',
-      images: [{ url: image, ...OG_SIZE, alt }],
+      images: [{ url: image, ...imageSize, alt }],
     },
     twitter: {
       card: 'summary_large_image',
