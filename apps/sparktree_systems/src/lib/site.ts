@@ -9,8 +9,8 @@ export const SITE_URL = (
 export const SITE_NAME = 'SparkTree Systems'
 
 export const SOCIAL_IMAGE = {
-  url: '/images/og/default.png',
-  width: 1200,
-  height: 630,
+  url: '/images/og/default.png?v=465207ccf596',
+  width: 1731,
+  height: 909,
   alt: 'SparkTree Systems — Soluciones TI para empresas',
 }
