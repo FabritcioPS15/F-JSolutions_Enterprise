@@ -44,7 +44,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: 'linear-gradient(135deg, #0A1C2E 0%, #0E2C46 55%, #102A43 100%)',
+          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e293b 100%)',
           padding: '64px 72px',
           position: 'relative',
           fontFamily: 'sans-serif',
@@ -58,7 +58,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
             width: 560,
             height: 560,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(0,184,217,0.28) 0%, rgba(0,184,217,0) 70%)',
+            background: 'radial-gradient(circle, rgba(100,116,139,0.28) 0%, rgba(100,116,139,0) 70%)',
           }}
         />
         <div
@@ -69,7 +69,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
             width: 480,
             height: 480,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(23,105,170,0.35) 0%, rgba(23,105,170,0) 70%)',
+            background: 'radial-gradient(circle, rgba(51,65,85,0.35) 0%, rgba(51,65,85,0) 70%)',
           }}
         />
 
@@ -101,7 +101,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
                 fontWeight: 700,
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
-                color: '#75D7E8',
+                color: '#cbd5e1',
               }}
             >
               {eyebrow}
@@ -125,7 +125,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
                 display: 'flex',
                 fontSize: 26,
                 lineHeight: 1.35,
-                color: '#B9CBDA',
+                color: '#cbd5e1',
                 maxWidth: 900,
               }}
             >
@@ -140,7 +140,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
               display: 'flex',
               fontSize: 24,
               fontWeight: 600,
-              color: '#8FA6BA',
+              color: '#94a3b8',
             }}
           >
             {DOMAIN}
@@ -150,12 +150,12 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
               display: 'flex',
               alignItems: 'center',
               gap: 10,
-              border: '1px solid rgba(117,215,232,0.4)',
+              border: '1px solid rgba(203,213,225,0.4)',
               borderRadius: 999,
               padding: '10px 22px',
               fontSize: 20,
               fontWeight: 700,
-              color: '#75D7E8',
+              color: '#cbd5e1',
             }}
           >
             <div
@@ -163,7 +163,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCardProps) {
                 width: 10,
                 height: 10,
                 borderRadius: '50%',
-                background: '#00B8D9',
+                background: '#64748b',
               }}
             />
             Infraestructura · Soporte · Software

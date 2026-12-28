@@ -24,7 +24,7 @@ const TYPE_META: Record<
   reply: {
     icon: MessageSquareReply,
     label: 'Respuesta',
-    className: 'bg-sky-500/10 text-sky-600',
+    className: 'bg-slate-500/10 text-slate-600',
   },
   quote: {
     icon: FileText,

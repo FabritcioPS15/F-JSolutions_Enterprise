@@ -277,7 +277,7 @@ export default function PortalProfilePage() {
                 value={code}
                 onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
                 placeholder="000000"
-                className="mt-1.5 h-11 w-40 rounded-xl border border-border bg-card px-3 text-center font-mono text-lg tracking-[0.4em] text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15"
+                className="mt-1.5 h-11 w-40 rounded-xl border border-border bg-card px-3 text-center font-mono text-lg tracking-[0.4em] text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15"
               />
             </div>
 

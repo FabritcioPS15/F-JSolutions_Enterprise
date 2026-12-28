@@ -260,7 +260,7 @@ export const requestStatusLabels: Record<string, string> = {
 }
 
 export const requestStatusTones: Record<string, string> = {
-  NEW: 'bg-sky-100 text-sky-800',
+  NEW: 'bg-slate-100 text-slate-800',
   REVIEW: 'bg-amber-100 text-amber-800',
   ATTENDED: 'bg-emerald-100 text-emerald-800',
   DISCARDED: 'bg-slate-200 text-slate-600',
@@ -277,7 +277,7 @@ export const projectStatusLabels: Record<string, string> = {
 
 export const projectStatusTones: Record<string, string> = {
   PLANNING: 'bg-slate-200 text-slate-700',
-  DEVELOPMENT: 'bg-sky-100 text-sky-800',
+  DEVELOPMENT: 'bg-slate-100 text-slate-800',
   STAGING: 'bg-violet-100 text-violet-800',
   LIVE: 'bg-emerald-100 text-emerald-800',
   PAUSED: 'bg-amber-100 text-amber-800',
@@ -305,9 +305,9 @@ export const quoteStatusLabels: Record<string, string> = {
 
 export const quoteStatusTones: Record<string, string> = {
   DRAFT: 'bg-slate-200 text-slate-600',
-  NEW: 'bg-sky-100 text-sky-800',
+  NEW: 'bg-slate-100 text-slate-800',
   REVIEW: 'bg-amber-100 text-amber-800',
-  SENT: 'bg-indigo-100 text-indigo-800',
+  SENT: 'bg-slate-100 text-slate-800',
   APPROVED: 'bg-emerald-100 text-emerald-800',
   REJECTED: 'bg-red-100 text-red-700',
   EXPIRED: 'bg-slate-200 text-slate-600',

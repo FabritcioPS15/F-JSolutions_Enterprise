@@ -101,8 +101,8 @@ export function PortalSelect({
         className={cn(
           'mt-1.5 flex h-[46px] w-full items-center justify-between gap-2 rounded-xl border bg-card px-3 text-left text-sm outline-none transition',
           open
-            ? 'border-[#1769AA] ring-2 ring-[#1769AA]/15'
-            : 'border-border focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15'
+            ? 'border-[#334155] ring-2 ring-[#334155]/15'
+            : 'border-border focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15'
         )}
       >
         <span className={cn('min-w-0 truncate', selected ? 'text-foreground' : 'text-muted-foreground')}>

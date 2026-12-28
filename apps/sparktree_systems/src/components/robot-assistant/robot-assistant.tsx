@@ -611,21 +611,21 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     <div className="fixed bottom-4 right-4 z-[75] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {/* Tarjeta de ayuda */}
       {open && (
-        <div className="flex max-h-[calc(100dvh-11rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[0_36px_80px_-30px_rgba(10,28,46,0.65)] animate-in fade-in slide-in-from-bottom-3 zoom-in-95 duration-200 sm:max-h-[calc(100dvh-14rem)]">
-          <div className="relative overflow-hidden border-b border-white/10 bg-gradient-to-r from-[#0B3B4A] via-[#0F766E] to-[#14B8A6] px-4 py-3.5 text-white">
+        <div className="flex max-h-[calc(100dvh-11rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-[0_36px_80px_-30px_rgba(9,9,11,0.65)] animate-in fade-in slide-in-from-bottom-3 zoom-in-95 duration-200 sm:max-h-[calc(100dvh-14rem)]">
+          <div className="relative overflow-hidden border-b border-white/10 bg-gradient-to-r from-[#1e293b] via-[#475569] to-[#64748b] px-4 py-3.5 text-white">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-[#75D7E8]/20 blur-2xl"
+              className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-[#cbd5e1]/20 blur-2xl"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-12 left-10 size-24 rounded-full bg-[#00B8D9]/20 blur-2xl"
+              className="pointer-events-none absolute -bottom-12 left-10 size-24 rounded-full bg-[#64748b]/20 blur-2xl"
             />
             <div className="relative flex items-center gap-3">
               <span className="relative grid size-11 shrink-0 place-items-center rounded-2xl border border-white/25 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
                 <Bot className="size-6" />
-                <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full border-2 border-[#0F766E] bg-emerald-400">
-                  <span className="size-1.5 rounded-full bg-[#06251F]" />
+                <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full border-2 border-[#475569] bg-emerald-400">
+                  <span className="size-1.5 rounded-full bg-[#1e293b]" />
                 </span>
               </span>
               <div className="min-w-0 flex-1">
@@ -655,7 +655,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
             <p
               key={confirmationId}
               role="status"
-              className="shrink-0 bg-[#1769AA] px-4 py-2.5 text-xs font-semibold leading-5 text-white motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1"
+              className="shrink-0 bg-[#334155] px-4 py-2.5 text-xs font-semibold leading-5 text-white motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1"
             >
               {comment}
             </p>
@@ -717,7 +717,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
                   </p>
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-xl border border-[#1769AA]/25 bg-gradient-to-br from-[#1769AA]/[0.07] to-[#00B8D9]/[0.07]">
+                <div className="overflow-hidden rounded-xl border border-[#334155]/25 bg-gradient-to-br from-[#334155]/[0.07] to-[#64748b]/[0.07]">
                   <ul className="max-h-56 space-y-0.5 overflow-y-auto p-1.5">
                     {cartItems.map((item) => (
                       <li
@@ -749,7 +749,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
                   <Link
                     href="/cotizador-servicios"
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-center gap-1.5 border-t border-[#1769AA]/15 bg-[#1769AA] px-3 py-2.5 text-[11px] font-extrabold text-white transition hover:bg-[#12568C]"
+                    className="flex items-center justify-center gap-1.5 border-t border-[#334155]/15 bg-[#334155] px-3 py-2.5 text-[11px] font-extrabold text-white transition hover:bg-[#1e293b]"
                   >
                     Ajustar alcance y cotizar ({cartItems.length}/8)
                     <ArrowRight className="size-3.5" />
@@ -781,7 +781,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
                       </>
                     )
                     const className =
-                      'group/item flex w-full items-center gap-3 rounded-xl border border-border bg-muted/40 px-3 py-3 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#1769AA]/40 hover:bg-card hover:shadow-sm'
+                      'group/item flex w-full items-center gap-3 rounded-xl border border-border bg-muted/40 px-3 py-3 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#334155]/40 hover:bg-card hover:shadow-sm'
                     return item.external ? (
                       <li key={item.label}>
                         <a
@@ -817,7 +817,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
             className={cn(
               'absolute bottom-full right-0 z-10 mb-2 w-max max-w-[min(15rem,calc(100vw-2rem))] rounded-2xl rounded-br-md border px-3.5 py-2.5 text-xs font-semibold shadow-lg motion-safe:animate-in fade-in slide-in-from-bottom-2 duration-300',
               comment
-                ? 'border-[#1769AA]/30 bg-[#1769AA] text-white'
+                ? 'border-[#334155]/30 bg-[#334155] text-white'
                 : 'border-border bg-card text-foreground'
             )}
           >
@@ -825,7 +825,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
             <span
               className={cn(
                 'absolute -bottom-1.5 right-6 size-3 rotate-45 border-b border-r',
-                comment ? 'border-[#1769AA]/30 bg-[#1769AA]' : 'border-border bg-card'
+                comment ? 'border-[#334155]/30 bg-[#334155]' : 'border-border bg-card'
               )}
             />
           </div>
@@ -842,12 +842,12 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           className="group relative block h-32 w-32 cursor-pointer animate-in fade-in slide-in-from-bottom-6 zoom-in-90 duration-700 sm:h-40 sm:w-40"
         >
           {/* Halo sutil */}
-          <span className="absolute inset-3 rounded-full bg-gradient-to-br from-[#1769AA]/20 to-[#00B8D9]/15 blur-lg transition-opacity group-hover:opacity-100" />
+          <span className="absolute inset-3 rounded-full bg-gradient-to-br from-[#334155]/20 to-[#64748b]/15 blur-lg transition-opacity group-hover:opacity-100" />
           {tapId > 0 && (
             <span
               key={tapId}
               aria-hidden="true"
-              className="robot-ripple pointer-events-none absolute inset-1 rounded-full border-2 border-[#00B8D9]/70 animate-[robot-ripple_420ms_ease-out_forwards]"
+              className="robot-ripple pointer-events-none absolute inset-1 rounded-full border-2 border-[#64748b]/70 animate-[robot-ripple_420ms_ease-out_forwards]"
             />
           )}
           <div

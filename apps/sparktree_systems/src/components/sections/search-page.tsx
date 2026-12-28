@@ -43,7 +43,7 @@ function ResultRow({ item }: { item: SiteSearchResult }) {
   return (
     <Link
       href={item.href}
-      className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3.5 transition hover:border-[#1769AA]/40 hover:shadow-sm sm:gap-4"
+      className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3.5 transition hover:border-[#334155]/40 hover:shadow-sm sm:gap-4"
     >
       <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-tint-blue text-blue-ink">
         <Icon className="size-4" aria-hidden="true" />
@@ -114,9 +114,9 @@ export function SearchPage() {
       </div>
 
       {/* Buscador */}
-      <section className="hero-viewport-detail flex items-center bg-gradient-to-br from-[#102A43] via-[#102A43] to-[#12568C]">
+      <section className="hero-viewport-detail flex items-center bg-gradient-to-br from-[#1e293b] via-[#1e293b] to-[#1e293b]">
         <div className={`mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8 ${HERO_BODY} ${HERO_VIEWPORT_BODY}`}>
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#75D7E8]">
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#cbd5e1]">
             Buscador
           </p>
           <h1
@@ -138,12 +138,12 @@ export function SearchPage() {
                 placeholder="Ej. web, redes, soporte, sistemas..."
                 aria-label="Buscar en todo el sitio"
                 autoComplete="off"
-                className="h-12 w-full rounded-xl border border-white/10 bg-card/95 pl-11 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-sky-300/50 focus:ring-2 focus:ring-[#75D7E8]/30"
+                className="h-12 w-full rounded-xl border border-white/10 bg-card/95 pl-11 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-slate-300/50 focus:ring-2 focus:ring-[#cbd5e1]/30"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-6 text-sm font-bold text-white transition hover:bg-[#12568C]"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#334155] px-6 text-sm font-bold text-white transition hover:bg-[#1e293b]"
             >
               <Search className="size-4" />
               Buscar
@@ -160,7 +160,7 @@ export function SearchPage() {
                   key={term}
                   type="button"
                   onClick={() => goToSearch(term)}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-[#DCEFF6] transition hover:border-sky-300/50 hover:bg-white/10"
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-[#e2e8f0] transition hover:border-slate-300/50 hover:bg-white/10"
                 >
                   {term}
                 </button>
@@ -187,7 +187,7 @@ export function SearchPage() {
               </div>
               <Link
                 href={storeUrl(`/productos?q=${encodeURIComponent(q)}`)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
               >
                 Buscar en la tienda <ArrowUpRight className="size-3.5" />
               </Link>
@@ -212,7 +212,7 @@ export function SearchPage() {
                       key={term}
                       type="button"
                       onClick={() => goToSearch(term)}
-                      className="rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                      className="rounded-full border border-border bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
                     >
                       {term}
                     </button>
@@ -222,19 +222,19 @@ export function SearchPage() {
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                   <Link
                     href={storeUrl('/productos')}
-                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#1769AA] px-4 text-xs font-bold text-white transition hover:bg-[#12568C]"
+                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#334155] px-4 text-xs font-bold text-white transition hover:bg-[#1e293b]"
                   >
                     Ver tienda <ArrowRight className="size-3.5" />
                   </Link>
                   <Link
                     href="/servicios"
-                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
                   >
                     Ver servicios
                   </Link>
                   <Link
                     href="/contacto"
-                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
                   >
                     Contactar a ventas
                   </Link>
@@ -279,7 +279,7 @@ export function SearchPage() {
                     key={term}
                     type="button"
                     onClick={() => goToSearch(term)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
                   >
                     <Search className="size-3.5 text-muted-foreground" />
                     {term}
@@ -322,7 +322,7 @@ export function SearchPage() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5 transition hover:border-[#1769AA]/40 hover:bg-muted"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5 transition hover:border-[#334155]/40 hover:bg-muted"
                     >
                       <span>
                         <span className="block text-xs font-bold text-foreground group-hover:text-blue-ink">

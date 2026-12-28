@@ -42,7 +42,7 @@ export function MediaBand({
       className={cn('bg-card px-4 py-10 sm:px-6 lg:px-8 lg:py-14', className)}
     >
       <div className="mx-auto max-w-[1280px]">
-        <figure className="group relative isolate overflow-hidden rounded-[28px] border border-border bg-[#08192A] shadow-[0_30px_80px_-60px_rgba(15,23,42,0.65)] lg:aspect-[16/9] xl:aspect-[21/9]">
+        <figure className="group relative isolate overflow-hidden rounded-[28px] border border-border bg-[#0f172a] shadow-[0_30px_80px_-60px_rgba(15,23,42,0.65)] lg:aspect-[16/9] xl:aspect-[21/9]">
           <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
             {isVideo ? (
               <video
@@ -77,16 +77,16 @@ export function MediaBand({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_top,#08192A_0%,rgba(8,25,42,0.88)_34%,rgba(8,25,42,0.55)_58%,rgba(8,25,42,0.08)_82%)] lg:block"
+            className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_top,#0f172a_0%,rgba(15,23,42,0.88)_34%,rgba(15,23,42,0.55)_58%,rgba(15,23,42,0.08)_82%)] lg:block"
           />
 
-          <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#08192A]/70 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white/85 backdrop-blur sm:right-6 sm:top-6">
+          <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0f172a]/70 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white/85 backdrop-blur sm:right-6 sm:top-6">
             {isVideo ? <Play className="size-2.5" /> : <ImageIcon className="size-2.5" />}
             {isVideo ? 'Video' : isGif ? 'Animación' : note}
           </span>
 
-          <figcaption className="bg-[#08192A] p-5 sm:p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:p-10">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#75D7E8] sm:text-[11px]">
+          <figcaption className="bg-[#0f172a] p-5 sm:p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:p-10">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#cbd5e1] sm:text-[11px]">
               {eyebrow}
             </p>
             <h2

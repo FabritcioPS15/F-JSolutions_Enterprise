@@ -283,7 +283,7 @@ export default function PortalAdminUsersPage() {
                   user.role === 'superadmin'
                     ? 'bg-violet-100 text-violet-800'
                     : user.role === 'admin'
-                      ? 'bg-sky-100 text-sky-800'
+                      ? 'bg-slate-100 text-slate-800'
                       : 'bg-slate-200 text-slate-700'
                 }
               />

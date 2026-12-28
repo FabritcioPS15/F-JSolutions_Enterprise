@@ -311,15 +311,15 @@ export function HomeHeroCarousel() {
                         onClick={() => goToSlide(index)}
                         aria-label={`Ir a diapositiva ${index + 1}: ${slide.tabLabel}`}
                         className={cn(
-                          'group relative h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/40',
+                          'group relative h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/40',
                           isActive
-                            ? 'w-10 sm:w-16 overflow-hidden bg-blue-ink/15 ring-1 ring-[#1769AA]/30'
+                            ? 'w-10 sm:w-16 overflow-hidden bg-blue-ink/15 ring-1 ring-[#334155]/30'
                             : 'w-2.5 bg-[#CBD5E1] hover:bg-[#94A3B8]',
                         )}
                       >
                         {isActive && (
                           <span
-                            className="block h-full bg-gradient-to-r from-[#2A82C4] to-[#12568C] transition-all duration-75"
+                            className="block h-full bg-gradient-to-r from-[#64748b] to-[#1e293b] transition-all duration-75"
                             style={{ width: isCompact ? '100%' : `${progress}%` }}
                           />
                         )}

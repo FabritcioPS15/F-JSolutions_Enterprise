@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Infraestructura TI, soporte técnico gestionado, ciberseguridad y desarrollo de software a medida para empresas en Lima y el Perú.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#F1F6FA',
-    theme_color: '#102A43',
+    background_color: '#f8fafc',
+    theme_color: '#1e293b',
     lang: 'es-PE',
     icons: [
       {

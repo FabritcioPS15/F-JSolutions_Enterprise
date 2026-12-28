@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={storeUrl(`/productos/${product.slug}`)}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-[#1769AA]/40 hover:shadow-[0_12px_28px_-18px_rgba(15,23,42,0.35)]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-[#334155]/40 hover:shadow-[0_12px_28px_-18px_rgba(15,23,42,0.35)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted p-4">
         <img

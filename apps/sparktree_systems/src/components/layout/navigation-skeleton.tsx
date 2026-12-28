@@ -106,7 +106,7 @@ export function NavigationSkeleton() {
           aria-hidden="true"
           className="pointer-events-none fixed inset-x-0 top-0 z-[80] h-[2.5px] overflow-hidden bg-transparent"
         >
-          <div className="nav-progress-bar h-full w-full bg-gradient-to-r from-[#1769AA] via-[#00B8D9] to-[#75D7E8] shadow-[0_0_8px_rgba(0,184,217,0.65)]" />
+          <div className="nav-progress-bar h-full w-full bg-gradient-to-r from-[#334155] via-[#64748b] to-[#cbd5e1] shadow-[0_0_8px_rgba(100,116,139,0.65)]" />
         </div>
       )}
       {showSkeleton && (

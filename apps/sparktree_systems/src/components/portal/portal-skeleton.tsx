@@ -11,8 +11,8 @@ export function PortalPageSkeleton() {
       </p>
 
       {/* Header */}
-      <div className="border-b border-white/10 bg-gradient-to-r from-[#0B1F33] via-[#102A43] to-[#0E3A4D]">
-        <div className="h-[3px] w-full bg-gradient-to-r from-[#1769AA] via-[#14B8A6] to-[#00B8D9]" />
+      <div className="border-b border-white/10 bg-gradient-to-r from-[#1e293b] via-[#1e293b] to-[#1e293b]">
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#334155] via-[#64748b] to-[#64748b]" />
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className={`${bar} h-12 w-36 rounded-lg sm:h-14`} />
@@ -40,7 +40,7 @@ export function PortalSkeletonBody() {
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         {/* Bienvenida */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#0F766E] to-[#14B8A6] p-5 sm:p-7">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#475569] to-[#64748b] p-5 sm:p-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="size-14 animate-pulse rounded-2xl bg-white/20" />

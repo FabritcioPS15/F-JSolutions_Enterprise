@@ -25,11 +25,11 @@ export function flyToAssistant(fromRect: DOMRect) {
     `width:${size}px`,
     `height:${size}px`,
     'border-radius:9999px',
-    'background:linear-gradient(135deg,#1769AA,#00B8D9)',
+    'background:linear-gradient(135deg,#334155,#64748b)',
     'color:#fff',
     'display:grid',
     'place-items:center',
-    'box-shadow:0 14px 30px -10px rgba(23,105,170,0.8)',
+    'box-shadow:0 14px 30px -10px rgba(51,65,85,0.8)',
     'z-index:200',
     'pointer-events:none',
   ].join(';')

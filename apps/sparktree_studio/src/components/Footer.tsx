@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa6';
 
 interface FooterProps {
@@ -10,13 +10,7 @@ interface FooterProps {
 }
 
 export default function Footer({ onNavigate, currentPage, isExiting = false }: FooterProps) {
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
   useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 240);
-    };
-
     // Observer for reveal animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -29,9 +23,7 @@ export default function Footer({ onNavigate, currentPage, isExiting = false }: F
     const revealElements = document.querySelectorAll('.footer-reveal');
     revealElements.forEach((el) => observer.observe(el));
 
-    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
       observer.disconnect();
     };
   }, []);
@@ -175,19 +167,6 @@ export default function Footer({ onNavigate, currentPage, isExiting = false }: F
           </div>
           <p className="text-center lg:text-right">&copy; {new Date().getFullYear()} SparkTree. Todos los derechos reservados.</p>
         </div>
-      </div>
-
-      {/* Floating Back-to-top button */}
-      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${showBackToTop ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'}`}>
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="bg-white text-black rounded-full p-4 shadow-2xl hover:bg-[#41f0a5] hover:text-black hover:scale-110 transition-all duration-300 group"
-          aria-label="Volver arriba"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-          </svg>
-        </button>
       </div>
     </footer>
   );

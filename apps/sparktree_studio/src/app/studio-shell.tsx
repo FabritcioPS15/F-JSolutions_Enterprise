@@ -6,6 +6,7 @@ import { ReactLenis } from 'lenis/react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
+import { StudioAssistant } from '@/components/StudioAssistant';
 import FloatingQuoteBar from '@/components/ui/FloatingQuoteBar';
 import CustomLoader from '@/components/common/CustomLoader';
 import { NavContext, resolveRoute, getCurrentPageId } from './navigation-context';
@@ -70,6 +71,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           />
           <CookieConsent onNavigate={handleNavigate} />
           <FloatingQuoteBar onNavigate={handleNavigate} />
+          <StudioAssistant />
         </div>
       </ReactLenis>
     </NavContext.Provider>

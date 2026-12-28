@@ -132,7 +132,7 @@ export function LandingPage() {
           <div className="mt-8 flex flex-wrap gap-2 rounded-xl border border-blue-ink/25 bg-muted p-4">
             {businessLinks.map((link, index) => (
               <Reveal key={link} delay={index * 50}>
-                <a href={link.includes('Soporte') ? '/soporte-ti' : '/cotizador-servicios'} className="inline-flex rounded-full border border-blue-ink/30 bg-card px-3 py-2 text-xs font-bold text-blue-ink transition duration-300 hover:-translate-y-0.5 hover:border-[#1465A6]/40 hover:bg-tint-blue hover:shadow-sm">{link}</a>
+                <a href={link.includes('Soporte') ? '/soporte-ti' : '/cotizador-servicios'} className="inline-flex rounded-full border border-blue-ink/30 bg-card px-3 py-2 text-xs font-bold text-blue-ink transition duration-300 hover:-translate-y-0.5 hover:border-[#334155]/40 hover:bg-tint-blue hover:shadow-sm">{link}</a>
               </Reveal>
             ))}
           </div>
@@ -183,7 +183,7 @@ function Feature({ icon, title, copy, onClick }: { icon: React.ReactNode; title:
   return (
     <button
       onClick={onClick}
-      className="group relative flex h-full w-full items-center gap-3 overflow-hidden rounded-2xl border border-border bg-card p-4 text-left transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#2A82C4]/60 hover:shadow-[0_22px_45px_-24px_rgba(42,130,196,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A82C4]/45 focus-visible:ring-offset-2 active:translate-y-0 active:shadow-sm sm:gap-4 sm:p-5"
+      className="group relative flex h-full w-full items-center gap-3 overflow-hidden rounded-2xl border border-border bg-card p-4 text-left transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#64748b]/60 hover:shadow-[0_22px_45px_-24px_rgba(100, 116, 139,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#64748b]/45 focus-visible:ring-offset-2 active:translate-y-0 active:shadow-sm sm:gap-4 sm:p-5"
     >
       <span
         aria-hidden="true"
@@ -191,16 +191,16 @@ function Feature({ icon, title, copy, onClick }: { icon: React.ReactNode; title:
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-[#1769AA]/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-[#334155]/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
       />
-      <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-tint-blue to-blue-ink/15 text-blue-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:scale-110 group-hover:from-[#2A82C4] group-hover:to-[#1769AA] group-hover:text-white group-hover:shadow-[0_12px_24px_-10px_rgba(42,130,196,0.85)] sm:size-11">
+      <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-tint-blue to-blue-ink/15 text-blue-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:scale-110 group-hover:from-[#64748b] group-hover:to-[#334155] group-hover:text-white group-hover:shadow-[0_12px_24px_-10px_rgba(100, 116, 139,0.85)] sm:size-11">
         {icon}
       </span>
       <span className="relative flex-1">
         <span className="block font-heading text-xs font-bold text-foreground transition-colors duration-300 group-hover:text-blue-ink sm:text-sm">{title}</span>
         <span className="mt-1 block text-[10px] text-muted-foreground transition-colors duration-300 group-hover:text-muted-foreground sm:text-xs">{copy}</span>
       </span>
-      <span className="relative grid size-7 shrink-0 translate-x-1 place-items-center rounded-full border border-border bg-card text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-[#2A82C4]/30 group-hover:text-blue-ink group-hover:opacity-100">
+      <span className="relative grid size-7 shrink-0 translate-x-1 place-items-center rounded-full border border-border bg-card text-muted-foreground opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-[#64748b]/30 group-hover:text-blue-ink group-hover:opacity-100">
         <ArrowRight className="size-3.5" />
       </span>
     </button>
@@ -221,13 +221,13 @@ function Info({
   return (
     <a
       href={href}
-      className="group flex h-full w-full items-center gap-3.5 rounded-2xl border border-border bg-muted p-4 transition-all duration-300 hover:border-[#2A82C4]/40 hover:bg-gradient-to-br hover:from-tint-blue hover:to-blue-ink/15 hover:shadow-md hover:shadow-[#2A82C4]/10 hover:-translate-y-0.5"
+      className="group flex h-full w-full items-center gap-3.5 rounded-2xl border border-border bg-muted p-4 transition-all duration-300 hover:border-[#64748b]/40 hover:bg-gradient-to-br hover:from-tint-blue hover:to-blue-ink/15 hover:shadow-md hover:shadow-[#64748b]/10 hover:-translate-y-0.5"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-ink/15 to-[#bfe4f0] text-blue-ink transition-all duration-300 group-hover:scale-110 group-hover:from-[#2A82C4] group-hover:to-[#12568C] group-hover:text-white shadow-xs">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-ink/15 to-[#e2e8f0] text-blue-ink transition-all duration-300 group-hover:scale-110 group-hover:from-[#64748b] group-hover:to-[#1e293b] group-hover:text-white shadow-xs">
         <Icon className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-heading text-xs sm:text-sm font-bold text-foreground transition-colors duration-300 group-hover:text-[#2A82C4]">
+        <span className="block font-heading text-xs sm:text-sm font-bold text-foreground transition-colors duration-300 group-hover:text-[#64748b]">
           {title}
         </span>
         <span className="mt-1 block text-[10px] sm:text-xs leading-relaxed text-muted-foreground">

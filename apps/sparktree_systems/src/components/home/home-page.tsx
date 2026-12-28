@@ -78,7 +78,7 @@ const solutionCategories = [
     items: ['Servidores y almacenamiento', 'Redes y cableado estructurado', 'Cloud y virtualización', 'Implementación en sitio'],
     href: '/infraestructura-ti',
     cta: 'Explorar infraestructura',
-    accent: 'from-[#1769AA] to-[#00B8D9]',
+    accent: 'from-[#334155] to-[#64748b]',
     image: '/images/secciones/infraestructura-red.webp',
     imageAlt: 'Rack de servidores con switches, patch panels y cableado estructurado.',
   },
@@ -91,7 +91,7 @@ const solutionCategories = [
     items: ['Soporte remoto y presencial', 'Mantenimiento preventivo', 'Gestión de equipos', 'Administración tecnológica'],
     href: '/servicios',
     cta: 'Ver servicios',
-    accent: 'from-[#0F86B8] to-[#75D7E8]',
+    accent: 'from-[#475569] to-[#cbd5e1]',
     image: '/images/secciones/servicios-soporte.webp',
     imageAlt: 'Técnico configurando un switch y un access point junto a una agente de mesa de ayuda.',
   },
@@ -104,7 +104,7 @@ const solutionCategories = [
     items: ['Protección de redes', 'Firewalls y accesos', 'Copias de seguridad', 'Seguridad de infraestructura'],
     href: '/servicios/soporte-empresarial',
     cta: 'Conocer seguridad',
-    accent: 'from-[#102A43] to-[#1769AA]',
+    accent: 'from-[#1e293b] to-[#334155]',
     image: '/images/secciones/home-operacion.webp',
     imageAlt: 'Oficina conectada con estaciones de trabajo, servidores, red, respaldo en la nube y personal técnico.',
   },
@@ -117,7 +117,7 @@ const solutionCategories = [
     items: ['Computadoras y laptops', 'Componentes y periféricos', 'Equipos de red', 'Cotizaciones corporativas'],
     href: '/servicios/equipamiento-tecnologico-empresarial',
     cta: 'Ver equipamiento',
-    accent: 'from-[#0E7490] to-[#00B8D9]',
+    accent: 'from-[#475569] to-[#64748b]',
     image: '/images/secciones/nosotros-equipo.webp',
     imageAlt: 'Equipo técnico revisando una topología de red frente a un rack de servidores.',
   },
@@ -205,7 +205,7 @@ export function HomePage() {
                 </p>
                 <Link
                   href="/servicios"
-                  className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#0F86B8]"
+                  className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#475569]"
                 >
                   Ver todos los servicios
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -217,7 +217,7 @@ export function HomePage() {
                   const Icon = capability.icon
                   return (
                     <Reveal key={capability.title} delay={index * 80}>
-                      <div className="group flex h-full flex-col border-t-2 border-[#1769AA]/20 pt-4 transition-colors duration-300 hover:border-[#1769AA]/60">
+                      <div className="group flex h-full flex-col border-t-2 border-[#334155]/20 pt-4 transition-colors duration-300 hover:border-[#334155]/60">
                         <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink transition-transform duration-300 group-hover:scale-105">
                           <Icon className="size-5" />
                         </span>
@@ -226,7 +226,7 @@ export function HomePage() {
                         <ul className="mt-3 space-y-1.5">
                           {capability.items.map((item) => (
                             <li key={item} className="flex items-start gap-2 text-[11.5px] font-medium text-foreground/80">
-                              <Check className="mt-0.5 size-3 shrink-0 text-[#0E7490]" strokeWidth={3} />
+                              <Check className="mt-0.5 size-3 shrink-0 text-[#475569]" strokeWidth={3} />
                               {item}
                             </li>
                           ))}
@@ -263,7 +263,7 @@ export function HomePage() {
                     delay={index * 70}
                     className="h-full w-full shrink-0 snap-center md:w-auto md:snap-none md:shrink"
                   >
-                    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#1769AA]/40 hover:shadow-[0_28px_60px_-38px_rgba(23,105,170,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
+                    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#334155]/40 hover:shadow-[0_28px_60px_-38px_rgba(51,65,85,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
                       <span
                         aria-hidden="true"
                         className={`absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r ${category.accent}`}
@@ -291,7 +291,7 @@ export function HomePage() {
                       <ul className="mt-4 grid flex-1 gap-2 sm:grid-cols-2">
                         {category.items.map((item) => (
                           <li key={item} className="flex items-start gap-2 text-[11.5px] font-medium text-foreground/80">
-                            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-[#0E7490]" />
+                            <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-[#475569]" />
                             {item}
                           </li>
                         ))}
@@ -299,7 +299,7 @@ export function HomePage() {
                       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4">
                         <Link
                           href={category.href}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-ink transition hover:text-[#0F86B8]"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-ink transition hover:text-[#475569]"
                         >
                           {category.cta}
                           <ArrowUpRight className="size-3.5" />
@@ -331,19 +331,19 @@ export function HomePage() {
         <ProductsSection />
 
         {/* 4. Infraestructura tecnológica */}
-        <section className="relative isolate overflow-hidden bg-[#0A1C2E] py-16 text-white sm:py-24" aria-labelledby="infraestructura-title">
+        <section className="relative isolate overflow-hidden bg-[#0f172a] py-16 text-white sm:py-24" aria-labelledby="infraestructura-title">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_80%_0%,#12466F_0%,#0A1C2E_60%)]" />
-            <div className="absolute -bottom-32 left-1/4 size-[420px] rounded-full bg-[#00B8D9]/10 blur-[120px]" />
+            <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_80%_0%,#334155_0%,#0f172a_60%)]" />
+            <div className="absolute -bottom-32 left-1/4 size-[420px] rounded-full bg-[#64748b]/10 blur-[120px]" />
           </div>
           <div className={CONTAINER}>
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
               <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#75D7E8]">Infraestructura tecnológica</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#cbd5e1]">Infraestructura tecnológica</p>
                 <h2 id="infraestructura-title" className="mt-2 font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Diseñada como un sistema, no como equipos aislados
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#B9CBDA]">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#cbd5e1]">
                   Servidores, red, seguridad y respaldo se planifican juntos para evitar puntos ciegos. Así, cada
                   componente cumple una función dentro de la operación y no se convierte en un gasto aislado.
                 </p>
@@ -353,8 +353,8 @@ export function HomePage() {
                     'Documentación técnica entregada a la empresa',
                     'Continuidad operativa durante la implementación',
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#D7E3EC]">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#00B8D9]/15 text-[#75D7E8]">
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#e2e8f0]">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#64748b]/15 text-[#cbd5e1]">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
                       {item}
@@ -364,7 +364,7 @@ export function HomePage() {
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link
                     href="/infraestructura-ti"
-                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white transition hover:bg-[#12568C]"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#334155] px-5 text-sm font-bold text-white transition hover:bg-[#1e293b]"
                   >
                     Conocer infraestructura TI
                     <ArrowRight className="size-4" />
@@ -379,32 +379,32 @@ export function HomePage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#08192A]/90 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.9)] backdrop-blur">
+                <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#0f172a]/90 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.9)] backdrop-blur">
                   {/* Brillos de fondo */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(117,215,232,0.07)_1px,transparent_1px)] bg-[size:20px_20px]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(203,213,225,0.07)_1px,transparent_1px)] bg-[size:20px_20px]"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#00B8D9]/15 blur-[80px]"
+                    className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#64748b]/15 blur-[80px]"
                   />
 
                   <div className="relative flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
                     <div className="flex items-center gap-2.5">
-                      <span className="relative grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#1769AA] to-[#0F86B8]">
+                      <span className="relative grid size-9 place-items-center rounded-xl bg-gradient-to-br from-[#334155] to-[#475569]">
                         <Sparkles className="size-4" />
-                        <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#2DD4BF] ring-2 ring-[#08192A]" />
+                        <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#94a3b8] ring-2 ring-[#0f172a]" />
                       </span>
                       <div>
                         <p className="text-xs font-bold text-white">Operación conectada</p>
-                        <p className="text-[10px] text-[#8FA6BA]">Componentes que trabajan en conjunto</p>
+                        <p className="text-[10px] text-[#94a3b8]">Componentes que trabajan en conjunto</p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#5EEAD4]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#94a3b8]/30 bg-[#94a3b8]/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#cbd5e1]">
                       <span className="relative flex size-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2DD4BF] opacity-60" />
-                        <span className="relative inline-flex size-1.5 rounded-full bg-[#2DD4BF]" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#94a3b8] opacity-60" />
+                        <span className="relative inline-flex size-1.5 rounded-full bg-[#94a3b8]" />
                       </span>
                       Integrado
                     </span>
@@ -415,7 +415,7 @@ export function HomePage() {
                     {/* Líneas de conexión hacia el hub (solo desktop, decorativas) */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-1/2 hidden size-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#00B8D9]/20 sm:block"
+                      className="pointer-events-none absolute left-1/2 top-1/2 hidden size-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#64748b]/20 sm:block"
                     />
                     {[
                       { icon: Server, label: 'Servidores' },
@@ -435,15 +435,15 @@ export function HomePage() {
                           key={node.label}
                           className={
                             isCore
-                              ? 'relative z-10 flex flex-col items-center gap-1 rounded-xl border border-[#00B8D9]/40 bg-gradient-to-br from-[#1769AA] to-[#0F86B8] px-1 py-2.5 text-center shadow-[0_0_30px_-6px_rgba(0,184,217,0.55)] sm:gap-1.5 sm:rounded-2xl sm:px-2 sm:py-3'
-                              : 'group relative flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-[#0B2236]/80 px-1 py-2.5 text-center transition duration-300 hover:-translate-y-0.5 hover:border-[#00B8D9]/35 hover:bg-[#0E2C46] sm:gap-1.5 sm:rounded-2xl sm:px-2 sm:py-3'
+                              ? 'relative z-10 flex flex-col items-center gap-1 rounded-xl border border-[#64748b]/40 bg-gradient-to-br from-[#334155] to-[#475569] px-1 py-2.5 text-center shadow-[0_0_30px_-6px_rgba(100,116,139,0.55)] sm:gap-1.5 sm:rounded-2xl sm:px-2 sm:py-3'
+                              : 'group relative flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-[#1e293b]/80 px-1 py-2.5 text-center transition duration-300 hover:-translate-y-0.5 hover:border-[#64748b]/35 hover:bg-[#1e293b] sm:gap-1.5 sm:rounded-2xl sm:px-2 sm:py-3'
                           }
                         >
                           <span
                             className={
                               isCore
                                 ? 'grid size-6 place-items-center rounded-md bg-white/15 text-white sm:size-8 sm:rounded-lg'
-                                : 'grid size-6 place-items-center rounded-md bg-[#00B8D9]/12 text-[#75D7E8] transition group-hover:bg-[#00B8D9]/20 sm:size-8 sm:rounded-lg'
+                                : 'grid size-6 place-items-center rounded-md bg-[#64748b]/12 text-[#cbd5e1] transition group-hover:bg-[#64748b]/20 sm:size-8 sm:rounded-lg'
                             }
                           >
                             <Icon className="size-3.5 sm:size-4" />
@@ -458,7 +458,7 @@ export function HomePage() {
                             {node.label}
                           </span>
                           {!isCore && (
-                            <span className="absolute right-1.5 top-1.5 size-1 rounded-full bg-[#2DD4BF]/70 sm:right-2 sm:top-2" />
+                            <span className="absolute right-1.5 top-1.5 size-1 rounded-full bg-[#94a3b8]/70 sm:right-2 sm:top-2" />
                           )}
                         </div>
                       )
@@ -468,8 +468,8 @@ export function HomePage() {
                   {/* Estado de continuidad */}
                   <div className="relative border-t border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
                     <div className="flex items-center justify-between gap-2 text-[10px]">
-                      <span className="font-bold uppercase tracking-[0.12em] text-[#8FA6BA]">Continuidad</span>
-                      <span className="text-[#5EEAD4]">Monitoreo · Respaldo · Soporte</span>
+                      <span className="font-bold uppercase tracking-[0.12em] text-[#94a3b8]">Continuidad</span>
+                      <span className="text-[#cbd5e1]">Monitoreo · Respaldo · Soporte</span>
                     </div>
                     <div className="mt-2.5 space-y-1.5">
                       {[
@@ -478,12 +478,12 @@ export function HomePage() {
                         { label: 'Soporte', pct: 'w-[64%]' },
                       ].map((stage) => (
                         <div key={stage.label} className="flex items-center gap-2">
-                          <span className="w-12 shrink-0 text-[8.5px] font-semibold uppercase tracking-wide text-[#8FA6BA] sm:w-16 sm:text-[9px]">
+                          <span className="w-12 shrink-0 text-[8.5px] font-semibold uppercase tracking-wide text-[#94a3b8] sm:w-16 sm:text-[9px]">
                             {stage.label}
                           </span>
                           <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
                             <div
-                              className={`h-full rounded-full bg-gradient-to-r from-[#1769AA] via-[#00B8D9] to-[#75D7E8] ${stage.pct}`}
+                              className={`h-full rounded-full bg-gradient-to-r from-[#334155] via-[#64748b] to-[#cbd5e1] ${stage.pct}`}
                             />
                           </div>
                         </div>
@@ -511,7 +511,7 @@ export function HomePage() {
               </div>
               <Link
                 href="/como-trabajamos"
-                className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#0F86B8]"
+                className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#475569]"
               >
                 Ver proceso completo
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -524,7 +524,7 @@ export function HomePage() {
                 return (
                   <div
                     key={step.title}
-                    className="relative h-full overflow-hidden rounded-2xl border border-border bg-muted p-5 transition duration-300 hover:border-[#1769AA]/35 hover:bg-card hover:shadow-sm motion-reduce:transition-none"
+                    className="relative h-full overflow-hidden rounded-2xl border border-border bg-muted p-5 transition duration-300 hover:border-[#334155]/35 hover:bg-card hover:shadow-sm motion-reduce:transition-none"
                   >
                     <div className="flex items-center justify-between">
                       <span className="process-number font-heading text-2xl font-extrabold text-muted-foreground/50">
@@ -585,8 +585,8 @@ export function HomePage() {
                 const Icon = profile.icon
                 return (
                   <Reveal key={profile.title} delay={index * 80} className="h-full">
-                    <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-[#1769AA]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                      <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-tint-blue to-[#E0F3F9] text-blue-ink transition-transform duration-300 group-hover:scale-105">
+                    <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-[#334155]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                      <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-tint-blue to-[#f1f5f9] text-blue-ink transition-transform duration-300 group-hover:scale-105">
                         <Icon className="size-5" />
                       </span>
                       <h3 className="mt-4 font-heading text-base font-bold text-foreground">{profile.title}</h3>
@@ -596,7 +596,7 @@ export function HomePage() {
                         <ul className="mt-2.5 space-y-2">
                           {profile.focus.map((item) => (
                             <li key={item} className="flex items-start gap-2 text-[11.5px] font-medium text-foreground/80">
-                              <Check className="mt-0.5 size-3 shrink-0 text-[#0E7490]" strokeWidth={3} />
+                              <Check className="mt-0.5 size-3 shrink-0 text-[#475569]" strokeWidth={3} />
                               {item}
                             </li>
                           ))}
@@ -604,7 +604,7 @@ export function HomePage() {
                       </div>
                       <Link
                         href="/contacto"
-                        className="group mt-6 inline-flex items-center gap-2 text-xs font-bold text-blue-ink transition hover:text-[#0F86B8]"
+                        className="group mt-6 inline-flex items-center gap-2 text-xs font-bold text-blue-ink transition hover:text-[#475569]"
                       >
                         Conversar sobre mi empresa
                         <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -632,14 +632,14 @@ export function HomePage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/proyectos"
-                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#0B2236] px-5 text-sm font-bold text-white transition hover:bg-[#1769AA]"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#1e293b] px-5 text-sm font-bold text-white transition hover:bg-[#334155]"
                   >
                     Ver página de proyectos
                     <ArrowRight className="size-4" />
                   </Link>
                   <Link
                     href="/contacto"
-                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
                   >
                     Contar mi proyecto
                   </Link>
@@ -696,12 +696,12 @@ export function HomePage() {
                         <Icon className="size-5" />
                       </span>
                       {isHere ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1769AA]/25 bg-tint-blue px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-blue-ink">
-                          <span aria-hidden="true" className="size-1.5 rounded-full bg-[#1769AA]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#334155]/25 bg-tint-blue px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-blue-ink">
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-[#334155]" />
                           Estás aquí
                         </span>
                       ) : (
-                        <span className="grid size-7 place-items-center rounded-full border border-border bg-card text-muted-foreground transition group-hover:border-[#1769AA]/40 group-hover:text-blue-ink">
+                        <span className="grid size-7 place-items-center rounded-full border border-border bg-card text-muted-foreground transition group-hover:border-[#334155]/40 group-hover:text-blue-ink">
                           {isExternal ? <ExternalLink className="size-3.5" /> : <ArrowUpRight className="size-3.5" />}
                         </span>
                       )}
@@ -719,7 +719,7 @@ export function HomePage() {
                         href={unit.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#1769AA]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#334155]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
                         {content}
                       </a>
@@ -727,7 +727,7 @@ export function HomePage() {
                       <Link
                         href={unit.href}
                         aria-current={isHere ? 'page' : undefined}
-                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#1769AA]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#334155]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
                         {content}
                       </Link>
@@ -740,10 +740,10 @@ export function HomePage() {
         </section>
 
         {/* 9. CTA final */}
-        <section className="relative isolate overflow-hidden bg-[#0A1C2E] py-16 text-white sm:py-20" aria-labelledby="cta-final-title">
+        <section className="relative isolate overflow-hidden bg-[#0f172a] py-16 text-white sm:py-20" aria-labelledby="cta-final-title">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-[radial-gradient(90%_120%_at_15%_0%,#12466F_0%,#0A1C2E_65%)]" />
-            <div className="absolute -right-24 -bottom-24 size-[360px] rounded-full bg-[#00B8D9]/12 blur-[110px]" />
+            <div className="absolute inset-0 bg-[radial-gradient(90%_120%_at_15%_0%,#334155_0%,#0f172a_65%)]" />
+            <div className="absolute -right-24 -bottom-24 size-[360px] rounded-full bg-[#64748b]/12 blur-[110px]" />
           </div>
           <div className={CONTAINER}>
             <Reveal>
@@ -752,13 +752,13 @@ export function HomePage() {
                   <h2 id="cta-final-title" className="font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     Tu empresa merece una infraestructura tecnológica preparada para crecer.
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#B9CBDA] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#cbd5e1] sm:text-base">
                     Conversemos sobre las necesidades tecnológicas de tu negocio y encontremos la solución adecuada.
                   </p>
                 </div>
                 <Link
                   href="/contacto"
-                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(0,184,217,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] motion-reduce:transition-none sm:w-auto"
+                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#334155] to-[#475569] px-6 text-sm font-bold text-white shadow-[0_18px_38px_-18px_rgba(100,116,139,0.65)] transition duration-300 hover:-translate-y-0.5 hover:from-[#1e293b] hover:to-[#64748b] motion-reduce:transition-none sm:w-auto"
                 >
                   Solicitar asesoría
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />

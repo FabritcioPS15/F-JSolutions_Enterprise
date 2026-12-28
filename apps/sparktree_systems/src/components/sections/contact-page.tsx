@@ -221,9 +221,9 @@ export function ContactPage() {
               <Link
                 key={channel.title}
                 href={channel.href}
-                className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#1769AA]/30 hover:shadow-[0_22px_46px_-36px_rgba(15,23,42,0.45)]"
+                className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#334155]/30 hover:shadow-[0_22px_46px_-36px_rgba(15,23,42,0.45)]"
               >
-                <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink transition group-hover:bg-[#1769AA] group-hover:text-white">
+                <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink transition group-hover:bg-[#334155] group-hover:text-white">
                   <channel.icon aria-hidden="true" className="size-4.5" />
                 </span>
                 <h3 className="mt-3.5 font-heading text-sm font-bold text-foreground">
@@ -274,7 +274,7 @@ export function ContactPage() {
             </div>
             <a
               href={`tel:${EMPRESA.telefono.replace(/\s/g, '')}`}
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-4 text-sm font-bold text-white transition hover:bg-[#12568C]"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#334155] px-4 text-sm font-bold text-white transition hover:bg-[#1e293b]"
             >
               <Phone aria-hidden="true" className="size-4" />
               Llamar ahora

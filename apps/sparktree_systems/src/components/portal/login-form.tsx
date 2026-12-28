@@ -7,7 +7,7 @@ import styles from './login-form.module.css'
 import { ArrowLeft, ArrowRight, Loader2, Mail, Sparkles } from 'lucide-react'
 
 const fieldClass =
-  'mt-2 h-14 w-full rounded-2xl border border-slate-200/90 bg-white px-4 text-base text-[#102A43] shadow-[0_2px_5px_rgba(16,42,67,0.025)] outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#1769AA] focus:ring-4 focus:ring-[#1769AA]/10'
+  'mt-2 h-14 w-full rounded-2xl border border-slate-200/90 bg-white px-4 text-base text-[#1e293b] shadow-[0_2px_5px_rgba(30,41,59,0.025)] outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#334155] focus:ring-4 focus:ring-[#334155]/10'
 
 // Acceso demo de un clic: visible en todos los entornos (incluido producción
 // en Vercel). Para ocultarlo en producción define
@@ -107,9 +107,9 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
 
   if (checkingSession) {
     return (
-      <main className="relative grid min-h-[100svh] place-items-center overflow-hidden bg-[#071827] text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(23,105,170,0.22),transparent_55%)]" />
-        <Loader2 className="relative size-7 animate-spin text-[#75D7E8]" />
+      <main className="relative grid min-h-[100svh] place-items-center overflow-hidden bg-[#0f172a] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(51,65,85,0.22),transparent_55%)]" />
+        <Loader2 className="relative size-7 animate-spin text-[#cbd5e1]" />
       </main>
     )
   }
@@ -128,22 +128,22 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
             <div className="mx-auto w-full max-w-[390px]">
               <div className="mb-4 flex flex-col items-start gap-3 lg:hidden w-full">
                 <div className="flex items-center justify-between w-full">
-                  <Link href="/" aria-label="SparkTree Systems, volver al inicio" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/50">
+                  <Link href="/" aria-label="SparkTree Systems, volver al inicio" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/50">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/Logotipo_SparkTree_Systems.svg" alt="SparkTree Systems" className="h-10 w-auto max-w-full object-contain" />
                   </Link>
-                  <Link href="/" className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#31536D] transition hover:text-[#1769AA] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1769AA]">
+                  <Link href="/" className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#475569] transition hover:text-[#334155] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#334155]">
                     <ArrowLeft className="size-3.5" /> Inicio
                   </Link>
                 </div>
               </div>
               <div className="mb-4 flex justify-start -ml-4">
-                <Link href="/" className="hidden lg:inline-flex w-fit items-center gap-2 rounded-full bg-transparent px-3 py-1.5 text-xs font-semibold text-[#31536D] transition hover:text-[#1769AA] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/35">
+                <Link href="/" className="hidden lg:inline-flex w-fit items-center gap-2 rounded-full bg-transparent px-3 py-1.5 text-xs font-semibold text-[#475569] transition hover:text-[#334155] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/35">
                   <ArrowLeft className="size-3.5" /> Volver a la página principal
                 </Link>
               </div>
               <div className="mb-4">
-                <h1 className="font-heading text-[1.5rem] font-semibold leading-tight tracking-[-0.045em] text-[#102A43] sm:text-[1.75rem] lg:text-[1.75rem]">Accede a tu portal</h1>
+                <h1 className="font-heading text-[1.5rem] font-semibold leading-tight tracking-[-0.045em] text-[#1e293b] sm:text-[1.75rem] lg:text-[1.75rem]">Accede a tu portal</h1>
                 <p className="mt-2 text-xs leading-5 text-slate-500 sm:text-sm">Ingresa tus credenciales para consultar tus servicios y proyectos.</p>
               </div>
 
@@ -170,7 +170,7 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
                     type="button"
                     onClick={() => setDemoDropdownOpen(!demoDropdownOpen)}
                     disabled={loading}
-                    className="grid size-7 sm:size-8 place-items-center rounded-lg border border-[#1769AA]/15 bg-[#1769AA]/[0.04] text-[#1769AA] transition hover:bg-[#1769AA]/[0.08] disabled:opacity-50"
+                    className="grid size-7 sm:size-8 place-items-center rounded-lg border border-[#334155]/15 bg-[#334155]/[0.04] text-[#334155] transition hover:bg-[#334155]/[0.08] disabled:opacity-50"
                     title="Probar cuentas demo"
                   >
                     <Sparkles className="size-3.5 sm:size-4" />
@@ -184,7 +184,7 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
                           onDemoLogin()
                         }}
                         disabled={loading}
-                        className="flex w-full items-center gap-2 rounded-t-xl border-b border-border px-3 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-teal-800 transition hover:bg-teal-50 disabled:opacity-50"
+                        className="flex w-full items-center gap-2 rounded-t-xl border-b border-border px-3 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-slate-800 transition hover:bg-slate-50 disabled:opacity-50"
                       >
                         {loading ? <Loader2 className="size-3 sm:size-3.5 animate-spin" /> : <Sparkles className="size-3 sm:size-3.5" />}
                         Cliente demo
@@ -196,7 +196,7 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
                           onAdminDemoLogin()
                         }}
                         disabled={loading}
-                        className="flex w-full items-center gap-2 rounded-b-xl px-3 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#1769AA] transition hover:bg-[#1769AA]/[0.08] disabled:opacity-50"
+                        className="flex w-full items-center gap-2 rounded-b-xl px-3 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#334155] transition hover:bg-[#334155]/[0.08] disabled:opacity-50"
                       >
                         {loading ? <Loader2 className="size-3 sm:size-3.5 animate-spin" /> : <Sparkles className="size-3 sm:size-3.5" />}
                         Admin demo
@@ -233,7 +233,7 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
           <button
             type="submit"
             disabled={loading}
-            className="group mt-1 flex h-10 sm:h-11 w-full items-center justify-between rounded-xl border border-[#0E629D] bg-gradient-to-r from-[#12568C] via-[#1769AA] to-[#0F86B8] px-4 text-xs sm:text-sm font-semibold text-white shadow-[0_14px_30px_-18px_rgba(23,105,170,0.75),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:opacity-50"
+            className="group mt-1 flex h-10 sm:h-11 w-full items-center justify-between rounded-xl border border-[#475569] bg-gradient-to-r from-[#1e293b] via-[#334155] to-[#475569] px-4 text-xs sm:text-sm font-semibold text-white shadow-[0_14px_30px_-18px_rgba(51,65,85,0.75),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:opacity-50"
           >
             {loading ? <Loader2 className="size-3.5 sm:size-4 animate-spin" /> : null}
             <span className="flex w-full items-center justify-between gap-3">Iniciar sesión <span className="grid size-6 sm:size-7 place-items-center rounded-full bg-white/15"><ArrowRight className="size-3 sm:size-3.5 transition-transform group-hover:translate-x-0.5" /></span></span>
@@ -242,7 +242,7 @@ export function LoginForm({ canRefresh }: { canRefresh: boolean }) {
 
         <p className="mt-5 sm:mt-6 border-t border-slate-200 pt-3 sm:pt-4 text-center text-[12px] sm:text-sm font-semibold text-slate-600">
           ¿No tienes acceso?{' '}
-          <a href="/contacto" className="font-bold text-[#1769AA] hover:underline">
+          <a href="/contacto" className="font-bold text-[#334155] hover:underline">
             Contáctanos
           </a>{' '}
           para que te generemos tus credenciales.

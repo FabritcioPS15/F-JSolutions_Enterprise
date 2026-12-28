@@ -201,7 +201,7 @@ function MobileAccordion({
   return (
     <div
       className={`relative overflow-hidden rounded-2xl transition-colors duration-300 ${
-        isOpen ? 'bg-[#F1F6FA]/70' : active ? 'bg-tint-blue/20' : ''
+        isOpen ? 'bg-[#f8fafc]/70' : active ? 'bg-tint-blue/20' : ''
       }`}
     >
       <button
@@ -214,7 +214,7 @@ function MobileAccordion({
           <span
             className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 ${
               isOpen
-                ? 'bg-[#1769AA] text-white'
+                ? 'bg-[#334155] text-white'
                 : active
                 ? 'bg-tint-blue text-blue-ink'
                 : 'bg-muted text-muted-foreground'
@@ -233,7 +233,7 @@ function MobileAccordion({
             >
               {label}
             </span>
-            {active && !isOpen && <span className="size-1.5 shrink-0 rounded-full bg-[#1769AA]" />}
+            {active && !isOpen && <span className="size-1.5 shrink-0 rounded-full bg-[#334155]" />}
             {badge && (
               <span className="shrink-0 rounded-full bg-tint-blue px-2 py-0.5 text-[10px] font-bold text-blue-ink">
                 {badge}
@@ -248,7 +248,7 @@ function MobileAccordion({
         <span
           className={`grid size-7 shrink-0 place-items-center rounded-full transition-all duration-[250ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${
             isOpen
-              ? 'rotate-180 bg-[#1769AA] text-white'
+              ? 'rotate-180 bg-[#334155] text-white'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -264,7 +264,7 @@ function MobileAccordion({
       >
         <div className="overflow-hidden">
           <div
-            className={`bg-[#F1F6FA]/80 p-2 transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            className={`bg-[#f8fafc]/80 p-2 transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${
               isOpen ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
             }`}
           >
@@ -385,7 +385,7 @@ function MegaDropdown({
           sizes="300px"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,23,40,0.12),rgba(5,23,40,0.4)_32%,#061b30_80%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15, 23, 42,0.12),rgba(15, 23, 42,0.4)_32%,#0f172a_80%)]" />
         <div className="absolute inset-x-5 bottom-14">
           <p className="text-balance text-[19px] font-semibold leading-[1.15] tracking-tight">{item.label}</p>
           {item.desc && <p className="mt-2 text-[13px] leading-[1.4] text-slate-200">{item.desc}</p>}
@@ -436,15 +436,15 @@ function MegaDropdown({
                   style={{ animationDelay: `${50 + Math.min(index, 6) * 18}ms` }}
                   className={`group relative flex h-full min-w-0 justify-center animate-in fade-in slide-in-from-top-1 fill-mode-both flex-col gap-1.5 rounded-xl border p-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none ${
                     selected
-                      ? 'border-[#1769AA]/30 bg-tint-blue/45 shadow-[0_10px_24px_-20px_rgba(23,105,170,0.6)]'
+                      ? 'border-[#334155]/30 bg-tint-blue/45 shadow-[0_10px_24px_-20px_rgba(51,65,85,0.6)]'
                       : 'border-transparent hover:border-border hover:bg-muted/60'
                   }`}
                 >
                   <span
                     className={`grid size-9 shrink-0 place-items-center rounded-xl border transition-colors duration-150 ${
                       selected
-                        ? 'border-[#1769AA]/25 bg-card text-[#1769AA]'
-                        : 'border-border bg-muted text-muted-foreground group-hover:border-[#1769AA]/20 group-hover:text-blue-ink'
+                        ? 'border-[#334155]/25 bg-card text-[#334155]'
+                        : 'border-border bg-muted text-muted-foreground group-hover:border-[#334155]/20 group-hover:text-blue-ink'
                     }`}
                   >
                     <Icon aria-hidden="true" className="size-4" />
@@ -464,7 +464,7 @@ function MegaDropdown({
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute right-3 top-3 size-1.5 rounded-full bg-[#1769AA]"
+                      className="absolute right-3 top-3 size-1.5 rounded-full bg-[#334155]"
                     />
                   )}
                 </Link>
@@ -474,7 +474,7 @@ function MegaDropdown({
 
           {/* Minicarrusel de vista previa + enlace general */}
           <div className="flex w-[296px] shrink-0 flex-col gap-2.5">
-            <div className="relative isolate flex flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-[#061b30] text-white ring-1 ring-inset ring-white/10">
+            <div className="relative isolate flex flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-[#0f172a] text-white ring-1 ring-inset ring-white/10">
               {leavingIndex !== null && leavingIndex !== activeIndex && (
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden">
                   {renderPreviewContent(leavingIndex)}
@@ -484,10 +484,10 @@ function MegaDropdown({
                 key={preview.href}
                 href={preview.href}
                 onClick={onClose}
-                className="group absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan-200 motion-safe:animate-in motion-safe:fade-in duration-200"
+                className="group absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-slate-200 motion-safe:animate-in motion-safe:fade-in duration-200"
               >
                 {renderPreviewContent(activeIndex)}
-                <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#061b30]/65 ring-1 ring-white/30 transition-transform group-hover:scale-110">
+                <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#0f172a]/65 ring-1 ring-white/30 transition-transform group-hover:scale-110">
                   <ArrowUpRight aria-hidden="true" className="size-5" strokeWidth={1.5} />
                 </span>
               </Link>
@@ -503,7 +503,7 @@ function MegaDropdown({
                       aria-pressed={index === activeIndex}
                       className="group grid size-6 place-items-center rounded-full"
                     >
-                      <span className={`h-1 w-4 rounded-full transition-colors ${index === activeIndex ? 'bg-cyan-300' : 'bg-white/30 group-hover:bg-white/70'}`} />
+                      <span className={`h-1 w-4 rounded-full transition-colors ${index === activeIndex ? 'bg-slate-300' : 'bg-white/30 group-hover:bg-white/70'}`} />
                     </button>
                   ))}
                 </div>
@@ -533,7 +533,7 @@ function MegaDropdown({
                 href={general.href}
                 onClick={onClose}
                 aria-current={isItemActive(general.href) ? 'page' : undefined}
-                className="flex h-11 items-center justify-between rounded-xl bg-[#eaf4fb] px-4 text-[13px] font-semibold text-[#12568C] transition-colors hover:bg-[#d9edf9] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#1769AA]"
+                className="flex h-11 items-center justify-between rounded-xl bg-[#f1f5f9] px-4 text-[13px] font-semibold text-[#1e293b] transition-colors hover:bg-[#f1f5f9] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#334155]"
               >
                 {general.label}
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -551,8 +551,8 @@ function ActiveIndicator({ onDark = false }: { onDark?: boolean }) {
     <span
       aria-hidden="true"
       className={`pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] rounded-full ${onDark
-        ? 'bg-gradient-to-r from-[#00B8D9] to-[#7FD8E8]'
-        : 'bg-gradient-to-r from-[#1769AA] via-[#1769AA] to-[#1769AA]'
+        ? 'bg-gradient-to-r from-[#64748b] to-[#cbd5e1]'
+        : 'bg-gradient-to-r from-[#334155] via-[#334155] to-[#334155]'
         }`}
     />
   )
@@ -803,7 +803,7 @@ function SearchAutocomplete({
           aria-autocomplete="list"
           aria-controls={listboxId}
           aria-activedescendant={activeIndex >= 0 ? optionId(activeIndex) : undefined}
-          className={`w-full rounded-lg border bg-muted text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:bg-card focus:ring-2 focus:ring-[#1769AA]/15 ${
+          className={`w-full rounded-lg border bg-muted text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:bg-card focus:ring-2 focus:ring-[#334155]/15 ${
             isDesktop
               ? 'h-11 border-border pl-10 pr-28'
               : 'h-11 rounded-xl border-border pl-9 pr-[5.75rem] shadow-xs'
@@ -826,10 +826,10 @@ function SearchAutocomplete({
         )}
         <button
           type="submit"
-          className={`absolute font-bold text-white transition hover:bg-[#12568C] ${
+          className={`absolute font-bold text-white transition hover:bg-[#1e293b] ${
             isDesktop
-              ? 'right-1.5 top-1.5 h-8 rounded-lg bg-[#1769AA] px-4 text-xs'
-              : 'right-1.5 top-1 h-9 rounded-lg bg-[#1769AA] px-3 text-xs'
+              ? 'right-1.5 top-1.5 h-8 rounded-lg bg-[#334155] px-4 text-xs'
+              : 'right-1.5 top-1 h-9 rounded-lg bg-[#334155] px-3 text-xs'
           }`}
         >
           Buscar
@@ -871,7 +871,7 @@ function SearchAutocomplete({
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="rounded-full border border-border bg-muted px-2.5 py-1 text-[11px] font-semibold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+                    className="rounded-full border border-border bg-muted px-2.5 py-1 text-[11px] font-semibold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
                   >
                     {term}
                   </button>
@@ -1027,7 +1027,7 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[200] flex items-end justify-center p-3 sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 bg-[#020A14]/75 backdrop-blur-md animate-in fade-in duration-200 ease-out motion-reduce:animate-none"
+        className="absolute inset-0 bg-[#0f172a]/75 backdrop-blur-md animate-in fade-in duration-200 ease-out motion-reduce:animate-none"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -1037,16 +1037,16 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="store-redirect-title"
         aria-describedby="store-redirect-description"
-        className="relative w-full max-w-[520px] overflow-hidden rounded-[28px] bg-white text-slate-900 shadow-[0_40px_120px_-40px_rgba(2,12,27,0.75)] animate-in fade-in zoom-in-[98%] slide-in-from-bottom-2 duration-[260ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none"
+        className="relative w-full max-w-[520px] overflow-hidden rounded-[28px] bg-white text-slate-900 shadow-[0_40px_120px_-40px_rgba(2,6,23,0.75)] animate-in fade-in zoom-in-[98%] slide-in-from-bottom-2 duration-[260ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none"
       >
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#0F86B8] via-[#1769AA] to-[#12568C] px-6 pb-6 pt-5 text-white sm:px-8 sm:pt-6">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#475569] via-[#334155] to-[#1e293b] px-6 pb-6 pt-5 text-white sm:px-8 sm:pt-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-white/15 blur-[70px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-20 bottom-0 size-48 rounded-full bg-[#5EEAD4]/25 blur-[80px]"
+            className="pointer-events-none absolute -left-20 bottom-0 size-48 rounded-full bg-[#cbd5e1]/25 blur-[80px]"
           />
 
           <div className="relative flex items-center justify-between gap-3">
@@ -1059,8 +1059,8 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm">
                 <span className="relative flex size-1.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#5EEAD4] opacity-75 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-[#5EEAD4]" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#cbd5e1] opacity-75 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-[#cbd5e1]" />
                 </span>
                 Tienda oficial
               </span>
@@ -1101,7 +1101,7 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
                 key={item.label}
                 className="flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 py-3 text-center"
               >
-                <item.icon className="size-4 text-[#1769AA]" aria-hidden="true" />
+                <item.icon className="size-4 text-[#334155]" aria-hidden="true" />
                 <span className="text-[10.5px] font-semibold leading-tight text-slate-600">
                   {item.label}
                 </span>
@@ -1110,7 +1110,7 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
           </ul>
 
           <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
-            <Globe className="size-4 shrink-0 text-[#1769AA]" aria-hidden="true" />
+            <Globe className="size-4 shrink-0 text-[#334155]" aria-hidden="true" />
             <span className="min-w-0 flex-1">
               <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
                 Destino
@@ -1133,7 +1133,7 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/30"
+              className="h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/30"
             >
               Seguir aquí
             </button>
@@ -1142,7 +1142,7 @@ function StoreRedirectDialog({ onClose }: { onClose: () => void }) {
               id="store-redirect-cta"
               href={storeHref}
               onClick={() => setLeaving(true)}
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2A82C4] to-[#1769AA] px-5 text-sm font-bold text-white shadow-[0_16px_32px_-16px_rgba(23,105,170,0.85)] transition hover:from-[#1769AA] hover:to-[#2A82C4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/45"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#64748b] to-[#334155] px-5 text-sm font-bold text-white shadow-[0_16px_32px_-16px_rgba(51,65,85,0.85)] transition hover:from-[#334155] hover:to-[#64748b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/45"
             >
               {leaving ? (
                 <>
@@ -1392,7 +1392,7 @@ export function EnhancedHeader() {
     <header
       className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#102A43] shadow-lg shadow-slate-950/20'
+          ? 'border-b border-white/10 bg-[#1e293b] shadow-lg shadow-slate-950/20'
           : 'border-b border-border bg-card'
       }`}
     >
@@ -1514,15 +1514,15 @@ export function EnhancedHeader() {
                       aria-current={active ? 'page' : undefined}
                       className={`group relative flex h-10 items-center whitespace-nowrap rounded-xl px-3.5 text-[13px] font-bold transition-colors duration-300 xl:px-4 xl:text-sm ${
                         scrolled
-                          ? 'bg-white text-[#0F766E] hover:bg-[#CCFBF1]'
-                          : 'bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white shadow-[0_12px_26px_-16px_rgba(20,184,166,0.95)] hover:from-[#0D9488] hover:to-[#0F766E]'
-                      } ${active ? (scrolled ? 'ring-2 ring-[#14B8A6]/60' : 'ring-2 ring-white/60') : ''}`}
+                          ? 'bg-white text-[#475569] hover:bg-[#f1f5f9]'
+                          : 'bg-gradient-to-r from-[#475569] to-[#64748b] text-white shadow-[0_12px_26px_-16px_rgba(100,116,139,0.95)] hover:from-[#64748b] hover:to-[#475569]'
+                      } ${active ? (scrolled ? 'ring-2 ring-[#64748b]/60' : 'ring-2 ring-white/60') : ''}`}
                     >
                       <UserRound aria-hidden="true" className="mr-1.5 size-4 shrink-0" />
                       <span>{link.label}</span>
                       <span
                         className={`inline-flex h-4 max-w-0 items-center overflow-hidden rounded-full text-[9px] font-bold uppercase leading-none tracking-wider opacity-0 transition-[max-width,opacity,margin,padding] duration-300 group-hover:ml-1.5 group-hover:max-w-[72px] group-hover:px-1.5 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-[72px] group-focus-visible:px-1.5 group-focus-visible:opacity-100 ${
-                          scrolled ? 'bg-[#0F766E]/12 text-[#0F766E]' : 'bg-white/20 text-white'
+                          scrolled ? 'bg-[#475569]/12 text-[#475569]' : 'bg-white/20 text-white'
                         }`}
                       >
                         Clientes
@@ -1533,8 +1533,8 @@ export function EnhancedHeader() {
               <Link
                 href="/contacto"
                 className={`flex h-10 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[13px] font-semibold transition-colors xl:px-4 xl:text-sm ${scrolled
-                  ? 'bg-white text-[#12568C] hover:bg-[#DCEEFB]'
-                  : 'bg-gradient-to-r from-[#1769AA] to-[#12568C] text-white hover:from-[#12568C] hover:to-[#1769AA]'
+                  ? 'bg-white text-[#1e293b] hover:bg-[#f1f5f9]'
+                  : 'bg-gradient-to-r from-[#334155] to-[#1e293b] text-white hover:from-[#1e293b] hover:to-[#334155]'
                   }`}
               >
                 <FaTeamspeak aria-hidden="true" className="size-4" />
@@ -1552,7 +1552,7 @@ export function EnhancedHeader() {
             aria-expanded={menuOpen}
             className={`ml-auto grid size-11 place-items-center rounded-xl border transition-colors lg:hidden ${scrolled
               ? 'border-white/20 text-white hover:bg-white/10'
-              : 'border-border text-muted-foreground hover:border-[#1769AA]/30 hover:bg-muted hover:text-blue-ink'
+              : 'border-border text-muted-foreground hover:border-[#334155]/30 hover:bg-muted hover:text-blue-ink'
               }`}
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -1579,7 +1579,7 @@ export function EnhancedHeader() {
         >
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#1769AA] via-[#00B8D9] to-[#1769AA]"
+            className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#334155] via-[#64748b] to-[#334155]"
           />
 
           {/* Cabecera fija */}
@@ -1604,7 +1604,7 @@ export function EnhancedHeader() {
             <button
               type="button"
               onClick={closeMobileMenu}
-              className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-muted/50 text-muted-foreground transition-colors hover:border-[#1769AA]/30 hover:bg-muted hover:text-blue-ink"
+              className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-muted/50 text-muted-foreground transition-colors hover:border-[#334155]/30 hover:bg-muted hover:text-blue-ink"
               aria-label="Cerrar menú"
             >
               <X className="size-5" />
@@ -1677,7 +1677,7 @@ export function EnhancedHeader() {
                                   aria-current={isItemActive ? 'page' : undefined}
                                   className={`group flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 transition-colors ${
                                     isGeneral
-                                      ? 'bg-[#1769AA] text-white shadow-[0_8px_20px_-14px_rgba(23,105,170,0.9)] hover:bg-[#12568C]'
+                                      ? 'bg-[#334155] text-white shadow-[0_8px_20px_-14px_rgba(51,65,85,0.9)] hover:bg-[#1e293b]'
                                       : isItemActive
                                         ? 'bg-tint-blue/70 text-blue-ink'
                                         : 'text-foreground/85 hover:bg-card hover:text-blue-ink'
@@ -1719,7 +1719,7 @@ export function EnhancedHeader() {
                                   {isGeneral ? (
                                     <ArrowRight className="size-3.5 shrink-0" />
                                   ) : isItemActive ? (
-                                    <span className="size-1.5 shrink-0 rounded-full bg-[#1769AA]" />
+                                    <span className="size-1.5 shrink-0 rounded-full bg-[#334155]" />
                                   ) : (
                                     <ChevronRight className="size-3.5 shrink-0 text-muted-foreground group-hover:text-blue-ink" />
                                   )}
@@ -1743,7 +1743,7 @@ export function EnhancedHeader() {
                         aria-current={active ? 'page' : undefined}
                         className={
                           link.highlight
-                            ? 'group relative mt-2 flex items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-4 py-3.5 text-white shadow-[0_16px_34px_-20px_rgba(20,184,166,0.95)] transition-transform hover:-translate-y-px'
+                            ? 'group relative mt-2 flex items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#475569] to-[#64748b] px-4 py-3.5 text-white shadow-[0_16px_34px_-20px_rgba(100,116,139,0.95)] transition-transform hover:-translate-y-px'
                             : `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors ${
                                 active
                                   ? 'bg-tint-blue/40 text-blue-ink'
@@ -1864,7 +1864,7 @@ export function EnhancedHeader() {
                   key={index}
                   onClick={() => setMobileMediaIndex(index)}
                   className={`h-1.5 w-6 rounded-full transition-all ${
-                    index === mobileMediaIndex ? 'bg-[#1769AA]' : 'bg-muted-foreground/30'
+                    index === mobileMediaIndex ? 'bg-[#334155]' : 'bg-muted-foreground/30'
                   }`}
                   aria-label={`Ir a slide ${index + 1}`}
                 />
@@ -1879,7 +1879,7 @@ export function EnhancedHeader() {
             <Link
               href="/contacto"
               onClick={markMobileNavigation}
-              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#12568C] px-4 py-3 text-[15px] font-bold text-white shadow-[0_10px_24px_-16px_rgba(23,105,170,0.9)] transition hover:from-[#12568C] hover:to-[#1769AA]"
+              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#334155] to-[#1e293b] px-4 py-3 text-[15px] font-bold text-white shadow-[0_10px_24px_-16px_rgba(51,65,85,0.9)] transition hover:from-[#1e293b] hover:to-[#334155]"
             >
               <FaTeamspeak aria-hidden="true" className="size-4" />
               <span>Asesoría</span>

@@ -60,10 +60,10 @@ const items = [
     label: 'Cotizaciones',
     icon: FileText,
     desc: 'Presupuestos de todos los clientes',
-    color: 'from-teal-700 to-teal-800',
-    activeBg: 'bg-teal-700/12',
-    activeText: 'text-teal-700',
-    iconBg: 'from-teal-700 to-teal-800',
+    color: 'from-slate-700 to-slate-800',
+    activeBg: 'bg-slate-700/12',
+    activeText: 'text-slate-700',
+    iconBg: 'from-slate-700 to-slate-800',
   },
   {
     href: '/portal/admin/proyectos',
@@ -93,7 +93,7 @@ export function AdminSidebar() {
             className="mb-4 flex items-center gap-2 rounded-xl p-3 text-white shadow-md"
             style={{
               background:
-                'linear-gradient(135deg, var(--portal-accent, #1769AA), var(--portal-accent-dark, #12568C))',
+                'linear-gradient(135deg, var(--portal-accent, #334155), var(--portal-accent-dark, #1e293b))',
             }}
           >
             <LayoutDashboard className="size-5" />

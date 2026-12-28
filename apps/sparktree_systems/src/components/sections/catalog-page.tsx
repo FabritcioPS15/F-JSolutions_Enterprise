@@ -17,7 +17,7 @@ export function CatalogPage(_props: CatalogPageProps) {
       </p>
       <Link
         href={storeUrl('/productos')}
-        className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-[#1769AA] px-5 text-sm font-semibold text-white transition hover:bg-[#12568C]"
+        className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-[#334155] px-5 text-sm font-semibold text-white transition hover:bg-[#1e293b]"
       >
         Ver catálogo en la tienda
       </Link>

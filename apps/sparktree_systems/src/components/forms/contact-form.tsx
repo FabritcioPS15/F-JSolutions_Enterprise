@@ -73,7 +73,7 @@ const topics = [
 ] as const
 
 const fieldClass =
-  'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15'
+  'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15'
 
 export function ContactForm() {
   const [form, setForm] = useState<ContactFormData>(initialForm)
@@ -216,13 +216,13 @@ export function ContactForm() {
               setErrors({})
               setStatus('idle')
             }}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-bold text-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-bold text-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
           >
             Enviar otro mensaje
           </button>
           <Link
             href="/"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-4 text-sm font-bold text-white transition hover:bg-[#12568C]"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#334155] px-4 text-sm font-bold text-white transition hover:bg-[#1e293b]"
           >
             Volver al inicio
             <ArrowRight aria-hidden="true" className="size-4" />
@@ -330,8 +330,8 @@ export function ContactForm() {
               }}
               className={`mt-1.5 flex h-12 w-full items-center justify-between gap-3 rounded-xl border bg-card px-3 text-left text-sm transition outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
                 topicOpen
-                  ? 'border-[#1769AA] ring-2 ring-[#1769AA]/15'
-                  : 'border-border hover:border-[#1769AA]/40 focus-visible:border-[#1769AA] focus-visible:ring-2 focus-visible:ring-[#1769AA]/15'
+                  ? 'border-[#334155] ring-2 ring-[#334155]/15'
+                  : 'border-border hover:border-[#334155]/40 focus-visible:border-[#334155] focus-visible:ring-2 focus-visible:ring-[#334155]/15'
               }`}
             >
               <span className="flex min-w-0 items-center gap-2.5">
@@ -378,7 +378,7 @@ export function ContactForm() {
                       <span
                         className={`grid size-8 shrink-0 place-items-center rounded-lg transition ${
                           isSelected
-                            ? 'bg-[#1769AA] text-white'
+                            ? 'bg-[#334155] text-white'
                             : 'bg-muted text-muted-foreground'
                         }`}
                       >
@@ -411,7 +411,7 @@ export function ContactForm() {
               rows={5}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
-              className={`mt-1.5 w-full resize-none rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15 ${
+              className={`mt-1.5 w-full resize-none rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15 ${
                 errors.message ? 'border-destructive focus:border-destructive focus:ring-[#EF4444]/10' : ''
               }`}
             />
@@ -442,7 +442,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(23,105,170,0.75)] transition hover:bg-[#12568C] disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#334155] px-5 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(51,65,85,0.75)] transition hover:bg-[#1e293b] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === 'sending' ? (
             <>

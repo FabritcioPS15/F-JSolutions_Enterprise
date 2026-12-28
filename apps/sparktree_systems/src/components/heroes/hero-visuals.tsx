@@ -35,7 +35,7 @@ export function OpsConsoleVisual() {
       <HeroPanel className="hero-float-soft">
         <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#0B2236] text-white">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#1e293b] text-white">
               <Activity aria-hidden="true" className="size-4" />
             </span>
             <div className="min-w-0">
@@ -73,8 +73,8 @@ export function OpsConsoleVisual() {
               <svg viewBox="0 0 320 88" className="h-[72px] w-full" aria-hidden="true">
                 <defs>
                   <linearGradient id="fj-hero-area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#1769AA" stopOpacity="0.22" />
-                    <stop offset="100%" stopColor="#1769AA" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#334155" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#334155" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 {[18, 42, 66].map((y) => (
@@ -96,14 +96,14 @@ export function OpsConsoleVisual() {
                 <path
                   d="M0 66 C 18 64, 28 58, 42 60 S 66 48, 82 50 S 108 40, 126 44 S 152 32, 170 36 S 196 42, 214 34 S 242 20, 260 26 S 290 18, 320 22"
                   fill="none"
-                  stroke="#1769AA"
+                  stroke="#334155"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   className="hero-draw"
                 />
-                <circle cx="320" cy="22" r="4.5" fill="#1769AA" className="hero-pulse" />
+                <circle cx="320" cy="22" r="4.5" fill="#334155" className="hero-pulse" />
               </svg>
-              <div className="pointer-events-none absolute inset-x-0 top-1 h-10 rounded-full bg-[linear-gradient(180deg,rgba(0,184,217,0.18),transparent)] hero-scan" />
+              <div className="pointer-events-none absolute inset-x-0 top-1 h-10 rounded-full bg-[linear-gradient(180deg,rgba(100,116,139,0.18),transparent)] hero-scan" />
             </div>
           </div>
 
@@ -240,7 +240,7 @@ export function QuoteSummaryVisual() {
             {['Productos', 'Tus datos', 'Propuesta'].map((step, index) => (
               <div key={step} className="flex min-w-0 flex-1 items-center gap-1.5">
                 <span
-                  className={`grid size-4 shrink-0 place-items-center rounded-full text-[7px] font-bold ${index < 2 ? 'bg-[#1769AA] text-white' : 'bg-border text-muted-foreground'
+                  className={`grid size-4 shrink-0 place-items-center rounded-full text-[7px] font-bold ${index < 2 ? 'bg-[#334155] text-white' : 'bg-border text-muted-foreground'
                     }`}
                 >
                   {index < 2 ? <Check aria-hidden="true" className="size-2.5" strokeWidth={3} /> : index + 1}
@@ -323,7 +323,7 @@ export function SupportVisual() {
       <HeroPanel className="hero-float-soft">
         <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#0B2236] text-white">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#1e293b] text-white">
               <Headset aria-hidden="true" className="size-4" />
             </span>
             <div className="min-w-0">
@@ -366,7 +366,7 @@ export function SupportVisual() {
 
           <div className="mt-3 rounded-xl border border-brand-ink/30 bg-tint-brand p-3">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#2A82C4] to-[#1769AA] font-heading text-[9px] font-bold text-white">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#64748b] to-[#334155] font-heading text-[9px] font-bold text-white">
                 Sp
               </span>
               <div className="min-w-0 flex-1">
@@ -418,7 +418,7 @@ export function SoftwareVisual() {
 
         <div className="flex">
           <aside className="flex w-10 shrink-0 flex-col items-center gap-2 border-r border-border bg-muted py-3 sm:w-11">
-            <span className="grid size-6 place-items-center rounded-lg bg-[#1769AA] text-white">
+            <span className="grid size-6 place-items-center rounded-lg bg-[#334155] text-white">
               <Layers aria-hidden="true" className="size-3" />
             </span>
             <span className="grid size-6 place-items-center rounded-lg text-muted-foreground">
@@ -470,7 +470,7 @@ export function SoftwareVisual() {
                       width="18"
                       height={barHeight}
                       rx="4"
-                      fill={index === softwareBars.length - 1 ? '#1769AA' : '#BFE4F0'}
+                      fill={index === softwareBars.length - 1 ? '#334155' : '#e2e8f0'}
                       className="hero-grow"
                       style={{ animationDelay: `${index * 80}ms` }}
                     />
@@ -495,7 +495,7 @@ export function SoftwareVisual() {
                         }`}
                     >
                       <span
-                        className={`grid size-3 shrink-0 place-items-center rounded-full ${step.done ? 'bg-[#1769AA] text-white' : 'bg-border text-muted-foreground'
+                        className={`grid size-3 shrink-0 place-items-center rounded-full ${step.done ? 'bg-[#334155] text-white' : 'bg-border text-muted-foreground'
                           }`}
                       >
                         {step.done ? (
@@ -508,7 +508,7 @@ export function SoftwareVisual() {
                     </div>
                     {index < 2 && (
                       <svg width="14" height="8" viewBox="0 0 14 8" className="shrink-0" aria-hidden="true">
-                        <path d="M0 4 H14" stroke="#9FE2EF" strokeWidth="1.2" strokeDasharray="2 3" className="hero-dash" />
+                        <path d="M0 4 H14" stroke="#e2e8f0" strokeWidth="1.2" strokeDasharray="2 3" className="hero-dash" />
                       </svg>
                     )}
                   </div>
@@ -551,7 +551,7 @@ export function DetailVisual({ icon, title, items, note }: DetailVisualProps) {
     <div className="relative pt-4">
       <HeroPanel className="hero-float-soft p-5 sm:p-6">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-[#2A82C4] to-[#1769AA] text-white shadow-[0_12px_24px_-12px_rgba(23,105,170,0.7)]">
+          <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-[#64748b] to-[#334155] text-white shadow-[0_12px_24px_-12px_rgba(51,65,85,0.7)]">
             {icon}
           </span>
           <div>
@@ -565,7 +565,7 @@ export function DetailVisual({ icon, title, items, note }: DetailVisualProps) {
         <ul className="mt-5 space-y-2.5">
           {items.map((item) => (
             <li key={item} className="flex items-start gap-2.5 rounded-xl border border-border bg-muted px-3 py-2.5">
-              <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-[#1769AA] text-white">
+              <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-[#334155] text-white">
                 <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
               </span>
               <span className="text-[11px] font-medium leading-4 text-foreground/85">{item}</span>

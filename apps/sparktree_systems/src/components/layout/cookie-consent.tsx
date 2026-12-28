@@ -55,7 +55,7 @@ export function CookieConsent() {
       aria-label="Aviso de cookies"
       className="fixed inset-x-0 bottom-0 z-[80] animate-in fade-in slide-in-from-bottom-4 duration-500"
     >
-      <div className="border-t border-border bg-card/95 shadow-[0_-18px_50px_-24px_rgba(10,28,46,0.5)] backdrop-blur-sm">
+      <div className="border-t border-border bg-card/95 shadow-[0_-18px_50px_-24px_rgba(9,9,11,0.5)] backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-3 px-4 py-3 sm:flex-row sm:gap-6 sm:px-6 sm:py-5 lg:px-8">
           {/* Logo */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,7 +71,7 @@ export function CookieConsent() {
             Consulta nuestra{' '}
             <Link
               href="/politica-de-privacidad"
-              className="font-semibold text-blue-ink underline decoration-[#00B8D9]/60 underline-offset-2 transition-colors hover:text-[#0F86B8]"
+              className="font-semibold text-blue-ink underline decoration-[#64748b]/60 underline-offset-2 transition-colors hover:text-[#475569]"
             >
               política de privacidad
             </Link>
@@ -90,7 +90,7 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => choose('accepted')}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-8 text-sm font-extrabold text-white shadow-[0_16px_36px_-14px_rgba(23,105,170,1)] ring-2 ring-[#1769AA]/40 transition-all hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] hover:shadow-[0_20px_44px_-14px_rgba(23,105,170,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#334155] to-[#475569] px-8 text-sm font-extrabold text-white shadow-[0_16px_36px_-14px_rgba(51,65,85,1)] ring-2 ring-[#334155]/40 transition-all hover:-translate-y-0.5 hover:from-[#1e293b] hover:to-[#64748b] hover:shadow-[0_20px_44px_-14px_rgba(51,65,85,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               Permitir
             </button>

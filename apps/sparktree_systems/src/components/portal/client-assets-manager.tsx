@@ -312,7 +312,7 @@ export function ClientAssetsManager({ clientId }: { clientId: string }) {
       </div>
 
       {usingDemo && (
-        <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 px-3 py-2 text-xs text-blue-800 dark:text-blue-200">
+        <div className="rounded-xl border border-slate-500/20 bg-slate-500/5 px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
           <strong>Vista previa local:</strong> mostrando activos de ejemplo porque la API/BD de
           infraestructura aún no está migrada.
         </div>
@@ -560,7 +560,7 @@ export function ClientAssetsManager({ clientId }: { clientId: string }) {
                                 <p className="font-semibold text-foreground">
                                   {wifi.ssid}{' '}
                                   {wifi.isGuest ? (
-                                    <span className="text-cyan-600 dark:text-cyan-400">(Invitados)</span>
+                                    <span className="text-slate-600 dark:text-slate-400">(Invitados)</span>
                                   ) : null}
                                 </p>
                                 <p className="text-muted-foreground">

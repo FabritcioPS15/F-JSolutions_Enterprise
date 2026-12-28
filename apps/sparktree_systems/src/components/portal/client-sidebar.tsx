@@ -41,10 +41,10 @@ const items = [
     label: 'Cotizaciones',
     icon: FileText,
     desc: 'Presupuestos recibidos',
-    color: 'from-teal-700 to-teal-800',
-    activeBg: 'bg-teal-700/12',
-    activeText: 'text-teal-700',
-    iconBg: 'from-teal-700 to-teal-800',
+    color: 'from-slate-700 to-slate-800',
+    activeBg: 'bg-slate-700/12',
+    activeText: 'text-slate-700',
+    iconBg: 'from-slate-700 to-slate-800',
   },
   {
     href: '/portal/proyectos',
@@ -94,7 +94,7 @@ export function ClientSidebar({ isStaff = false }: { isStaff?: boolean }) {
             className="mb-4 flex items-center gap-2 rounded-xl p-3 text-white shadow-md"
             style={{
               background:
-                'linear-gradient(135deg, var(--portal-accent, #1769AA), var(--portal-accent-dark, #12568C))',
+                'linear-gradient(135deg, var(--portal-accent, #334155), var(--portal-accent-dark, #1e293b))',
             }}
           >
             <Building2 className="size-5" />
@@ -155,9 +155,9 @@ export function ClientSidebar({ isStaff = false }: { isStaff?: boolean }) {
             <div className="mt-3 border-t border-border/60 pt-3">
               <Link
                 href="/portal/admin"
-                className="group flex items-center gap-3 rounded-xl border border-[#1769AA]/25 bg-[#1769AA]/5 px-3 py-2.5 text-xs font-bold text-[#1769AA] transition-colors hover:bg-[#1769AA]/12"
+                className="group flex items-center gap-3 rounded-xl border border-[#334155]/25 bg-[#334155]/5 px-3 py-2.5 text-xs font-bold text-[#334155] transition-colors hover:bg-[#334155]/12"
               >
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#0B1F33] to-[#1769AA] text-white">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#1e293b] to-[#334155] text-white">
                   <ShieldCheck className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1 truncate">Ir a Administración</span>

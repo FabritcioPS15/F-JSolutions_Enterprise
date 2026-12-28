@@ -209,7 +209,7 @@ export default function PortalInfrastructureDetailPage() {
                       </p>
                     </div>
                     {wifi.isGuest ? (
-                      <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
+                      <span className="rounded-full border border-slate-500/20 bg-slate-500/10 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
                         Invitados
                       </span>
                     ) : null}

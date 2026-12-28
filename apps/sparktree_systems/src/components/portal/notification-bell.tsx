@@ -41,7 +41,7 @@ const TYPE_META: Record<
   PortalNotification['type'],
   { icon: typeof Bell; className: string }
 > = {
-  reply: { icon: MessageSquareReply, className: 'bg-sky-500/10 text-sky-600' },
+  reply: { icon: MessageSquareReply, className: 'bg-slate-500/10 text-slate-600' },
   quote: { icon: FileText, className: 'bg-emerald-500/10 text-emerald-600' },
   service_expiry: { icon: Wrench, className: 'bg-amber-500/10 text-amber-600' },
 }
@@ -148,11 +148,11 @@ export function NotificationBell() {
         aria-label={unread > 0 ? `Notificaciones, ${unread} sin leer` : 'Notificaciones'}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="relative grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.06] text-white/85 transition-colors hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
+        className="relative grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.06] text-white/85 transition-colors hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cbd5e1]/60"
       >
         <Bell className="size-5" />
         {unread > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-[#14B8A6] px-1 text-[10px] font-bold leading-5 text-[#0B1F33] shadow">
+          <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-[#64748b] px-1 text-[10px] font-bold leading-5 text-[#1e293b] shadow">
             {unread > 9 ? '9+' : unread}
           </span>
         )}

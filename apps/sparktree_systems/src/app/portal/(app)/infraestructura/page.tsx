@@ -76,7 +76,7 @@ export default function PortalInfrastructurePage() {
       />
 
       {usingDemo && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-xs text-blue-800 dark:text-blue-200">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-slate-500/20 bg-slate-500/5 px-4 py-3 text-xs text-slate-800 dark:text-slate-200">
           <Info className="mt-0.5 size-4 shrink-0" />
           <p>
             <strong>Vista previa de interfaz:</strong> estás viendo datos de ejemplo para probar

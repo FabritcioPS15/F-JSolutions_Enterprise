@@ -33,7 +33,7 @@ import type { ComplaintStatusView } from '@fj-solutions/contracts/complaints-boo
 const CONTAINER = 'mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8'
 
 const fieldClass =
-  'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15 aria-[invalid=true]:border-destructive'
+  'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15 aria-[invalid=true]:border-destructive'
 
 const labelClass = 'block text-[12px] font-semibold text-foreground'
 
@@ -122,7 +122,7 @@ const statusMeta: Record<
   },
   review: {
     label: 'En revisión',
-    tone: 'border-sky-500/25 bg-sky-500/10 text-sky-ink',
+    tone: 'border-slate-500/25 bg-slate-500/10 text-sky-ink',
   },
   answered: {
     label: 'Respondido',
@@ -523,7 +523,7 @@ export function ComplaintsBookPage() {
                         type="checkbox"
                         checked={form.isMinor}
                         onChange={(event) => update('isMinor', event.target.checked)}
-                        className="mt-0.5 size-4 shrink-0 rounded border-input accent-[#1769AA]"
+                        className="mt-0.5 size-4 shrink-0 rounded border-input accent-[#334155]"
                       />
                       El consumidor es menor de edad
                     </label>
@@ -643,7 +643,7 @@ export function ComplaintsBookPage() {
                           value={option.value}
                           checked={form.kind === option.value}
                           onChange={() => update('kind', option.value)}
-                          className="mt-0.5 size-4 shrink-0 accent-[#1769AA]"
+                          className="mt-0.5 size-4 shrink-0 accent-[#334155]"
                         />
                         <span>
                           <span className="block text-xs font-bold text-foreground">{option.title}</span>
@@ -700,7 +700,7 @@ export function ComplaintsBookPage() {
                       type="checkbox"
                       checked={form.accepted}
                       onChange={(event) => update('accepted', event.target.checked)}
-                      className="mt-0.5 size-4 shrink-0 rounded border-input accent-[#1769AA]"
+                      className="mt-0.5 size-4 shrink-0 rounded border-input accent-[#334155]"
                       aria-invalid={Boolean(errors.accepted)}
                     />
                     <span>
@@ -726,7 +726,7 @@ export function ComplaintsBookPage() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-6 text-sm font-bold text-white shadow-sm transition hover:bg-[#12568C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                    className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#334155] px-6 text-sm font-bold text-white shadow-sm transition hover:bg-[#1e293b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                   >
                     {sending ? (
                       <>
@@ -792,7 +792,7 @@ export function ComplaintsBookPage() {
                   <button
                     type="submit"
                     disabled={lookupLoading}
-                    className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-5 text-xs font-bold text-white transition hover:bg-[#12568C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/40 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#334155] px-5 text-xs font-bold text-white transition hover:bg-[#1e293b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/40 disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {lookupLoading ? (
                       <>
@@ -935,7 +935,7 @@ function ReceiptCard({
         id="constancia"
         className="complaint-print overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
       >
-        <header className="bg-gradient-to-r from-[#0C2E4A] via-[#12568C] to-[#12568C] px-5 py-5 text-white sm:px-7">
+        <header className="bg-gradient-to-r from-[#0C2E4A] via-[#1e293b] to-[#1e293b] px-5 py-5 text-white sm:px-7">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70">
             {EMPRESA.nombre} · Libro de Reclamaciones Virtual
           </p>
@@ -989,7 +989,7 @@ function ReceiptCard({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#1769AA] px-5 text-xs font-bold text-white transition hover:bg-[#12568C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/40"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#334155] px-5 text-xs font-bold text-white transition hover:bg-[#1e293b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/40"
         >
           <Printer className="size-4" aria-hidden="true" />
           Imprimir o guardar PDF
@@ -997,7 +997,7 @@ function ReceiptCard({
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-5 text-xs font-bold text-foreground transition hover:border-brand-ink/40 hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/25"
+          className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-5 text-xs font-bold text-foreground transition hover:border-brand-ink/40 hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/25"
         >
           {copied ? (
             <>
@@ -1014,7 +1014,7 @@ function ReceiptCard({
         <button
           type="button"
           onClick={onNew}
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-5 text-xs font-bold text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA]/25"
+          className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-5 text-xs font-bold text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334155]/25"
         >
           Registrar otro caso
         </button>

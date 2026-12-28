@@ -17,7 +17,7 @@ import type { PortalProject } from '@/lib/portal/types'
 import { cn } from '@/lib/utils'
 
 const fieldClass =
-  'mt-1.5 w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15'
+  'mt-1.5 w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15'
 
 const OTRO_SERVICIO = '__otro__'
 

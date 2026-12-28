@@ -275,17 +275,17 @@ export function PortalHeader({
   return (
     <>
       <header
-        className="sticky top-0 z-40 border-b border-white/10 text-white shadow-[0_10px_30px_-18px_rgba(10,28,46,0.85)]"
+        className="sticky top-0 z-40 border-b border-white/10 text-white shadow-[0_10px_30px_-18px_rgba(9,9,11,0.85)]"
         style={{
           background:
-            'linear-gradient(90deg, var(--portal-accent-deep, #0B1F33), color-mix(in srgb, var(--portal-accent-dark, #12568C) 78%, var(--portal-accent-deep, #0B1F33)), color-mix(in srgb, var(--portal-accent, #1769AA) 55%, var(--portal-accent-deep, #0B1F33)))',
+            'linear-gradient(90deg, var(--portal-accent-deep, #1e293b), color-mix(in srgb, var(--portal-accent-dark, #1e293b) 78%, var(--portal-accent-deep, #1e293b)), color-mix(in srgb, var(--portal-accent, #334155) 55%, var(--portal-accent-deep, #1e293b)))',
         }}
       >
         <div
           className="h-[3px] w-full"
           style={{
             background:
-              'linear-gradient(90deg, var(--portal-accent, #1769AA), var(--portal-accent-light, #60A5FA), var(--portal-accent, #1769AA))',
+              'linear-gradient(90deg, var(--portal-accent, #334155), var(--portal-accent-light, #94a3b8), var(--portal-accent, #334155))',
           }}
           aria-hidden="true"
         />
@@ -316,12 +316,12 @@ export function PortalHeader({
               aria-expanded={userMenuOpen}
               aria-haspopup="menu"
               title={userName}
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-white/90 transition-colors hover:border-white/25 hover:bg-white/[0.12] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-white/90 transition-colors hover:border-white/25 hover:bg-white/[0.12] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cbd5e1]/60"
             >
               <AccountIcon
                 aria-hidden="true"
                 className="size-3.5 shrink-0"
-                style={{ color: 'var(--portal-accent-light, #60A5FA)' }}
+                style={{ color: 'var(--portal-accent-light, #94a3b8)' }}
               />
               <span className="max-w-44 truncate">{accountName}</span>
               <ChevronDown
@@ -410,7 +410,7 @@ export function PortalHeader({
       {menuOpen && (
         <div className="fixed inset-0 z-[90] md:hidden">
           <div
-            className="absolute inset-0 bg-[#0B1F33]/60 backdrop-blur-[3px] animate-in fade-in duration-200"
+            className="absolute inset-0 bg-[#1e293b]/60 backdrop-blur-[3px] animate-in fade-in duration-200"
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
@@ -425,7 +425,7 @@ export function PortalHeader({
               className="relative overflow-hidden px-4 pb-4 pt-4 text-white"
               style={{
                 background:
-                  'linear-gradient(135deg, var(--portal-accent-deep, #0B1F33), var(--portal-accent-dark, #12568C), var(--portal-accent, #1769AA))',
+                  'linear-gradient(135deg, var(--portal-accent-deep, #1e293b), var(--portal-accent-dark, #1e293b), var(--portal-accent, #334155))',
               }}
             >
               <div
@@ -477,7 +477,7 @@ export function PortalHeader({
                     className={cn(
                       'group flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm font-semibold transition-all duration-150',
                       active
-                        ? 'bg-[var(--portal-accent,#1769AA)]/10 text-[var(--portal-accent,#1769AA)] ring-1 ring-[var(--portal-accent,#1769AA)]/20'
+                        ? 'bg-[var(--portal-accent,#334155)]/10 text-[var(--portal-accent,#334155)] ring-1 ring-[var(--portal-accent,#334155)]/20'
                         : 'text-foreground/85 hover:bg-muted/70 hover:text-foreground'
                     )}
                   >
@@ -486,13 +486,13 @@ export function PortalHeader({
                         'grid size-9 shrink-0 place-items-center rounded-lg transition-colors',
                         active
                           ? 'text-white shadow-sm'
-                          : 'bg-[var(--portal-accent,#1769AA)]/10 text-[var(--portal-accent,#1769AA)] group-hover:bg-[var(--portal-accent,#1769AA)]/15'
+                          : 'bg-[var(--portal-accent,#334155)]/10 text-[var(--portal-accent,#334155)] group-hover:bg-[var(--portal-accent,#334155)]/15'
                       )}
                       style={
                         active
                           ? {
                               background:
-                                'linear-gradient(135deg, var(--portal-accent, #1769AA), var(--portal-accent-dark, #12568C))',
+                                'linear-gradient(135deg, var(--portal-accent, #334155), var(--portal-accent-dark, #1e293b))',
                             }
                           : undefined
                       }
@@ -504,14 +504,14 @@ export function PortalHeader({
                       <span
                         className={cn(
                           'block truncate text-[11px] font-normal leading-tight mt-0.5',
-                          active ? 'text-[var(--portal-accent,#1769AA)]/75' : 'text-muted-foreground'
+                          active ? 'text-[var(--portal-accent,#334155)]/75' : 'text-muted-foreground'
                         )}
                       >
                         {desc}
                       </span>
                     </span>
                     {active ? (
-                      <span className="size-2 shrink-0 rounded-full bg-[var(--portal-accent,#1769AA)]" />
+                      <span className="size-2 shrink-0 rounded-full bg-[var(--portal-accent,#334155)]" />
                     ) : (
                       <ChevronRight className="size-3.5 shrink-0 text-muted-foreground/50 transition group-hover:translate-x-0.5 group-hover:text-muted-foreground" />
                     )}
@@ -527,7 +527,7 @@ export function PortalHeader({
                       onClick={() => setMenuOpen(false)}
                       className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/40 px-3 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
                     >
-                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#1769AA]/10 text-[#1769AA]">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#334155]/10 text-[#334155]">
                         <ArrowLeft className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1 truncate">Volver a Mi Portal</span>
@@ -536,13 +536,13 @@ export function PortalHeader({
                     <Link
                       href="/portal/admin"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-xl border border-[#1769AA]/25 bg-[#1769AA]/5 px-3 py-2.5 text-xs font-bold text-[#1769AA] transition-colors hover:bg-[#1769AA]/12"
+                      className="flex items-center gap-3 rounded-xl border border-[#334155]/25 bg-[#334155]/5 px-3 py-2.5 text-xs font-bold text-[#334155] transition-colors hover:bg-[#334155]/12"
                     >
-                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#0B1F33] to-[#1769AA] text-white">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#1e293b] to-[#334155] text-white">
                         <ShieldCheck className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1 truncate">Ir a Administración</span>
-                      <ChevronRight className="size-3.5 shrink-0 text-[#1769AA]/70" />
+                      <ChevronRight className="size-3.5 shrink-0 text-[#334155]/70" />
                     </Link>
                   )}
                 </div>
@@ -617,7 +617,7 @@ export function PortalHeader({
                   className="grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold text-white shadow-sm"
                   style={{
                     background:
-                      'linear-gradient(135deg, var(--portal-accent, #1769AA), var(--portal-accent-dark, #12568C))',
+                      'linear-gradient(135deg, var(--portal-accent, #334155), var(--portal-accent-dark, #1e293b))',
                   }}
                 >
                   {initials || <LayoutDashboard className="size-4" />}

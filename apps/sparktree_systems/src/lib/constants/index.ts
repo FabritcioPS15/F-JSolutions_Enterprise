@@ -52,17 +52,17 @@ export const CATEGORIES = [
 
 // ─── Colores ───────────────────────────────────────────────────────────────────
 export const COLORS = {
-  primary: '#1769AA',
-  primaryDark: '#12568C',
-  primaryLight: '#F1F6FA',
-  accent: '#00B8D9',
-  accentDark: '#0E7490',
-  text: '#0B2236',
+  primary: '#334155',
+  primaryDark: '#1e293b',
+  primaryLight: '#f8fafc',
+  accent: '#64748b',
+  accentDark: '#475569',
+  text: '#1e293b',
   textSecondary: '#475569',
   textMuted: '#64748B',
   border: '#E2E8F0',
   borderLight: '#F1F5F9',
-  surface: '#F1F6FA',
+  surface: '#f8fafc',
 } as const
 
 // ─── Paginacion ────────────────────────────────────────────────────────────────

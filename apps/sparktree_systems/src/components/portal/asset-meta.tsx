@@ -47,7 +47,7 @@ export function assetStatusBadge(status: AssetStatus) {
     },
     MAINTENANCE: {
       label: 'Mantenimiento',
-      className: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20',
+      className: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20',
     },
     RETIRED: {
       label: 'Retirado',
@@ -68,7 +68,7 @@ export function assetNoteKindLabel(kind: AssetNoteKind | string) {
   const map: Record<string, { label: string; className: string }> = {
     POLICY: {
       label: 'Política',
-      className: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
+      className: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20',
     },
     ALERT: {
       label: 'Alerta',

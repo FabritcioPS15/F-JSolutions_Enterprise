@@ -80,7 +80,7 @@ function ProductTile({
   return (
     <div
       className={cn(
-        'group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:border-[#1769AA]/30 hover:shadow-[0_18px_40px_-28px_rgba(15,23,42,0.35)]',
+        'group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:border-[#334155]/30 hover:shadow-[0_18px_40px_-28px_rgba(15,23,42,0.35)]',
         large ? 'col-span-2' : '',
       )}
     >
@@ -123,7 +123,7 @@ function ProductTile({
               className={cn(
                 'size-1 rounded-full',
                 product.availability === 'available'
-                  ? 'bg-[#14B8A6]'
+                  ? 'bg-[#64748b]'
                   : product.availability === 'limited'
                     ? 'bg-[#F59E0B]'
                     : 'bg-[#94A3B8]',
@@ -206,7 +206,7 @@ export function CatalogHero({
           <div className="hero-reveal hero-delay-2 relative mx-auto hidden w-full min-w-0 max-w-[560px] sm:block lg:max-w-none">
             <div
               aria-hidden="true"
-              className="absolute inset-x-8 inset-y-10 -z-10 rounded-[40px] bg-gradient-to-br from-[#1769AA]/10 to-[#1769AA]/10 blur-3xl"
+              className="absolute inset-x-8 inset-y-10 -z-10 rounded-[40px] bg-gradient-to-br from-[#334155]/10 to-[#334155]/10 blur-3xl"
             />
             <div className="hero-float-soft relative rounded-[24px] border border-border bg-card p-3 shadow-[0_42px_100px_-52px_rgba(15,23,42,0.5)] sm:p-3.5">
               <div className="flex items-center justify-between gap-3 px-1.5 pb-2.5 pt-0.5">

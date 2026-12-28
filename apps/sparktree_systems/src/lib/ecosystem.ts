@@ -38,7 +38,7 @@ export const ECOSYSTEM_UNITS: EcosystemUnit[] = [
     description:
       'Infraestructura TI, soporte gestionado, seguridad y desarrollo de software para empresas.',
     href: '/',
-    accent: '#00B8D9',
+    accent: '#64748b',
     icon: 'server',
   },
   {
@@ -58,7 +58,7 @@ export const ECOSYSTEM_UNITS: EcosystemUnit[] = [
     description:
       'Programas prácticos para formar a los equipos que sostienen la operación.',
     href: ACADEMY_APP_URL,
-    accent: '#4267C7',
+    accent: '#475569',
     icon: 'academic',
   },
   {
@@ -68,7 +68,7 @@ export const ECOSYSTEM_UNITS: EcosystemUnit[] = [
     description:
       'Computadoras, redes y periféricos con asesoría técnica y garantía de marca.',
     href: STORE_APP_URL,
-    accent: '#2563EB',
+    accent: '#475569',
     icon: 'store',
   },
 ]

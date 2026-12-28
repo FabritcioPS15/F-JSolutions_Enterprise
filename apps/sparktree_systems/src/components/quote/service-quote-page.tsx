@@ -167,13 +167,13 @@ const PREFERENCE_OPTIONS: Array<{ value: ContactPreference; label: string }> = [
 ]
 
 const inputClass =
-  'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15'
+  'mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15'
 
 const primaryButtonClass =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white shadow-[0_12px_28px_-14px_rgba(23,105,170,0.75)] transition hover:bg-[#12568C] disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#334155] px-5 text-sm font-bold text-white shadow-[0_12px_28px_-14px_rgba(51,65,85,0.75)] transition hover:bg-[#1e293b] disabled:cursor-not-allowed disabled:opacity-50'
 
 const secondaryButtonClass =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-bold text-foreground transition hover:border-[#1769AA]/45 hover:text-blue-ink'
+  'inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-bold text-foreground transition hover:border-[#334155]/45 hover:text-blue-ink'
 
 export function ServiceQuotePage({
   services,
@@ -526,9 +526,9 @@ export function ServiceQuotePage({
                           className={cn(
                             'grid size-6 shrink-0 place-items-center rounded-full border text-[11px]',
                             isCurrent
-                              ? 'border-[#1769AA] bg-[#1769AA] text-white'
+                              ? 'border-[#334155] bg-[#334155] text-white'
                               : isDone
-                                ? 'border-[#1769AA]/30 bg-tint-blue text-blue-ink'
+                                ? 'border-[#334155]/30 bg-tint-blue text-blue-ink'
                                 : 'border-border bg-card text-muted-foreground',
                           )}
                         >
@@ -589,7 +589,7 @@ export function ServiceQuotePage({
                           {result.code ?? 'Por asignar'}
                         </dd>
                       </div>
-                      <div className="rounded-xl border border-[#1769AA]/25 bg-tint-blue p-3.5">
+                      <div className="rounded-xl border border-[#334155]/25 bg-tint-blue p-3.5">
                         <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-ink">
                           Estimación
                         </dt>
@@ -616,7 +616,7 @@ export function ServiceQuotePage({
                         href={whatsappHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-[#0B2236] transition hover:bg-[#1FBE5B]"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-[#1e293b] transition hover:bg-[#1FBE5B]"
                       >
                         <FaWhatsapp aria-hidden="true" className="size-4" />
                         Continuar por WhatsApp
@@ -657,21 +657,21 @@ export function ServiceQuotePage({
                             className={cn(
                               'rounded-xl border p-3.5 text-left transition',
                               active
-                                ? 'border-[#1769AA] bg-tint-blue shadow-[0_0_0_1px_#1769AA]'
-                                : 'border-border bg-card hover:border-[#1769AA]/45 hover:bg-muted/60',
+                                ? 'border-[#334155] bg-tint-blue shadow-[0_0_0_1px_#334155]'
+                                : 'border-border bg-card hover:border-[#334155]/45 hover:bg-muted/60',
                             )}
                           >
                             <span className="flex items-start justify-between gap-2">
                               <span
                                 className={cn(
                                   'grid size-8 place-items-center rounded-lg',
-                                  active ? 'bg-[#1769AA] text-white' : 'bg-tint-blue text-blue-ink',
+                                  active ? 'bg-[#334155] text-white' : 'bg-tint-blue text-blue-ink',
                                 )}
                               >
                                 <Icon aria-hidden="true" className="size-4" />
                               </span>
                               {count > 0 && (
-                                <span className="rounded-full bg-[#1769AA] px-2 py-0.5 text-[10px] font-bold text-white">
+                                <span className="rounded-full bg-[#334155] px-2 py-0.5 text-[10px] font-bold text-white">
                                   {count}
                                 </span>
                               )}
@@ -704,8 +704,8 @@ export function ServiceQuotePage({
                                 className={cn(
                                   'flex h-full flex-col rounded-xl border p-4 text-left transition',
                                   active
-                                    ? 'border-[#1769AA] bg-tint-blue/70 shadow-[0_0_0_1px_#1769AA]'
-                                    : 'border-border bg-card hover:border-[#1769AA]/45 hover:bg-muted/60',
+                                    ? 'border-[#334155] bg-tint-blue/70 shadow-[0_0_0_1px_#334155]'
+                                    : 'border-border bg-card hover:border-[#334155]/45 hover:bg-muted/60',
                                 )}
                               >
                                 <span className="flex items-start justify-between gap-3">
@@ -716,7 +716,7 @@ export function ServiceQuotePage({
                                     className={cn(
                                       'mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border',
                                       active
-                                        ? 'border-[#1769AA] bg-[#1769AA] text-white'
+                                        ? 'border-[#334155] bg-[#334155] text-white'
                                         : 'border-border bg-card',
                                     )}
                                   >
@@ -738,7 +738,7 @@ export function ServiceQuotePage({
                     )}
 
                     {selectedServices.length > 0 && (
-                      <div className="mt-5 rounded-xl border border-[#1769AA]/20 bg-tint-blue/60 p-3.5">
+                      <div className="mt-5 rounded-xl border border-[#334155]/20 bg-tint-blue/60 p-3.5">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-ink">
                           Servicios marcados ({selectedServices.length}/{MAX_SERVICES})
                         </p>
@@ -746,7 +746,7 @@ export function ServiceQuotePage({
                           {selectedServices.map(({ service }) => (
                             <li
                               key={service.slug}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#1769AA]/25 bg-card py-1 pl-3 pr-1 text-[11px] font-bold text-foreground"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#334155]/25 bg-card py-1 pl-3 pr-1 text-[11px] font-bold text-foreground"
                             >
                               <ServiceCategoryIcon category={service.category} className="size-3 text-blue-ink" />
                               {service.title}
@@ -804,8 +804,8 @@ export function ServiceQuotePage({
                             className={cn(
                               'inline-flex items-center gap-1 rounded-full border py-1 pl-3 pr-1 text-[11px] font-bold transition',
                               isActive
-                                ? 'border-[#1769AA] bg-tint-blue text-blue-ink'
-                                : 'border-border bg-card text-muted-foreground hover:border-[#1769AA]/40',
+                                ? 'border-[#334155] bg-tint-blue text-blue-ink'
+                                : 'border-border bg-card text-muted-foreground hover:border-[#334155]/40',
                             )}
                           >
                             <button
@@ -832,7 +832,7 @@ export function ServiceQuotePage({
                         <button
                           type="button"
                           onClick={() => goToStep(1)}
-                          className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#1769AA]/40 bg-card py-1 pl-2.5 pr-3 text-[11px] font-bold text-blue-ink transition hover:border-[#1769AA] hover:bg-tint-blue"
+                          className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#334155]/40 bg-card py-1 pl-2.5 pr-3 text-[11px] font-bold text-blue-ink transition hover:border-[#334155] hover:bg-tint-blue"
                         >
                           <Plus aria-hidden="true" className="size-3" />
                           Agregar servicio
@@ -842,9 +842,9 @@ export function ServiceQuotePage({
 
                     {active && activeConfig && (
                       <>
-                        <div className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-[#1769AA]/20 bg-tint-blue/60 px-4 py-3">
+                        <div className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-[#334155]/20 bg-tint-blue/60 px-4 py-3">
                           <div className="flex min-w-0 items-start gap-2.5">
-                            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-[#1769AA] text-white">
+                            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-[#334155] text-white">
                               <ServiceCategoryIcon
                                 category={active.service.category}
                                 className="size-4"
@@ -990,12 +990,12 @@ export function ServiceQuotePage({
                         maxLength={2000}
                         rows={3}
                         placeholder="Cuéntanos qué necesitas lograr, plazos o condiciones especiales..."
-                        className="mt-1.5 w-full resize-none rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#1769AA] focus:ring-2 focus:ring-[#1769AA]/15"
+                        className="mt-1.5 w-full resize-none rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm font-normal text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#334155] focus:ring-2 focus:ring-[#334155]/15"
                       />
                     </label>
 
                     {group && (
-                      <div className="mt-5 rounded-xl border border-[#1769AA]/25 bg-tint-blue p-4 lg:hidden">
+                      <div className="mt-5 rounded-xl border border-[#334155]/25 bg-tint-blue p-4 lg:hidden">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-ink">
                           Estimación referencial
                         </p>
@@ -1153,7 +1153,7 @@ export function ServiceQuotePage({
                         type="checkbox"
                         checked={consent}
                         onChange={(event) => setConsent(event.target.checked)}
-                        className="mt-0.5 size-4 shrink-0 accent-[#1769AA]"
+                        className="mt-0.5 size-4 shrink-0 accent-[#334155]"
                       />
                       <span className="text-[11.5px] leading-5 text-muted-foreground">
                         Autorizo a {EMPRESA.nombre} a contactarme por el medio elegido para atender
@@ -1271,7 +1271,7 @@ export function ServiceQuotePage({
                       })}
                     </ul>
 
-                    <div className="mt-4 rounded-xl border border-[#1769AA]/25 bg-tint-blue p-3.5">
+                    <div className="mt-4 rounded-xl border border-[#334155]/25 bg-tint-blue p-3.5">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-ink">
                         {group.items.length > 1 ? 'Total estimado' : 'Rango estimado'}
                       </p>
@@ -1384,7 +1384,7 @@ function QuantityField({
             }}
             inputMode="numeric"
             aria-label={label}
-            className="h-full w-12 border-x border-border bg-card text-center text-sm font-bold text-foreground outline-none focus:border-[#1769AA]"
+            className="h-full w-12 border-x border-border bg-card text-center text-sm font-bold text-foreground outline-none focus:border-[#334155]"
           />
           <button
             type="button"
@@ -1429,8 +1429,8 @@ function Segmented<T extends string>({
               className={cn(
                 'rounded-xl border px-3 py-2.5 text-left transition',
                 active
-                  ? 'border-[#1769AA] bg-tint-blue shadow-[0_0_0_1px_#1769AA]'
-                  : 'border-border bg-card hover:border-[#1769AA]/45',
+                  ? 'border-[#334155] bg-tint-blue shadow-[0_0_0_1px_#334155]'
+                  : 'border-border bg-card hover:border-[#334155]/45',
               )}
             >
               <span className={cn('block text-xs font-bold', active ? 'text-blue-ink' : 'text-foreground')}>
@@ -1462,14 +1462,14 @@ function ToggleCard({
     <label
       className={cn(
         'flex cursor-pointer items-start gap-2.5 rounded-xl border p-3.5 transition',
-        checked ? 'border-[#1769AA] bg-tint-blue' : 'border-border bg-card hover:border-[#1769AA]/40',
+        checked ? 'border-[#334155] bg-tint-blue' : 'border-border bg-card hover:border-[#334155]/40',
       )}
     >
       <input
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-0.5 size-4 shrink-0 accent-[#1769AA]"
+        className="mt-0.5 size-4 shrink-0 accent-[#334155]"
       />
       <span>
         <span className="block text-xs font-bold text-foreground">{title}</span>

@@ -36,12 +36,12 @@ export function downloadQuoteDocument(quote: PortalQuote) {
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; padding: 40px; max-width: 800px; margin: 0 auto; }
-  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1769AA; padding-bottom: 20px; margin-bottom: 28px; }
-  .brand { font-size: 20px; font-weight: 800; color: #0B1F33; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #334155; padding-bottom: 20px; margin-bottom: 28px; }
+  .brand { font-size: 20px; font-weight: 800; color: #1e293b; }
   .brand small { display: block; font-size: 11px; font-weight: 600; color: #64748b; margin-top: 4px; letter-spacing: .08em; text-transform: uppercase; }
   .quote-code { text-align: right; }
-  .quote-code .code { font-size: 22px; font-weight: 800; color: #1769AA; }
-  .quote-code .status { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: #e0f2fe; color: #075985; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .quote-code .code { font-size: 22px; font-weight: 800; color: #334155; }
+  .quote-code .status { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
   .meta { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 28px; font-size: 13px; color: #475569; }
   .meta strong { display: block; color: #0f172a; font-size: 14px; margin-bottom: 2px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -52,7 +52,7 @@ export function downloadQuoteDocument(quote: PortalQuote) {
   .totals { margin-top: 20px; margin-left: auto; width: 280px; font-size: 13px; }
   .totals .row { display: flex; justify-content: space-between; padding: 6px 0; color: #475569; }
   .totals .total { border-top: 2px solid #0f172a; margin-top: 6px; padding-top: 10px; font-size: 17px; font-weight: 800; color: #0f172a; }
-  .notes { margin-top: 28px; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #1769AA; border-radius: 8px; font-size: 13px; color: #334155; white-space: pre-wrap; }
+  .notes { margin-top: 28px; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #334155; border-radius: 8px; font-size: 13px; color: #334155; white-space: pre-wrap; }
   footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; }
   @media print { body { padding: 20px; } }
 </style>

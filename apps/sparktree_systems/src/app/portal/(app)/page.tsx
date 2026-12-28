@@ -100,7 +100,7 @@ export default function PortalDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#0F766E] to-[#14B8A6] p-5 text-white shadow-lg sm:p-7">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[#475569] to-[#64748b] p-5 text-white shadow-lg sm:p-7">
         <div
           className="absolute -right-12 -top-12 size-44 rounded-full bg-white/10"
           aria-hidden="true"

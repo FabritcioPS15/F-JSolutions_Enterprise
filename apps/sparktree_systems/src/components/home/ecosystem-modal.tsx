@@ -28,7 +28,7 @@ export function EcosystemModalTrigger() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#0F86B8]"
+        className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-ink transition hover:text-[#475569]"
       >
         Conocer el ecosistema
         <ExternalLink className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -71,7 +71,7 @@ export function EcosystemModalTrigger() {
                       href={unit.href}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="group flex items-center gap-3 rounded-xl border border-border bg-muted p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#1769AA]/35 hover:bg-card hover:shadow-md"
+                      className="group flex items-center gap-3 rounded-xl border border-border bg-muted p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#334155]/35 hover:bg-card hover:shadow-md"
                     >
                       <span
                         className="grid size-10 shrink-0 place-items-center rounded-xl text-white transition-transform duration-200 group-hover:scale-105"

@@ -115,13 +115,13 @@ export function ServiceQuoteForm({ services }: { services: QuoteServiceOption[] 
           <div className="mt-7 flex flex-wrap gap-2">
             <a
               href="tel:+51999888777"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-xs font-bold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-xs font-bold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
             >
               <Phone aria-hidden="true" className="size-3.5" /> +51 999 888 777
             </a>
             <a
               href="mailto:ventas@fjsolutions.pe"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-xs font-bold text-muted-foreground transition hover:border-[#1769AA]/40 hover:text-blue-ink"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-xs font-bold text-muted-foreground transition hover:border-[#334155]/40 hover:text-blue-ink"
             >
               <Mail aria-hidden="true" className="size-3.5" /> ventas@fjsolutions.pe
             </a>
@@ -162,7 +162,7 @@ export function ServiceQuoteForm({ services }: { services: QuoteServiceOption[] 
                     className={cn(
                       'flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-xs font-semibold transition',
                       checked
-                        ? 'border-[#1769AA] bg-[#1769AA]/5 text-foreground'
+                        ? 'border-[#334155] bg-[#334155]/5 text-foreground'
                         : 'border-border bg-card text-foreground/85 hover:border-blue-ink/30 hover:bg-muted',
                     )}
                   >
@@ -170,7 +170,7 @@ export function ServiceQuoteForm({ services }: { services: QuoteServiceOption[] 
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggle(service.slug)}
-                      className="size-4 accent-[#1769AA]"
+                      className="size-4 accent-[#334155]"
                     />
                     <span className="flex-1">{service.title}</span>
                     {checked && <Check aria-hidden="true" className="size-4 text-blue-ink" />}
@@ -182,7 +182,7 @@ export function ServiceQuoteForm({ services }: { services: QuoteServiceOption[] 
 
           <p className="mt-3 text-[11px] leading-4 text-muted-foreground">
             ¿Buscas alquiler de equipos? Sigue en evaluación:{' '}
-            <Link href="/servicios#alquiler" className="font-bold text-blue-ink hover:text-[#0F86B8]">
+            <Link href="/servicios#alquiler" className="font-bold text-blue-ink hover:text-[#475569]">
               cuéntanos tu caso
             </Link>
             .
@@ -191,7 +191,7 @@ export function ServiceQuoteForm({ services }: { services: QuoteServiceOption[] 
           <button
             type="submit"
             disabled={selected.length === 0}
-            className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-4 text-sm font-bold text-white transition hover:bg-[#12568C] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#334155] px-4 text-sm font-bold text-white transition hover:bg-[#1e293b] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {selected.length > 0
               ? `Agregar ${selected.length} ${selected.length === 1 ? 'servicio' : 'servicios'} a la cotización`

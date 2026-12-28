@@ -235,7 +235,7 @@ export function ServiceDetail({
 
       {/* ─── Hero del servicio ─── */}
       {service.heroImage ? (
-        <section className="hero-viewport-detail relative flex items-center overflow-hidden bg-[#08192A]">
+        <section className="hero-viewport-detail relative flex items-center overflow-hidden bg-[#0f172a]">
           <div className="absolute inset-0">
             <Image
               src={service.heroImage.src}
@@ -246,14 +246,14 @@ export function ServiceDetail({
               className="h-full w-full object-cover object-center lg:object-right"
             />
           </div>
-          <div aria-hidden="true" className="absolute inset-0 bg-[#08192A]/10" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[#0f172a]/10" />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#08192A]/95 from-22% via-[#08192A]/75 via-55% to-transparent to-92%"
+            className="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 from-22% via-[#0f172a]/75 via-55% to-transparent to-92%"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#08192A]/45 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0f172a]/45 to-transparent"
           />
 
           <div className={`relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8 ${HERO_BODY}`}>
@@ -269,7 +269,7 @@ export function ServiceDetail({
               <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap">
                 <AddToQuoteButton
                   slug={service.slug}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white transition hover:bg-[#12568C] sm:w-auto"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#334155] px-5 text-sm font-bold text-white transition hover:bg-[#1e293b] sm:w-auto"
                 />
                 <Link
                   href="/contacto"
@@ -286,7 +286,7 @@ export function ServiceDetail({
         </section>
       ) : (
         <section className="hero-viewport-detail relative flex items-center overflow-hidden border-b border-border bg-gradient-to-br from-muted via-white to-brand-soft">
-          <div className="pointer-events-none absolute -right-32 -top-24 size-96 rounded-full bg-[#1769AA]/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-32 -top-24 size-96 rounded-full bg-[#334155]/10 blur-3xl" />
           <div
             className={
               heroGif
@@ -306,11 +306,11 @@ export function ServiceDetail({
               <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap">
                 <AddToQuoteButton
                   slug={service.slug}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white transition hover:bg-[#12568C] sm:w-auto"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#334155] px-5 text-sm font-bold text-white transition hover:bg-[#1e293b] sm:w-auto"
                 />
                 <Link
                   href="/contacto"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-bold text-foreground transition hover:border-[#1769AA] hover:text-blue-ink sm:w-auto"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-bold text-foreground transition hover:border-[#334155] hover:text-blue-ink sm:w-auto"
                 >
                   Hablar con un especialista
                 </Link>
@@ -348,7 +348,7 @@ export function ServiceDetail({
             {service.includes.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-border bg-muted p-5 transition hover:border-[#1769AA]/30 hover:bg-card hover:shadow-lg hover:shadow-black/5"
+                className="rounded-2xl border border-border bg-muted p-5 transition hover:border-[#334155]/30 hover:bg-card hover:shadow-lg hover:shadow-black/5"
               >
                 <span className="grid size-9 place-items-center rounded-xl bg-card text-blue-ink shadow-sm">
                   <Check className="size-4" />
@@ -474,9 +474,9 @@ export function ServiceDetail({
                   <Link
                     key={item.slug}
                     href={getServicePathFor(item)}
-                    className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition hover:border-[#1769AA]/30 hover:shadow-lg hover:shadow-black/5"
+                    className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition hover:border-[#334155]/30 hover:shadow-lg hover:shadow-black/5"
                   >
-                    <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink transition group-hover:bg-[#1769AA] group-hover:text-white">
+                    <span className="grid size-10 place-items-center rounded-xl bg-tint-blue text-blue-ink transition group-hover:bg-[#334155] group-hover:text-white">
                       <Icon className="size-5" />
                     </span>
                     <h3 className="mt-4 text-base font-bold text-foreground">{item.title}</h3>
@@ -494,9 +494,9 @@ export function ServiceDetail({
 
       {/* ─── CTA final ─── */}
       <section className="px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-3xl border border-[#1769AA]/25 bg-gradient-to-br from-tint-blue via-white to-brand-soft px-6 py-10 shadow-sm sm:px-10 lg:px-14 lg:py-14">
-          <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#1769AA]/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-[#1769AA]/20 blur-3xl" />
+        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-3xl border border-[#334155]/25 bg-gradient-to-br from-tint-blue via-white to-brand-soft px-6 py-10 shadow-sm sm:px-10 lg:px-14 lg:py-14">
+          <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#334155]/10 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-[#334155]/20 blur-3xl" />
           <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/85">
@@ -512,11 +512,11 @@ export function ServiceDetail({
               <div className="mt-6 flex flex-wrap gap-3">
                 <AddToQuoteButton
                   slug={service.slug}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#1769AA] px-5 text-sm font-bold text-white transition hover:bg-[#12568C]"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#334155] px-5 text-sm font-bold text-white transition hover:bg-[#1e293b]"
                 />
                 <a
                   href={phoneHref}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-input bg-card px-5 text-sm font-bold text-foreground transition hover:border-[#1769AA] hover:text-blue-ink"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-input bg-card px-5 text-sm font-bold text-foreground transition hover:border-[#334155] hover:text-blue-ink"
                 >
                   <Phone className="size-4" /> {EMPRESA.telefono}
                 </a>

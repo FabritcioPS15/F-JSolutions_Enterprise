@@ -48,7 +48,7 @@ export function SolutionsCarousel({ children }: { children: React.ReactNode }) {
         type="button"
         onClick={() => scrollByCard(-1)}
         aria-label="Soluciones anteriores"
-        className="absolute -left-1 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:border-[#1769AA]/50 hover:text-blue-ink md:hidden"
+        className="absolute -left-1 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:border-[#334155]/50 hover:text-blue-ink md:hidden"
       >
         <ChevronLeft className="size-4" />
       </button>
@@ -56,7 +56,7 @@ export function SolutionsCarousel({ children }: { children: React.ReactNode }) {
         type="button"
         onClick={() => scrollByCard(1)}
         aria-label="Soluciones siguientes"
-        className="absolute -right-1 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:border-[#1769AA]/50 hover:text-blue-ink md:hidden"
+        className="absolute -right-1 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:border-[#334155]/50 hover:text-blue-ink md:hidden"
       >
         <ChevronRight className="size-4" />
       </button>

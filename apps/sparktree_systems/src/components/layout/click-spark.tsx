@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 const MAX_SPARKS = 14
-const COLOR = '#38BDF8'
+const COLOR = '#94a3b8'
 
 export function ClickSpark() {
   const hostRef = useRef<HTMLDivElement>(null)

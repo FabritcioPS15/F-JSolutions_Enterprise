@@ -23,7 +23,7 @@ export function PageSkeleton({ showBody = true }: { showBody?: boolean }) {
 
       {showBody && (
         <>
-          <section className="border-b border-border bg-gradient-to-br from-[#F1F6FA] via-white to-[#E7F4FB]">
+          <section className="border-b border-border bg-gradient-to-br from-[#f8fafc] via-white to-[#f1f5f9]">
         <div className="mx-auto flex min-h-[calc(100svh-var(--site-header-height))] max-w-[1280px] items-center px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid w-full gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
@@ -33,7 +33,7 @@ export function PageSkeleton({ showBody = true }: { showBody?: boolean }) {
               <div className={`${bar} mt-6 h-4 w-full max-w-lg`} />
               <div className={`${bar} mt-3 h-4 w-2/3 max-w-md`} />
               <div className="mt-8 flex flex-wrap gap-3">
-                <div className={`${bar} h-11 w-40 rounded-xl bg-[#1769AA]/25`} />
+                <div className={`${bar} h-11 w-40 rounded-xl bg-[#334155]/25`} />
                 <div className={`${bar} h-11 w-32 rounded-xl`} />
               </div>
               <div className="mt-8 flex flex-wrap gap-2">

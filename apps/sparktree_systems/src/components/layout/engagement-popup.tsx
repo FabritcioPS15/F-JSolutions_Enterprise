@@ -100,11 +100,11 @@ export function EngagementPopup() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="engagement-popup-title"
-      className="fixed inset-0 z-[85] grid place-items-center bg-[#0A1C2E]/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-300"
+      className="fixed inset-0 z-[85] grid place-items-center bg-[#0f172a]/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-300"
       onClick={() => setOpen(false)}
     >
       <div
-        className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card p-6 text-center shadow-[0_40px_100px_-30px_rgba(10,28,46,0.7)] animate-in zoom-in-95 slide-in-from-bottom-4 duration-300"
+        className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card p-6 text-center shadow-[0_40px_100px_-30px_rgba(9,9,11,0.7)] animate-in zoom-in-95 slide-in-from-bottom-4 duration-300"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -116,7 +116,7 @@ export function EngagementPopup() {
           <X className="size-4" />
         </button>
 
-        <span className="popup-robot-shell mx-auto grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-[#1769AA] to-[#00B8D9] p-2 text-white shadow-[0_16px_36px_-16px_rgba(0,184,217,0.9)]">
+        <span className="popup-robot-shell mx-auto grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-[#334155] to-[#64748b] p-2 text-white shadow-[0_16px_36px_-16px_rgba(100,116,139,0.9)]">
           <PopupRobot />
         </span>
 
@@ -134,7 +134,7 @@ export function EngagementPopup() {
         <div className="mt-5 flex flex-col gap-2">
           <Link
             href="/contacto"
-            className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1769AA] to-[#0F86B8] px-5 text-sm font-extrabold text-white shadow-[0_16px_34px_-16px_rgba(23,105,170,0.9)] transition hover:-translate-y-0.5 hover:from-[#12568C] hover:to-[#00A9C7] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#334155] to-[#475569] px-5 text-sm font-extrabold text-white shadow-[0_16px_34px_-16px_rgba(51,65,85,0.9)] transition hover:-translate-y-0.5 hover:from-[#1e293b] hover:to-[#64748b] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Quiero que me contacten
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />

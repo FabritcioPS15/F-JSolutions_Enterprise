@@ -43,7 +43,7 @@ const caseFields = [
 
 export function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-card text-foreground selection:bg-[#1769AA]/15 selection:text-blue-ink">
+    <div className="min-h-screen bg-card text-foreground selection:bg-[#334155]/15 selection:text-blue-ink">
       <EnhancedHeader />
 
       <main>
@@ -94,7 +94,7 @@ export function ProjectsPage() {
                 return (
                   <div
                     key={field.title}
-                    className="relative h-full overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-xs transition duration-300 hover:border-[#1769AA]/35 hover:shadow-sm motion-reduce:transition-none"
+                    className="relative h-full overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-xs transition duration-300 hover:border-[#334155]/35 hover:shadow-sm motion-reduce:transition-none"
                   >
                     <div className="flex items-center justify-between">
                       <span className="process-number font-heading text-xl font-extrabold text-muted-foreground/50">
@@ -112,7 +112,7 @@ export function ProjectsPage() {
             </ProcessSequence>
 
             <Reveal delay={80}>
-              <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#1769AA]/20 bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#334155]/20 bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-tint-blue text-blue-ink">
                     <Lock className="size-4" />
@@ -125,7 +125,7 @@ export function ProjectsPage() {
                 </div>
                 <Link
                   href="/politica-de-privacidad"
-                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-blue-ink transition hover:text-[#0F86B8]"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-blue-ink transition hover:text-[#475569]"
                 >
                   Política de privacidad
                   <ArrowRight className="size-3.5" />
@@ -158,7 +158,7 @@ export function ProjectsPage() {
         <ProductsSection />
 
         {/* CTA */}
-        <section className="bg-[#0B2236] py-16 text-white sm:py-20" aria-labelledby="proyectos-cta-title">
+        <section className="bg-[#1e293b] py-16 text-white sm:py-20" aria-labelledby="proyectos-cta-title">
           <div className={CONTAINER}>
             <Reveal>
               <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -166,14 +166,14 @@ export function ProjectsPage() {
                   <h2 id="proyectos-cta-title" className="font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     Tu proyecto puede ser el próximo caso documentado
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#B9CBDA]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#cbd5e1]">
                     Cuéntanos el reto de tu empresa. Evaluamos el alcance, proponemos un plan y dejamos todo por
                     escrito antes de empezar.
                   </p>
                 </div>
                 <Link
                   href="/contacto"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1769AA] px-6 text-sm font-bold text-white transition hover:bg-[#12568C] sm:w-auto"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#334155] px-6 text-sm font-bold text-white transition hover:bg-[#1e293b] sm:w-auto"
                 >
                   Solicitar asesoría
                   <ArrowRight className="size-4" />

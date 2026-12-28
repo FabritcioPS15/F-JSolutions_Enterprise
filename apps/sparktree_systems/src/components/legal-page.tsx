@@ -130,7 +130,7 @@ export function LegalPage({
                       <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-muted-foreground">
                         <span
                           aria-hidden="true"
-                          className="mt-2 size-1.5 shrink-0 rounded-full bg-[#1769AA]"
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-[#334155]"
                         />
                         {item}
                       </li>

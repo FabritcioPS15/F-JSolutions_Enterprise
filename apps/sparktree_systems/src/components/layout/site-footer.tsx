@@ -103,7 +103,7 @@ const SOCIAL_NETWORKS = [
 ].filter((item) => Boolean(item.href))
 
 const FOCUS_STYLE =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#75D7E8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1C2E]'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cbd5e1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f172a]'
 
 function isActiveLink(href: string, pathname: string | null): boolean {
   if (!pathname || href.includes('?')) return false
@@ -130,7 +130,7 @@ function FooterNavColumn({
 
   return (
     <div className="flex flex-col">
-      <h2 className="hidden font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-[#F1F6FA] sm:block">
+      <h2 className="hidden font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-[#f8fafc] sm:block">
         {column.title}
       </h2>
 
@@ -139,13 +139,13 @@ function FooterNavColumn({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-sm border-b border-[#17324A]/70 py-3 text-left sm:hidden ${FOCUS_STYLE}`}
+        className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-sm border-b border-[#334155]/70 py-3 text-left sm:hidden ${FOCUS_STYLE}`}
       >
-        <span className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-[#F1F6FA]">
+        <span className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-[#f8fafc]">
           {column.title}
         </span>
         <span className="flex items-center gap-2">
-          {hasActiveLink && <span className="size-1.5 rounded-full bg-[#75D7E8]" aria-hidden="true" />}
+          {hasActiveLink && <span className="size-1.5 rounded-full bg-[#cbd5e1]" aria-hidden="true" />}
           <ChevronDown
             className={cn(
               'size-4 shrink-0 text-muted-foreground transition-transform duration-300 motion-reduce:transition-none',
@@ -165,13 +165,13 @@ function FooterNavColumn({
           const className = cn(
             'relative flex min-h-11 items-center gap-1.5 rounded-sm transition-colors duration-200 motion-reduce:transition-none sm:inline-flex sm:min-h-0',
             FOCUS_STYLE,
-            active ? 'font-semibold text-white' : 'text-muted-foreground hover:text-[#9FE2EF]',
+            active ? 'font-semibold text-white' : 'text-muted-foreground hover:text-[#e2e8f0]',
           )
           const inner = (
             <>
               {link.label}
               {link.external && (
-                <ExternalLink aria-hidden="true" className="size-3 shrink-0 text-[#75D7E8]/70" />
+                <ExternalLink aria-hidden="true" className="size-3 shrink-0 text-[#cbd5e1]/70" />
               )}
             </>
           )
@@ -213,7 +213,7 @@ function PortalCompactFooter() {
     <footer
       data-surface="dark"
       aria-label="Pie de página del portal"
-      className="border-t border-[#17324A]/80 bg-gradient-to-b from-[#0A1C2E] to-[#0C2E4A] text-muted-foreground sm:hidden"
+      className="border-t border-[#334155]/80 bg-gradient-to-b from-[#0f172a] to-[#0C2E4A] text-muted-foreground sm:hidden"
     >
       <div className="mx-auto max-w-md px-4 py-6">
         {/* Marca */}
@@ -245,7 +245,7 @@ function PortalCompactFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className={`grid size-10 place-items-center rounded-full border border-[#17324A] bg-[#0B2236]/70 text-muted-foreground transition duration-200 hover:border-[#00B8D9]/50 hover:text-white ${FOCUS_STYLE}`}
+                className={`grid size-10 place-items-center rounded-full border border-[#334155] bg-[#1e293b]/70 text-muted-foreground transition duration-200 hover:border-[#64748b]/50 hover:text-white ${FOCUS_STYLE}`}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -265,7 +265,7 @@ function PortalCompactFooter() {
         )}
 
         {/* Legal */}
-        <div className="mt-4 border-t border-[#17324A]/80 pt-4">
+        <div className="mt-4 border-t border-[#334155]/80 pt-4">
           <nav
             aria-label="Enlaces legales"
             className="grid grid-cols-2 justify-items-center gap-x-3 gap-y-1"
@@ -274,7 +274,7 @@ function PortalCompactFooter() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-8 items-center text-[11px] text-muted-foreground transition-colors hover:text-[#9FE2EF]"
+                className="inline-flex min-h-8 items-center text-[11px] text-muted-foreground transition-colors hover:text-[#e2e8f0]"
               >
                 {item.label}
               </Link>
@@ -302,13 +302,13 @@ export function SiteFooter() {
       <footer
         data-surface="dark"
         className={cn(
-          'border-t border-[#17324A]/80 bg-gradient-to-b from-[#0A1C2E] via-[#102A43] to-[#0C2E4A] text-muted-foreground selection:bg-[#1769AA]/30 selection:text-white',
+          'border-t border-[#334155]/80 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0C2E4A] text-muted-foreground selection:bg-[#334155]/30 selection:text-white',
           isPortal && 'hidden sm:block'
         )}
         aria-label="Pie de página"
       >
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-        <div className="grid gap-10 border-b border-[#17324A]/80 pb-10 lg:grid-cols-[1.15fr_1.85fr] lg:gap-14">
+        <div className="grid gap-10 border-b border-[#334155]/80 pb-10 lg:grid-cols-[1.15fr_1.85fr] lg:gap-14">
           {/* Marca, descripción y contacto */}
           <div>
             <Link
@@ -338,20 +338,20 @@ export function SiteFooter() {
               </div>
               <a
                 href={`tel:${EMPRESA.telefono.replace(/\s/g, '')}`}
-                className={`flex w-fit items-center gap-2 rounded-sm font-semibold text-[#E2E8F0] transition-colors duration-200 hover:text-[#9FE2EF] motion-reduce:transition-none ${FOCUS_STYLE}`}
+                className={`flex w-fit items-center gap-2 rounded-sm font-semibold text-[#E2E8F0] transition-colors duration-200 hover:text-[#e2e8f0] motion-reduce:transition-none ${FOCUS_STYLE}`}
               >
-                <Phone aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
+                <Phone aria-hidden="true" className="size-3.5 text-[#cbd5e1]" />
                 {EMPRESA.telefono}
               </a>
               <a
                 href={`mailto:${EMPRESA.email}`}
-                className={`flex w-fit items-center gap-2 rounded-sm font-semibold text-[#E2E8F0] transition-colors duration-200 hover:text-[#9FE2EF] motion-reduce:transition-none ${FOCUS_STYLE}`}
+                className={`flex w-fit items-center gap-2 rounded-sm font-semibold text-[#E2E8F0] transition-colors duration-200 hover:text-[#e2e8f0] motion-reduce:transition-none ${FOCUS_STYLE}`}
               >
-                <Mail aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
+                <Mail aria-hidden="true" className="size-3.5 text-[#cbd5e1]" />
                 {EMPRESA.email}
               </a>
               <p className="flex items-center gap-2 text-muted-foreground">
-                <MapPin aria-hidden="true" className="size-3.5 text-[#75D7E8]" />
+                <MapPin aria-hidden="true" className="size-3.5 text-[#cbd5e1]" />
                 {EMPRESA.direccion} · {EMPRESA.horario}
               </p>
             </div>
@@ -365,7 +365,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className={`grid size-11 place-items-center rounded-full border border-[#17324A] bg-[#0B2236]/70 text-muted-foreground transition duration-200 hover:border-[#00B8D9]/50 hover:text-white motion-reduce:transition-none sm:size-10 ${FOCUS_STYLE}`}
+                    className={`grid size-11 place-items-center rounded-full border border-[#334155] bg-[#1e293b]/70 text-muted-foreground transition duration-200 hover:border-[#64748b]/50 hover:text-white motion-reduce:transition-none sm:size-10 ${FOCUS_STYLE}`}
                   >
                     {social.id === 'whatsapp' ? (
                       <FaWhatsapp aria-hidden="true" className="size-4" />
@@ -421,8 +421,8 @@ export function SiteFooter() {
                         'inline-flex min-h-9 items-center rounded-sm py-1 transition-colors duration-200 motion-reduce:transition-none sm:min-h-0 sm:py-0',
                         FOCUS_STYLE,
                         active
-                          ? 'font-semibold text-white underline decoration-[#00B8D9] decoration-2 underline-offset-4'
-                          : 'hover:text-[#9FE2EF]',
+                          ? 'font-semibold text-white underline decoration-[#64748b] decoration-2 underline-offset-4'
+                          : 'hover:text-[#e2e8f0]',
                       )}
                     >
                       {item.label}
