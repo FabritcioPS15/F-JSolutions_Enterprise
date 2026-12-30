@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'Blog | SparkTree Systems',
   description: 'Artículos y noticias sobre tecnología, soporte TI, ciberseguridad y más.',
   path: '/blog',
+  noIndex: true,
   image: '/blog/opengraph-image',
 })
 

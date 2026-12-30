@@ -12,23 +12,7 @@ const POSTAL_ADDRESS = {
   addressCountry: 'PE',
 } as const
 
-const BRAND_ALIASES = [
-  'BYR TECHNOLOGIES',
-  'FJ SYSTEMS',
-  'FJ SYSTEMS SAC',
-  'FJ SYSTEMS S.A.C.',
-  'FJSYSTEMS',
-  'FJSISTEMS',
-  'F&J Systems S.A.C.',
-  'BYRTEC',
-  'BYRTECH',
-  'BIRTEC',
-  'BIRTECH',
-  'BIRTEK',
-  'BIR TECHNOLOGIES',
-  'BYR TECNOLOGIES',
-  'SparkTree Systems',
-]
+const BRAND_ALIASES = [EMPRESA.nombreComercial]
 
 const KNOWS_ABOUT = [
   'Agencia de sistemas',
@@ -49,9 +33,10 @@ export function organizationSchema() {
   return {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
-    name: SITE_NAME,
+    name: EMPRESA.nombre,
     alternateName: BRAND_ALIASES,
     legalName: EMPRESA.nombre,
+    brand: { '@type': 'Brand', name: SITE_NAME },
     taxID: EMPRESA.ruc,
     identifier: {
       '@type': 'PropertyValue',

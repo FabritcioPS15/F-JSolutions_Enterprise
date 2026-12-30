@@ -327,7 +327,7 @@ export function SiteFooter() {
             </Link>
 
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-muted-foreground">
-              Infraestructura TI, soporte gestionado y seguridad tecnológica para empresas que quieren operar con
+              SparkTree Systems es la unidad de servicios tecnológicos de FJ Systems S.A.C. Ofrecemos infraestructura TI, soporte y seguridad para operar con
               orden y crecer con una base sólida.
             </p>
 

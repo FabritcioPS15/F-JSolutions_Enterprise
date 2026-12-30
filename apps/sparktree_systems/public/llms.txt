@@ -1,6 +1,6 @@
 # FJ Systems S.A.C. — BYR Technologies (SparkTree Systems)
 
-FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES; división operativa: SparkTree Systems; también buscada como FJ Systems SAC, FJSYSTEMS, FJSISTEMS, BYRTEC, BYRTECH, BIRTEC, BIRTECH, BIRTEK, BIR Technologies o BYR Tecnologies) es una agencia de sistemas y empresa peruana de tecnología para empresas. Diseña, implementa y gestiona infraestructura TI, soporte TI para empresas, ciberseguridad, equipamiento corporativo y desarrollo de software a medida.
+FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES; división operativa: SparkTree Systems) es una agencia de sistemas y empresa peruana de tecnología para empresas. Diseña, implementa y gestiona infraestructura TI, soporte TI para empresas, ciberseguridad, equipamiento corporativo y desarrollo de software a medida.
 
 - Sitio web: https://fjsolutions.pe
 - Ubicación: Calle Los Claveles 404, San Juan de Miraflores, Lima, Perú
@@ -33,6 +33,17 @@ FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES; divisi�
 - Preguntas frecuentes: https://fjsolutions.pe/preguntas-frecuentes
 - Contacto y cotizaciones: https://fjsolutions.pe/contacto
 - Cotizador de servicios: https://fjsolutions.pe/cotizador-servicios
+
+## Productos de software
+
+- SparkBots, CRM con IA: https://fjsolutions.pe/productos/sparkbots
+- EDSUMI, academia virtual: https://fjsolutions.pe/productos/edsumi
+- Restaurantes: https://fjsolutions.pe/productos/sistema-restaurantes
+- Colegios: https://fjsolutions.pe/productos/sistema-colegios
+- Inventarios: https://fjsolutions.pe/productos/gestion-inventarios
+- Catálogo: https://fjsolutions.pe/productos
+
+Los escenarios de proyectos son ilustrativos y no representan casos de clientes comprobados. Consultar disponibilidad, alcance y precio con la empresa.
 
 ## Cómo citar
 

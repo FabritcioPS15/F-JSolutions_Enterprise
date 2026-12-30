@@ -12,6 +12,9 @@ import {
   Network,
   Phone,
   Rocket,
+  ShieldCheck,
+  FileCheck,
+  Clock,
   Target,
 } from 'lucide-react'
 import { EnhancedHeader } from '@/components/layout/enhanced-header'
@@ -36,24 +39,51 @@ const process = [
     step: '01',
     title: 'Diagnóstico',
     copy: 'Revisamos tu situación actual, equipos y procesos para priorizar lo que realmente necesita atención.',
+    deliverable: 'Mapa de situación y prioridades',
   },
   {
     icon: Target,
     step: '02',
     title: 'Propuesta',
     copy: 'Definimos alcance, plazos y presupuesto en una propuesta clara, sin costos escondidos.',
+    deliverable: 'Propuesta y cronograma por escrito',
   },
   {
     icon: Rocket,
     step: '03',
     title: 'Implementación',
     copy: 'Ejecutamos el servicio con orden, documentamos cada cambio y validamos los entregables contigo.',
+    deliverable: 'Servicio activo y documentado',
   },
   {
     icon: Handshake,
     step: '04',
     title: 'Acompañamiento',
     copy: 'Damos seguimiento y recomendaciones para que la solución siga funcionando en el tiempo.',
+    deliverable: 'Revisión y recomendaciones',
+  },
+]
+
+const benefits = [
+  {
+    icon: ShieldCheck,
+    title: 'Diagnóstico sin costo',
+    copy: 'Evaluamos tu situación real antes de proponerte nada. Sabes exactamente qué necesita tu empresa.',
+  },
+  {
+    icon: FileCheck,
+    title: 'Propuesta cerrada',
+    copy: 'Alcance, plazos y precio definidos por escrito. Sin costos escondidos ni sorpresas a mitad de camino.',
+  },
+  {
+    icon: Clock,
+    title: 'Respuesta en 24 horas',
+    copy: 'Atendemos solicitudes en menos de 24 horas hábiles. Tu tiempo también es importante para nosotros.',
+  },
+  {
+    icon: Headset,
+    title: 'Acompañamiento real',
+    copy: 'No desaparecemos tras la entrega: damos seguimiento y soporte para que todo siga funcionando.',
   },
 ]
 
@@ -328,6 +358,43 @@ export function ServiceDetail({
         </section>
       )}
 
+      {/* ─── Por qué elegirnos ─── */}
+      <section className="relative overflow-hidden bg-[#0f172a] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-[#334155]/30 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">
+              Por qué elegirnos
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
+              Así trabajamos, en cualquier servicio
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-slate-400">
+              Estos son los estándares que aplicamos en {service.title.toLowerCase()} y en todo
+              lo que hacemos.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map((item) => (
+              <div
+                key={item.title}
+                className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-white/25 hover:bg-white/[0.07]"
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-[#334155] text-slate-200 transition group-hover:bg-[#475569]">
+                  <item.icon className="size-5" />
+                </span>
+                <h3 className="mt-4 text-sm font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-5 text-slate-400">{item.copy}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ─── Qué incluye ─── */}
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -396,11 +463,25 @@ export function ServiceDetail({
             </p>
           </div>
 
+          <div className="mt-6 flex flex-wrap gap-2">
+            {['4 etapas claras', 'Entregable por fase', 'Sin costos ocultos', 'Soporte continuo'].map(
+              (chip) => (
+                <span
+                  key={chip}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-bold text-muted-foreground"
+                >
+                  <Check className="size-3 text-blue-ink" />
+                  {chip}
+                </span>
+              )
+            )}
+          </div>
+
           <ProcessSequence className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((item, index) => (
               <div
                 key={item.step}
-                className="relative rounded-2xl border border-border bg-card p-6"
+                className="relative flex flex-col rounded-2xl border border-border bg-card p-6"
               >
                 <span className="process-number text-4xl font-extrabold text-muted-foreground/60">{item.step}</span>
                 <span className="absolute right-5 top-5 grid size-9 place-items-center rounded-lg bg-tint-blue text-blue-ink">
@@ -408,6 +489,9 @@ export function ServiceDetail({
                 </span>
                 <h3 className="mt-2 text-sm font-bold text-foreground">{item.title}</h3>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.copy}</p>
+                <span className="mt-4 inline-flex w-fit items-center rounded-full bg-tint-blue px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-ink">
+                  Entregable: {item.deliverable}
+                </span>
                 {index < process.length - 1 && (
                   <span className="process-arrow absolute -right-3 top-1/2 hidden -translate-y-1/2 text-muted-foreground lg:block">
                     <ArrowRight className="size-5" />

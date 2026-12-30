@@ -1,4 +1,5 @@
 import { Reveal } from '@/components/home/reveal'
+import { ProductsCarousel } from '@/components/home/products-carousel'
 import { ProductCards } from '@/components/sections/showcase-cards'
 
 export function ProductsSection() {
@@ -12,7 +13,9 @@ export function ProductsSection() {
             Conoce nuestras soluciones de CRM con IA, formación, gestión escolar, restaurantes e inventarios.
           </p>
         </Reveal>
-        <ProductCards />
+        <ProductsCarousel>
+          <ProductCards />
+        </ProductsCarousel>
       </div>
     </section>
   )

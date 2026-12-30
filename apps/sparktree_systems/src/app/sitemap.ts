@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getStoreServiceCatalog } from '@/lib/service-offerings'
 import { getServicePathFor } from '@/lib/services'
+import { showcaseProducts } from '@/lib/showcase'
 import { SITE_URL } from '@/lib/site'
 
 const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
@@ -15,7 +16,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency: MetadataR
   { path: '/cotizador-servicios', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/contacto', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/preguntas-frecuentes', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/blog', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/productos', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/terminos-y-condiciones', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/politica-de-privacidad', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/informacion-legal', priority: 0.3, changeFrequency: 'yearly' },
@@ -23,22 +24,24 @@ const staticRoutes: { path: string; priority: number; changeFrequency: MetadataR
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date()
   const serviceCatalog = await getStoreServiceCatalog()
 
   const pages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
 
   const services: MetadataRoute.Sitemap = serviceCatalog.map((service) => ({
     url: `${SITE_URL}${getServicePathFor(service)}`,
-    lastModified,
     changeFrequency: 'monthly',
     priority: 0.8,
   }))
 
-  return [...pages, ...services]
+  const products: MetadataRoute.Sitemap = showcaseProducts.map((product) => ({
+    url: `${SITE_URL}/productos/${product.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
+  return [...new Map([...pages, ...services, ...products].map((entry) => [entry.url, entry])).values()]
 }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { OG_SIZE } from './social-image'
 import { SITE_NAME, SITE_URL, SOCIAL_IMAGE } from './site'
 
-const BRAND_NAME = 'FJ Systems S.A.C. · BYR Technologies'
+const BRAND_NAME = 'FJ Systems S.A.C.'
 
 export type PageMetadata = {
   title: string
@@ -30,7 +30,7 @@ export function pageMetadata(page: PageMetadata): Metadata {
     title: { absolute: title },
     description: page.description,
     alternates: { canonical },
-    robots: { index: !page.noIndex, follow: !page.noIndex },
+    robots: { index: !page.noIndex, follow: true },
     openGraph: {
       title: socialTitle,
       description: page.ogDescription ?? page.description,

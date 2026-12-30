@@ -22,6 +22,7 @@ import { FaWhatsapp } from 'react-icons/fa'
 import { cn } from '@/lib/utils'
 import { EMPRESA } from '@/lib/constants'
 import { ServiceCategoryIcon } from '@/components/quote/service-category-icon'
+import { showcaseProducts } from '@/lib/showcase'
 import {
   QUOTE_CART_EVENT,
   readQuoteCart,
@@ -36,6 +37,31 @@ type AssistantService = {
 }
 
 const serviceIcons = [Globe, AppWindow, ShoppingCart, Code2, Wrench, Server]
+
+const productBySlug = new Map<string, (typeof showcaseProducts)[number]>(
+  showcaseProducts.map((p) => [p.slug, p])
+)
+
+const PRODUCTS_INDEX_BUBBLES: { text: string; action: BubbleAction }[] = [
+  { text: 'Estos son nuestros sistemas. ¿Cuál se ajusta a tu empresa?', action: 'think' },
+  { text: 'Cada producto tiene su propia página. Échales un ojo', action: 'point' },
+  { text: '¿No sabes cuál elegir? Te ayudo a orientarte', action: 'wave' },
+  { text: 'Todos se implementan a la medida de tu operación', action: 'dance' },
+]
+
+function productBubblePool(slug: string): { text: string; action: BubbleAction }[] {
+  const product = productBySlug.get(slug)
+  if (!product) return []
+  const feature = product.features[0].charAt(0).toLowerCase() + product.features[0].slice(1)
+  const ideal = product.idealFor[0].charAt(0).toLowerCase() + product.idealFor[0].slice(1)
+  return [
+    { text: `¿Te interesa ${product.name}? Puedo ayudarte a cotizarlo`, action: 'point' },
+    { text: `${product.name} incluye ${feature} y mucho más`, action: 'think' },
+    { text: `Ideal para ${ideal}`, action: 'dance' },
+    { text: `¿Quieres ver cómo ${product.name} encaja en tu operación?`, action: 'point' },
+    { text: `¿Qué te parece ${product.name}? Cuéntame si lo necesitas`, action: 'wave' },
+  ]
+}
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return <FaWhatsapp className={className} aria-hidden="true" />
@@ -130,6 +156,15 @@ function getContextComment(
     }
   if (pathname === '/servicios' || pathname === '/soporte-ti')
     return { text: '¿Qué servicio necesitas? Puedo orientarte', action: 'think' }
+  const productMatch = pathname.match(/^\/productos\/([^/]+)/)
+  if (productMatch) {
+    const product = productBySlug.get(productMatch[1])
+    return product
+      ? { text: `Estás viendo ${product.name}. ¿Te ayudo a cotizarlo?`, action: 'point' }
+      : null
+  }
+  if (pathname === '/productos')
+    return { text: 'Estos son nuestros sistemas. ¿Cuál se ajusta a tu empresa?', action: 'think' }
   return null
 }
 
@@ -327,7 +362,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       }
       window.addEventListener('pointermove', onPointerMove, { passive: true })
 
-      const reloj = new THREE.Clock()
+      const reloj = new THREE.Timer()
       let saludoInicio = -10
       let saludoHasta = -10 // saluda al terminar la entrada
       let miradaHasta = 0 // al hacer clic, los ojos miran hacia el panel
@@ -344,7 +379,7 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           robot.add(modelo)
           scene.add(robot)
           scene.updateMatrixWorld(true)
-          const entradaInicio = reloj.elapsedTime
+          const entradaInicio = reloj.getElapsed()
           // Saludo animado cuando termina la entrada (~1.5s) + un respiro.
           saludoInicio = entradaInicio + 1.9
           saludoHasta = entradaInicio + 4.4
@@ -401,31 +436,31 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           aros.forEach((a) => scene.attach(a))
 
           waveRef.current = () => {
-            saludoInicio = reloj.elapsedTime
-            saludoHasta = reloj.elapsedTime + 2.5
-            miradaHasta = reloj.elapsedTime + 1.6
+            saludoInicio = reloj.getElapsed()
+            saludoHasta = reloj.getElapsed() + 2.5
+            miradaHasta = reloj.getElapsed() + 1.6
           }
           celebrateRef.current = () => {
-            fiestaHasta = reloj.elapsedTime + 1.9
-            saludoInicio = reloj.elapsedTime
-            saludoHasta = reloj.elapsedTime + 1.9
-            miradaHasta = reloj.elapsedTime + 1.4
+            fiestaHasta = reloj.getElapsed() + 1.9
+            saludoInicio = reloj.getElapsed()
+            saludoHasta = reloj.getElapsed() + 1.9
+            miradaHasta = reloj.getElapsed() + 1.4
           }
           if (pendingCelebration.current > Date.now()) celebrateRef.current()
           pendingCelebration.current = 0
           actionRef.current = (action: BubbleAction) => {
             accionActual = action
-            accionInicio = reloj.elapsedTime
+            accionInicio = reloj.getElapsed()
             if (action === 'wave') {
-              saludoInicio = reloj.elapsedTime
-              saludoHasta = reloj.elapsedTime + 2.2
+              saludoInicio = reloj.getElapsed()
+              saludoHasta = reloj.getElapsed() + 2.2
             }
-            if (action === 'point') miradaHasta = reloj.elapsedTime + 5
+            if (action === 'point') miradaHasta = reloj.getElapsed() + 5
           }
 
           renderer.setAnimationLoop(() => {
-            reloj.getDelta()
-            const t = reloj.elapsedTime
+            reloj.update()
+            const t = reloj.getElapsed()
             const saluda = t >= saludoInicio && t < saludoHasta
             const fiesta = t < fiestaHasta
             const accion =
@@ -573,7 +608,15 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
           next = { text: 'Ya tienes 8 servicios (el máximo). ¡Define el alcance y envíala!', action: 'dance' }
         }
       } else {
-        next = BUBBLES[index % BUBBLES.length]
+        const productMatch = pathname.match(/^\/productos\/([^/]+)/)
+        const productPool = productMatch ? productBubblePool(productMatch[1]) : []
+        if (productPool.length > 0) {
+          next = productPool[index % productPool.length]
+        } else if (pathname === '/productos') {
+          next = PRODUCTS_INDEX_BUBBLES[index % PRODUCTS_INDEX_BUBBLES.length]
+        } else {
+          next = BUBBLES[index % BUBBLES.length]
+        }
       }
       index += 1
       setBubble(next)
@@ -587,6 +630,42 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
       window.clearInterval(interval)
     }
   }, [isExcluded, open, pathname, services])
+
+  // Al scrollear profundo, el robot suelta un comentario (una vez por sesión,
+  // misma clave que usaba el antiguo popup modal).
+  useEffect(() => {
+    if (isExcluded) return
+    let done = false
+    try {
+      done = sessionStorage.getItem('sparktree:engagement-popup') === '1'
+    } catch {
+      // Sin sessionStorage se muestra una vez por vista.
+    }
+    if (done) return
+
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight
+      if (scrollable <= 0 || window.scrollY / scrollable < 0.75) return
+      try {
+        sessionStorage.setItem('sparktree:engagement-popup', '1')
+      } catch {
+        // ignorar
+      }
+      window.removeEventListener('scroll', onScroll)
+      const text =
+        pathname === '/productos'
+          ? '¿Ya viste los sistemas? ¿Cuál te llama la atención?'
+          : '¿Te convencimos? Si te gustó lo que viste, conversemos'
+      setBubble({ text, action: 'wave' })
+      actionRef.current('wave')
+      suppressUntil.current = Date.now() + 9000
+      window.setTimeout(() => setBubble(null), 6000)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [isExcluded, pathname])
 
   if (isExcluded) return null
 
