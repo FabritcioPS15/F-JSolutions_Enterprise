@@ -1,8 +1,10 @@
 # FJ Systems S.A.C. — BYR Technologies (SparkTree Systems)
 
-FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES; división operativa: SparkTree Systems) es una agencia de sistemas y empresa peruana de tecnología para empresas. Diseña, implementa y gestiona infraestructura TI, soporte TI para empresas, ciberseguridad, equipamiento corporativo y desarrollo de software a medida.
+> Agencia peruana de sistemas y empresa de tecnología. Diseña, implementa y gestiona infraestructura TI, soporte TI para empresas, ciberseguridad, equipamiento corporativo y desarrollo de software a medida. División operativa: SparkTree Systems.
 
-- Sitio web: https://fjsolutions.pe
+FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES) es una empresa peruana de tecnología para empresas.
+
+- Sitio web: [fjsolutions.pe](https://fjsolutions.pe)
 - Ubicación: Calle Los Claveles 404, San Juan de Miraflores, Lima, Perú
 - Cobertura: Lima Metropolitana con visitas en sitio; soporte remoto en todo el Perú
 - Correo comercial: ventas@fjsolutions.pe
@@ -12,36 +14,36 @@ FJ Systems S.A.C. (RUC: 20616923782; nombre comercial: BYR TECHNOLOGIES; divisi�
 
 ## Servicios principales
 
-- Soporte TI para empresas: mesa de ayuda, atención remota, visitas en sitio, SLA por escrito y planes mensuales.
-- Infraestructura TI: redes y Wi-Fi, cableado estructurado, servidores, almacenamiento y respaldos.
+- [Soporte TI para empresas](https://fjsolutions.pe/soporte-ti): mesa de ayuda, atención remota, visitas en sitio, SLA por escrito y planes mensuales.
+- [Infraestructura TI](https://fjsolutions.pe/infraestructura-ti): redes y Wi-Fi, cableado estructurado, servidores, almacenamiento y respaldos.
 - Ciberseguridad gestionada: control de accesos, protección de equipos y continuidad operativa.
 - Mantenimiento preventivo y correctivo de computadoras, laptops, impresoras y redes.
 - Instalación y configuración de software, sistemas operativos y aplicaciones.
-- Desarrollo de software a medida: sistemas web, integraciones, automatización y paneles de indicadores.
+- [Desarrollo de software a medida](https://fjsolutions.pe/sistemas): sistemas web, integraciones, automatización y paneles de indicadores.
 - Equipamiento corporativo: venta de laptops, PCs, servidores y periféricos con configuración inicial.
 - Alquiler de equipos por proyecto o evento: en evaluación, disponible bajo consulta.
 
 ## Páginas clave
 
-- Inicio: https://fjsolutions.pe/
-- Servicios TI y planes: https://fjsolutions.pe/servicios
-- Soporte TI: https://fjsolutions.pe/soporte-ti
-- Infraestructura TI: https://fjsolutions.pe/infraestructura-ti
-- Desarrollo de software: https://fjsolutions.pe/sistemas
-- Cómo trabajamos: https://fjsolutions.pe/como-trabajamos
-- Proyectos y experiencia: https://fjsolutions.pe/proyectos
-- Preguntas frecuentes: https://fjsolutions.pe/preguntas-frecuentes
-- Contacto y cotizaciones: https://fjsolutions.pe/contacto
-- Cotizador de servicios: https://fjsolutions.pe/cotizador-servicios
+- [Inicio](https://fjsolutions.pe/)
+- [Servicios TI y planes](https://fjsolutions.pe/servicios)
+- [Soporte TI](https://fjsolutions.pe/soporte-ti)
+- [Infraestructura TI](https://fjsolutions.pe/infraestructura-ti)
+- [Desarrollo de software](https://fjsolutions.pe/sistemas)
+- [Cómo trabajamos](https://fjsolutions.pe/como-trabajamos)
+- [Proyectos y experiencia](https://fjsolutions.pe/proyectos)
+- [Preguntas frecuentes](https://fjsolutions.pe/preguntas-frecuentes)
+- [Contacto y cotizaciones](https://fjsolutions.pe/contacto)
+- [Cotizador de servicios](https://fjsolutions.pe/cotizador-servicios)
 
 ## Productos de software
 
-- SparkBots, CRM con IA: https://fjsolutions.pe/productos/sparkbots
-- EDSUMI, academia virtual: https://fjsolutions.pe/productos/edsumi
-- Restaurantes: https://fjsolutions.pe/productos/sistema-restaurantes
-- Colegios: https://fjsolutions.pe/productos/sistema-colegios
-- Inventarios: https://fjsolutions.pe/productos/gestion-inventarios
-- Catálogo: https://fjsolutions.pe/productos
+- [SparkBots — CRM con IA](https://fjsolutions.pe/productos/sparkbots)
+- [EDSUMI — academia virtual](https://fjsolutions.pe/productos/edsumi)
+- [Sistema para restaurantes](https://fjsolutions.pe/productos/sistema-restaurantes)
+- [Sistema para colegios](https://fjsolutions.pe/productos/sistema-colegios)
+- [Gestión de inventarios](https://fjsolutions.pe/productos/gestion-inventarios)
+- [Catálogo de productos](https://fjsolutions.pe/productos)
 
 Los escenarios de proyectos son ilustrativos y no representan casos de clientes comprobados. Consultar disponibilidad, alcance y precio con la empresa.
 

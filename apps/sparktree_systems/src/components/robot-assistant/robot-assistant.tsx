@@ -311,9 +311,25 @@ export function RobotAssistant({ services }: { services: AssistantService[] }) {
     let cleanup: (() => void) | undefined
 
     void (async () => {
-      // Espera ~1.5s tras cargar la página para no competir con el contenido inicial.
+      // Carga diferida: three.js + robot.glb (~750KB) se descargan al primer
+      // gesto del usuario o tras ~8s, lo que ocurra primero, para no competir
+      // con el render inicial ni con la interactividad de la página.
       await new Promise<void>((resolve) => {
-        window.setTimeout(resolve, 1500)
+        const events = ['pointerdown', 'pointermove', 'scroll', 'keydown'] as const
+        let done = false
+        const finish = () => {
+          if (done) return
+          done = true
+          events.forEach((e) => window.removeEventListener(e, finish))
+          window.clearTimeout(fallback)
+          const ric = (window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void
+          }).requestIdleCallback
+          if (ric) ric(() => resolve(), { timeout: 3000 })
+          else window.setTimeout(resolve, 800)
+        }
+        events.forEach((e) => window.addEventListener(e, finish, { once: true, passive: true }))
+        const fallback = window.setTimeout(finish, 8000)
       })
       if (disposed) return
       const [THREE, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([

@@ -26,10 +26,16 @@ const nextConfig = {
   },
   output: 'standalone',
   async headers() {
-    return [{
-      source: '/:name.animated.webp',
-      headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
-    }]
+    return [
+      {
+        source: '/:name.animated.webp',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/robotcito/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ]
   },
   turbopack: {},
 }

@@ -315,7 +315,7 @@ export function ExecutiveHero() {
 
             {/* Controles del carrusel */}
             <div className="mt-6 flex items-center gap-3 sm:mt-7">
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Categorías de servicio">
+              <div className="flex items-center gap-2.5" role="tablist" aria-label="Categorías de servicio">
                 {slides.map((item, index) => (
                   <button
                     key={item.category}
@@ -325,8 +325,8 @@ export function ExecutiveHero() {
                     aria-label={`Ver ${item.category}`}
                     onClick={() => goTo(index)}
                     className={cn(
-                      'relative h-11 min-w-3 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] after:absolute after:left-0 after:top-1/2 after:h-1.5 after:-translate-y-1/2 after:rounded-full after:transition-all after:duration-500 after:content-[""]',
-                      index === activeIndex ? 'w-8 after:w-8 after:bg-[#cbd5e1]' : 'w-4 after:w-3 after:bg-white/25 hover:after:bg-white/45'
+                      'relative flex h-11 items-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] after:absolute after:left-1/2 after:top-1/2 after:h-1.5 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:transition-all after:duration-500 after:content-[""]',
+                      index === activeIndex ? 'w-10 after:w-8 after:bg-[#cbd5e1]' : 'w-6 after:w-3 after:bg-white/25 hover:after:bg-white/45'
                     )}
                   />
                 ))}
